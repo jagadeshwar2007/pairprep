@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECTS } from '@/data/academicData';
+import subjectAliases from '../data/subject-id-aliases.json';
 import { DEMO_RESOURCES } from '@/data/resourcesData';
 import {
   EMPTY_FILTERS,
@@ -12,6 +13,7 @@ import {
   type LibraryFilters,
 } from '@/lib/library';
 
+const uidOf = (legacy: string) => (subjectAliases.aliases as Record<string, string>)[legacy];
 const f = (over: Partial<LibraryFilters> = {}): LibraryFilters => ({ ...EMPTY_FILTERS, ...over });
 
 describe('filter <-> URL round trip', () => {
@@ -50,8 +52,8 @@ describe('searchSubjects', () => {
     expect(cseSem3.length).toBeGreaterThan(0);
     expect(cseSem3.every((r) => r.subject.branchId === 'cse' && r.subject.semester === 3)).toBe(true);
 
-    const one = searchSubjects(SUBJECTS, DEMO_RESOURCES, f({ subject: 'cse-sem2-ord4-csn12401' }));
-    expect(one.map((r) => r.subject.id)).toEqual(['cse-sem2-ord4-csn12401']);
+    const one = searchSubjects(SUBJECTS, DEMO_RESOURCES, f({ subject: uidOf('cse-sem2-ord4-csn12401') }));
+    expect(one.map((r) => r.subject.id)).toEqual([uidOf('cse-sem2-ord4-csn12401')]);
   });
 
   it('filters by year', () => {
@@ -61,9 +63,9 @@ describe('searchSubjects', () => {
 
   it('matches by title and by course code, case-insensitively', () => {
     const byTitle = searchSubjects(SUBJECTS, DEMO_RESOURCES, f({ q: 'data structures', branch: 'cse' }));
-    expect(byTitle.map((r) => r.subject.id)).toContain('cse-sem2-ord4-csn12401');
+    expect(byTitle.map((r) => r.subject.id)).toContain(uidOf('cse-sem2-ord4-csn12401'));
     const byCode = searchSubjects(SUBJECTS, DEMO_RESOURCES, f({ q: 'csn14401' }));
-    expect(byCode.map((r) => r.subject.id)).toContain('cse-sem4-ord2-csn14401');
+    expect(byCode.map((r) => r.subject.id)).toContain(uidOf('cse-sem4-ord2-csn14401'));
   });
 
   it('requires every query word to match', () => {
@@ -71,7 +73,7 @@ describe('searchSubjects', () => {
   });
 
   it('attaches resource counts that agree with the resource list', () => {
-    const r = searchSubjects(SUBJECTS, DEMO_RESOURCES, f({ subject: 'cse-sem2-ord4-csn12401' }))[0];
+    const r = searchSubjects(SUBJECTS, DEMO_RESOURCES, f({ subject: uidOf('cse-sem2-ord4-csn12401') }))[0];
     expect(r.resourceCount).toBe(DEMO_RESOURCES.filter((x) => x.subjectId === r.subject.id).length);
     expect(r.resourceCount).toBeGreaterThan(0);
   });
@@ -105,9 +107,9 @@ describe('searchResources', () => {
     expect(searchResources(DEMO_RESOURCES, f({ type: 'notes' })).every((r) => r.category === 'notes')).toBe(true);
     expect(searchResources(DEMO_RESOURCES, f({ branch: 'me' })).every((r) => r.branchId === 'me')).toBe(true);
     expect(searchResources(DEMO_RESOURCES, f({ semester: '4' })).every((r) => r.semester === 4)).toBe(true);
-    const bySubject = searchResources(DEMO_RESOURCES, f({ subject: 'cse-sem4-ord2-csn14401' }));
+    const bySubject = searchResources(DEMO_RESOURCES, f({ subject: uidOf('cse-sem4-ord2-csn14401') }));
     expect(bySubject.length).toBeGreaterThan(0);
-    expect(bySubject.every((r) => r.subjectId === 'cse-sem4-ord2-csn14401')).toBe(true);
+    expect(bySubject.every((r) => r.subjectId === uidOf('cse-sem4-ord2-csn14401'))).toBe(true);
   });
 
   it('searches titles, tags and subject names', () => {

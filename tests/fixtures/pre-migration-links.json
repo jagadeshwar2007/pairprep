@@ -1,0 +1,27 @@
+{
+  "resources": {
+    "res-ds-notes-01": "cse-sem2-ord4-csn12401",
+    "res-ds-midsem-2025": "cse-sem2-ord4-csn12401",
+    "res-ds-endsem-2024": "cse-sem2-ord4-csn12401",
+    "res-ds-lab-manual": "cse-sem2-ord4-csn12401",
+    "res-ds-pyq-compilation": "cse-sem2-ord4-csn12401",
+    "res-ds-syllabus": "cse-sem2-ord4-csn12401",
+    "res-ds-practice-sheets": "cse-sem2-ord4-csn12401",
+    "res-ds-reference-cheat": "cse-sem2-ord4-csn12401",
+    "res-os-notes-01": "cse-sem4-ord2-csn14401",
+    "res-os-midsem-2024": "cse-sem4-ord2-csn14401",
+    "res-dbms-notes-01": "cse-sem5-ord2-csn15401",
+    "res-dbms-endsem-2024": "cse-sem5-ord2-csn15401",
+    "res-math1-notes-01": "cse-sem1-ord2-man11101",
+    "res-math1-endsem-2024": "cse-sem1-ord2-man11101",
+    "res-phys-notes-01": "cse-sem2-ord1-phn12502",
+    "res-thermo-notes-01": "me-sem1-ord5-men11101"
+  },
+  "questions": {
+    "pq-ds-01": "cse-sem2-ord4-csn12401",
+    "pq-ds-02": "cse-sem2-ord4-csn12401",
+    "pq-ds-03": "cse-sem2-ord4-csn12401",
+    "pq-os-01": "cse-sem4-ord2-csn14401",
+    "pq-math-01": "cse-sem1-ord2-man11101"
+  }
+}

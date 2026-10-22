@@ -1,0 +1,97 @@
+// Applies the proposed implementation to the SCRATCH COPY only.
+const fs = require('fs');
+const path = require('path');
+const R = path.join(process.env.TEMP, 'dryrun', 'pairprep');
+const real = 'C:/Users/Karra Jagadeshwar/pairprep';
+const rd = (f) => fs.readFileSync(path.join(R, f), 'utf8');
+const wr = (f, s) => fs.writeFileSync(path.join(R, f), s);
+const must = (s, a) => { if (!s.includes(a)) throw new Error('patch anchor missing: ' + a.slice(0, 70)); };
+
+// ---- 1. generator -> importable build(csvText); id = subject_uid, legacyIds
+let g = rd('scripts/generate_subjects_data.js').replace(/\r\n/g, '\n');
+must(g, "const csvPath = path.join(__dirname, '..', 'data', 'mnnit_btech_subjects.csv');\nconst csvContent = fs.readFileSync(csvPath, 'utf8');\n");
+g = g.replace("const csvPath = path.join(__dirname, '..', 'data', 'mnnit_btech_subjects.csv');\nconst csvContent = fs.readFileSync(csvPath, 'utf8');\n", "const csvPath = path.join(__dirname, '..', 'data', 'mnnit_btech_subjects.csv');\n\nfunction build(csvContent) {\n");
+must(g, "  // Generate unique stable ID\n  const codeOrTitleSlug = slugify(courseCode || title);\n  const id = `${branchId}-sem${semester}-ord${order}-${codeOrTitleSlug}`;\n");
+g = g.replace(
+  "  // Generate unique stable ID\n  const codeOrTitleSlug = slugify(courseCode || title);\n  const id = `${branchId}-sem${semester}-ord${order}-${codeOrTitleSlug}`;\n",
+  "  // The id is DATA: it is read from the CSV and never derived from order, code, title or position.\n  const id = (row.subject_uid || '').trim();\n  if (!/^sub_[a-z2-7]{10}$/.test(id)) {\n    throw new Error(`Row ${idx + 2} (${branchName} sem ${semester} \"${title}\") has no valid subject_uid`);\n  }\n  if (seenUids.has(id)) throw new Error(`Duplicate subject_uid ${id} at row ${idx + 2}`);\n  seenUids.add(id);\n  const legacyIds = (row.legacy_id || '').trim() ? [row.legacy_id.trim()] : [];\n"
+);
+must(g, 'const seenKeySet = new Set();\n');
+g = g.replace('const seenKeySet = new Set();\n', 'const seenKeySet = new Set();\nconst seenUids = new Set();\n');
+must(g, '  subjects.push({\n    id,\n');
+g = g.replace('  subjects.push({\n    id,\n', '  subjects.push({\n    id,\n    legacyIds,\n');
+const a = g.indexOf("const outputPath = path.join(__dirname, '..', 'src', 'data', 'mnnitSubjectsData.ts');");
+must(g, "fs.writeFileSync(outputPath, tsContent, 'utf8');");
+const tail = g.slice(a);
+const tailNew = tail
+  .replace("const outputPath = path.join(__dirname, '..', 'src', 'data', 'mnnitSubjectsData.ts');\n", '')
+  .replace("fs.writeFileSync(outputPath, tsContent, 'utf8');\nconsole.log(`Written to ${outputPath}`);\n", "return { subjects, branchesArray, tsContent };\n}\n\nmodule.exports = { build };\n\nif (require.main === module) {\n  const outputPath = path.join(__dirname, '..', 'src', 'data', 'mnnitSubjectsData.ts');\n  const { tsContent } = build(fs.readFileSync(csvPath, 'utf8'));\n  fs.writeFileSync(outputPath, tsContent, 'utf8');\n  console.log(`Written to ${outputPath}`);\n}\n");
+if (tailNew === tail) throw new Error('tail unchanged');
+g = g.slice(0, a) + tailNew;
+g = g.replace("export interface MnnitSubjectRecord extends Subject {\n  branch: string;", "export interface MnnitSubjectRecord extends Subject {\n  legacyIds: string[];\n  branch: string;");
+wr('scripts/generate_subjects_data.js', g);
+
+// ---- 2. types
+let t = rd('src/types/index.ts').replace(/\r\n/g, '\n');
+t = t.replace("  id: string; // e.g. 'cse-sem1-ord1-cyn11502'", "  id: string; // permanent opaque id, e.g. 'sub_jevmo2uc7k'. Never derived from code, title or order\n  legacyIds?: string[]; // previous ids that must keep resolving, e.g. 'cse-sem1-ord1-cyn11502'");
+t = t.replace("export interface ResourceItem {", "export type SubjectMappingStatus = 'unverified' | 'unresolved' | 'verified';\nexport interface SubjectMapping {\n  status: SubjectMappingStatus;\n  note?: string;\n}\n\nexport interface ResourceItem {\n  /** How sure we are that this resource belongs to `subjectId`. Nothing is 'verified' yet. */\n  subjectMapping?: SubjectMapping;");
+t = t.replace("export interface PracticeQuestion {", "export interface PracticeQuestion {\n  subjectMapping?: SubjectMapping;");
+wr('src/types/index.ts', t);
+
+// ---- 3. alias map + seeds
+const aliases = JSON.parse(rd('data/subject-id-aliases.json')).aliases;
+const DS_LEGACY = 'cse-sem2-ord4-csn12401';
+const DS_NOTE = 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.';
+function remapSeeds(file, idPrefix) {
+  let s = rd(file).replace(/\r\n/g, '\n');
+  // add subjectMapping after each seed's subjectId line, then replace ids
+  s = s.replace(/^(\s+)subjectId: '([^']+)',\n/gm, (m, ind, legacy) => {
+    if (!aliases[legacy]) throw new Error('no alias for ' + legacy);
+    const mapping = legacy === DS_LEGACY
+      ? `${ind}subjectMapping: { status: 'unresolved', note: '${DS_NOTE}' },\n`
+      : `${ind}subjectMapping: { status: 'unverified' },\n`;
+    return `${ind}subjectId: '${aliases[legacy]}', // was ${legacy}\n${mapping}`;
+  });
+  // PRACTICE_SUBJECTS entries: { subjectId: '...', label: '...' }
+  s = s.replace(/\{ subjectId: '([^']+)', label/g, (m, legacy) => `{ subjectId: '${aliases[legacy]}', label`);
+  wr(file, s);
+}
+remapSeeds('src/data/resourcesData.ts');
+remapSeeds('src/data/practiceQuestionsData.ts');
+// the practice seed type omits subjectName only, so subjectMapping flows through; resource seed type omits derived fields only.
+
+// ---- 4. redirects
+let c = rd('next.config.ts').replace(/\r\n/g, '\n');
+c = c.replace('import type { NextConfig } from "next";\n', 'import type { NextConfig } from "next";\nimport subjectAliases from "./data/subject-id-aliases.json";\n');
+c = c.replace('  cacheComponents: true,', '  // Old subject ids keep working: permanent (308) redirects to the permanent ids.\n  async redirects() {\n    return Object.entries(subjectAliases.aliases).map(([legacyId, uid]) => ({\n      source: `/resources/:year/:branch/:semester/${legacyId}`,\n      destination: `/resources/:year/:branch/:semester/${uid}`,\n      permanent: true,\n    }));\n  },\n  cacheComponents: true,');
+wr('next.config.ts', c);
+
+// ---- 5. library: translate legacy ?subject= and keep the same tie-break order
+let l = rd('src/lib/library.ts').replace(/\r\n/g, '\n');
+l = l.replace("import type { ResourceCategory, ResourceItem, Subject } from '@/types';\n", "import type { ResourceCategory, ResourceItem, Subject } from '@/types';\nimport subjectAliases from '../../data/subject-id-aliases.json';\n\n/** Old ids (from bookmarks and shared links) resolve to the permanent id. Unknown values pass through. */\nexport function resolveSubjectId(id: string): string {\n  return (subjectAliases.aliases as Record<string, string>)[id] ?? id;\n}\n");
+l = l.replace("    subject: params.get('subject') ?? '',", "    subject: resolveSubjectId(params.get('subject') ?? ''),");
+must(l, '    a.subject.id.localeCompare(b.subject.id);');
+l = l.replace('    a.subject.id.localeCompare(b.subject.id);', "    // Before the move to opaque ids this tie-break was the id itself, which began with the branch id.\n    // Branch id first keeps the displayed order identical.\n    a.subject.branchId.localeCompare(b.subject.branchId) ||\n    a.subject.id.localeCompare(b.subject.id);");
+wr('src/lib/library.ts', l);
+
+// ---- 6. tests: legacy literals -> helper; shape assertion
+fs.mkdirSync(path.join(R, 'tests/fixtures'), { recursive: true });
+let lt = rd('tests/library.test.ts').replace(/\r\n/g, '\n');
+lt = lt.replace(/'(cse-sem2-ord4-csn12401|cse-sem4-ord2-csn14401)'/g, (m, id) => `uidOf('${id}')`);
+lt = lt.replace("import { SUBJECTS } from '@/data/academicData';", "import { SUBJECTS } from '@/data/academicData';\nimport subjectAliases from '../data/subject-id-aliases.json';");
+lt = lt.replace("const f = (over", "const uidOf = (legacy: string) => (subjectAliases.aliases as Record<string, string>)[legacy];\nconst f = (over");
+wr('tests/library.test.ts', lt);
+let rt = rd('tests/resourceData.test.ts').replace(/\r\n/g, '\n');
+must(rt, "expect(s.id.startsWith(`${s.branchId}-sem${s.semester}-ord`), s.id).toBe(true);\n      expect(s.id).toMatch(/^[a-z0-9-]+$/);");
+rt = rt.replace("expect(s.id.startsWith(`${s.branchId}-sem${s.semester}-ord`), s.id).toBe(true);\n      expect(s.id).toMatch(/^[a-z0-9-]+$/);", "expect(s.id, s.id).toMatch(/^sub_[a-z2-7]{10}$/);");
+rt = rt.replace("embeds branch and semester in every id so ids are stable and routable", "uses the permanent opaque id format for every subject");
+wr('tests/resourceData.test.ts', rt);
+
+// pre-migration link fixture, taken from the REAL repo seeds (before any change)
+const resSrc = fs.readFileSync(real + '/src/data/resourcesData.ts', 'utf8');
+const pqSrc = fs.readFileSync(real + '/src/data/practiceQuestionsData.ts', 'utf8');
+const fx = { resources: {}, questions: {} };
+for (const m of resSrc.matchAll(/id: '(res-[^']+)',[\s\S]*?\n\s+subjectId: '([^']+)'/g)) fx.resources[m[1]] = m[2];
+for (const m of pqSrc.matchAll(/id: '(pq-[^']+)',\s*subjectId: '([^']+)'/g)) fx.questions[m[1]] = m[2];
+wr('tests/fixtures/pre-migration-links.json', JSON.stringify(fx, null, 2) + '\n');
+console.log('patched; fixture resources', Object.keys(fx.resources).length, 'questions', Object.keys(fx.questions).length);

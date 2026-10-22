@@ -1,4 +1,10 @@
 import type { ResourceCategory, ResourceItem, Subject } from '@/types';
+import subjectAliases from '../../data/subject-id-aliases.json';
+
+/** Old ids (from bookmarks and shared links) resolve to the permanent id. Unknown values pass through. */
+export function resolveSubjectId(id: string): string {
+  return (subjectAliases.aliases as Record<string, string>)[id] ?? id;
+}
 
 /**
  * Pure search / filter / sort logic for the resource library.
@@ -42,7 +48,7 @@ export function parseFilters(params: { get(name: string): string | null }): Libr
     branch: params.get('branch') ?? '',
     year: params.get('year') ?? '',
     semester: /^[1-8]$/.test(params.get('semester') ?? '') ? (params.get('semester') as string) : '',
-    subject: params.get('subject') ?? '',
+    subject: resolveSubjectId(params.get('subject') ?? ''),
     type: params.get('type') ?? '',
     sort: VALID_SORTS.has(sort) ? (sort as LibrarySort) : 'relevance',
   };
@@ -115,6 +121,9 @@ export function searchSubjects(subjects: Subject[], resources: ResourceItem[], f
   const byStructure = (a: SubjectResult, b: SubjectResult) =>
     a.subject.semester - b.subject.semester ||
     (a.subject.order ?? 0) - (b.subject.order ?? 0) ||
+    // Before the move to opaque ids this tie-break was the id itself, which began with the branch id.
+    // Branch id first keeps the displayed order identical.
+    a.subject.branchId.localeCompare(b.subject.branchId) ||
     a.subject.id.localeCompare(b.subject.id);
 
   scored.sort((a, b) => {

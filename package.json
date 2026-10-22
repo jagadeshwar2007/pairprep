@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:subject-uids": "node scripts/check_subject_uid_immutability.js"
   },
   "dependencies": {
     "clsx": "^2.1.1",

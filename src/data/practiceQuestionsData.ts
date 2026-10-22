@@ -3,9 +3,9 @@ import { SUBJECTS } from '@/data/academicData';
 
 /** Subjects that have practice questions (ids come from the subject dataset). */
 export const PRACTICE_SUBJECTS = [
-  { subjectId: 'cse-sem2-ord4-csn12401', label: 'Data Structures' },
-  { subjectId: 'cse-sem4-ord2-csn14401', label: 'Operating Systems' },
-  { subjectId: 'cse-sem1-ord2-man11101', label: 'Mathematics I' },
+  { subjectId: 'sub_aqje32oxeo', label: 'Data Structures' },
+  { subjectId: 'sub_s7k2q56ezg', label: 'Operating Systems' },
+  { subjectId: 'sub_h54b7zo6ik', label: 'Mathematics I' },
 ] as const;
 
 type PracticeQuestionSeed = Omit<PracticeQuestion, 'subjectName'>;
@@ -21,7 +21,8 @@ function hydrateQuestion(seed: PracticeQuestionSeed): PracticeQuestion {
 const PRACTICE_QUESTION_SEEDS: PracticeQuestionSeed[] = [
   {
     id: 'pq-ds-01',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     topic: 'Binary Search Trees & Balancing',
     difficulty: 'Medium',
     question: 'What is the worst-case time complexity of searching an element in an un-balanced Binary Search Tree (BST) with n nodes versus an AVL Tree?',
@@ -38,7 +39,8 @@ const PRACTICE_QUESTION_SEEDS: PracticeQuestionSeed[] = [
   },
   {
     id: 'pq-ds-02',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     topic: 'Graph Algorithms',
     difficulty: 'Hard',
     question: 'Consider a directed graph with negative edge weights but no negative cycles. Which algorithm is guaranteed to find single-source shortest paths correctly?',
@@ -55,7 +57,8 @@ const PRACTICE_QUESTION_SEEDS: PracticeQuestionSeed[] = [
   },
   {
     id: 'pq-ds-03',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     topic: 'Sorting & Heaps',
     difficulty: 'Easy',
     question: 'What is the time complexity to build a binary max-heap from an unordered array of n elements using the bottom-up Heapify approach?',
@@ -72,7 +75,8 @@ const PRACTICE_QUESTION_SEEDS: PracticeQuestionSeed[] = [
   },
   {
     id: 'pq-os-01',
-    subjectId: 'cse-sem4-ord2-csn14401',
+    subjectId: 'sub_s7k2q56ezg', // was cse-sem4-ord2-csn14401
+    subjectMapping: { status: 'unverified' },
     topic: 'Deadlocks & Resource Allocation',
     difficulty: 'Medium',
     question: 'Which of the following is NOT one of the four Coffman conditions necessary for a deadlock to occur?',
@@ -89,7 +93,8 @@ const PRACTICE_QUESTION_SEEDS: PracticeQuestionSeed[] = [
   },
   {
     id: 'pq-math-01',
-    subjectId: 'cse-sem1-ord2-man11101',
+    subjectId: 'sub_h54b7zo6ik', // was cse-sem1-ord2-man11101
+    subjectMapping: { status: 'unverified' },
     topic: 'Linear Algebra & Matrices',
     difficulty: 'Easy',
     question: 'If A is a 3×3 real symmetric matrix with eigenvalues 2, 3, and 5, what is the determinant of matrix A?',

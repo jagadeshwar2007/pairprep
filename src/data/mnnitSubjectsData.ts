@@ -5,6 +5,7 @@
 import { Subject, Branch } from '@/types';
 
 export interface MnnitSubjectRecord extends Subject {
+  legacyIds: string[];
   branch: string;
   branchCode: string;
   order: number;
@@ -45,7 +46,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
   ],
   missingCodeSamples: [
   {
-    "id": "cse-sem1-ord7-environment-and-climate-change",
+    "id": "sub_f3cx5hyz7o",
     "branch": "Computer Science & Engineering",
     "semester": 1,
     "order": 7,
@@ -53,7 +54,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "audit"
   },
   {
-    "id": "ece-sem1-ord1-physics-chemistry",
+    "id": "sub_oq6ctlzoeu",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 1,
@@ -61,7 +62,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "core"
   },
   {
-    "id": "ece-sem1-ord2-mathematics-i",
+    "id": "sub_vlqft57tqz",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 2,
@@ -69,7 +70,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "core"
   },
   {
-    "id": "ece-sem1-ord3-professional-communication-introduction-to-ai-and-machine-learning",
+    "id": "sub_qyni24uaab",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 3,
@@ -77,7 +78,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "core"
   },
   {
-    "id": "ece-sem1-ord4-basic-electronics",
+    "id": "sub_sw4zdtbdfb",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 4,
@@ -85,7 +86,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "core"
   },
   {
-    "id": "ece-sem1-ord5-digital-electronics",
+    "id": "sub_hsefac2rw2",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 5,
@@ -93,7 +94,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "core"
   },
   {
-    "id": "ece-sem1-ord6-electronics-workshop-and-manufacturing-processes-cad-for-electronics",
+    "id": "sub_jovoxcbxrm",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 6,
@@ -101,7 +102,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "core"
   },
   {
-    "id": "ece-sem1-ord7-environment-and-climate-change",
+    "id": "sub_ru4xeuojax",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 7,
@@ -109,7 +110,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "audit"
   },
   {
-    "id": "ece-sem1-ord8-extra-academic-activity-a-b",
+    "id": "sub_tcugrddfhr",
     "branch": "Electronics & Communication Engineering",
     "semester": 1,
     "order": 8,
@@ -117,7 +118,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "type": "eaa"
   },
   {
-    "id": "ece-sem2-ord1-chemistry-physics",
+    "id": "sub_am5hmt4cyc",
     "branch": "Electronics & Communication Engineering",
     "semester": 2,
     "order": 1,
@@ -127,7 +128,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
 ],
   questionableCodeSamples: [
   {
-    "id": "cse-sem1-ord6-cs12105",
+    "id": "sub_guk55fq7zk",
     "branch": "Computer Science & Engineering",
     "semester": 1,
     "order": 6,
@@ -136,7 +137,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "note": "Code as printed in source (likely typo for CSN1xxxx)"
   },
   {
-    "id": "cse-sem2-ord5-csn12101",
+    "id": "sub_tvbyqupzwo",
     "branch": "Computer Science & Engineering",
     "semester": 2,
     "order": 5,
@@ -145,7 +146,7 @@ export const MNNIT_SUBJECTS_VALIDATION_REPORT: DatasetValidationReport = {
     "note": "Core Engineering Essentials Course-III; duplicate title as printed"
   },
   {
-    "id": "ee-sem1-ord3-ma-1101",
+    "id": "sub_csfwpovrnz",
     "branch": "Electrical Engineering",
     "semester": 1,
     "order": 3,
@@ -346,7 +347,10 @@ export const MNNIT_BTECH_BRANCHES: Branch[] = [
 
 export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
   {
-    "id": "cse-sem1-ord1-cyn11502",
+    "id": "sub_jevmo2uc7k",
+    "legacyIds": [
+      "cse-sem1-ord1-cyn11502"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -377,7 +381,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord2-man11101",
+    "id": "sub_h54b7zo6ik",
+    "legacyIds": [
+      "cse-sem1-ord2-man11101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -408,7 +415,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord3-hsn11600",
+    "id": "sub_f2zx6b7iqs",
+    "legacyIds": [
+      "cse-sem1-ord3-hsn11600"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -439,7 +449,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord4-csn11101",
+    "id": "sub_msezgcxs36",
+    "legacyIds": [
+      "cse-sem1-ord4-csn11101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -470,7 +483,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord5-csn11102",
+    "id": "sub_cqbaydmn6t",
+    "legacyIds": [
+      "cse-sem1-ord5-csn11102"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -501,7 +517,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord6-cs12105",
+    "id": "sub_guk55fq7zk",
+    "legacyIds": [
+      "cse-sem1-ord6-cs12105"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -532,7 +551,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord7-environment-and-climate-change",
+    "id": "sub_f3cx5hyz7o",
+    "legacyIds": [
+      "cse-sem1-ord7-environment-and-climate-change"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -563,7 +585,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem1-ord8-ean11700-ean11710",
+    "id": "sub_cywcsbogab",
+    "legacyIds": [
+      "cse-sem1-ord8-ean11700-ean11710"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -594,7 +619,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord1-phn12502",
+    "id": "sub_oywszgryjk",
+    "legacyIds": [
+      "cse-sem2-ord1-phn12502"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -625,7 +653,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord2-man12106",
+    "id": "sub_5kaa72hrqt",
+    "legacyIds": [
+      "cse-sem2-ord2-man12106"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -656,7 +687,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord3-csn12601",
+    "id": "sub_jqlp2fofsp",
+    "legacyIds": [
+      "cse-sem2-ord3-csn12601"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -687,7 +721,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord4-csn12401",
+    "id": "sub_aqje32oxeo",
+    "legacyIds": [
+      "cse-sem2-ord4-csn12401"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -718,7 +755,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord5-csn12101",
+    "id": "sub_tvbyqupzwo",
+    "legacyIds": [
+      "cse-sem2-ord5-csn12101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -749,7 +789,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord6-csn12602",
+    "id": "sub_5xadha54rz",
+    "legacyIds": [
+      "cse-sem2-ord6-csn12602"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -780,7 +823,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem2-ord7-ean12700-ean12710",
+    "id": "sub_z7liarnkno",
+    "legacyIds": [
+      "cse-sem2-ord7-ean12700-ean12710"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -811,7 +857,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem3-ord1-csn13400",
+    "id": "sub_3fdnqvb7xz",
+    "legacyIds": [
+      "cse-sem3-ord1-csn13400"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -842,7 +891,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem3-ord2-csn13401",
+    "id": "sub_7dclmxmtzp",
+    "legacyIds": [
+      "cse-sem3-ord2-csn13401"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -873,7 +925,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem3-ord3-csn13600",
+    "id": "sub_7f3utvmdup",
+    "legacyIds": [
+      "cse-sem3-ord3-csn13600"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -904,7 +959,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem3-ord4-csn13101",
+    "id": "sub_rvohuktpil",
+    "legacyIds": [
+      "cse-sem3-ord4-csn13101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -935,7 +993,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem3-ord5-csn13402",
+    "id": "sub_lfdkldt4h4",
+    "legacyIds": [
+      "cse-sem3-ord5-csn13402"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -966,7 +1027,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem3-ord6-ean13700-ean13710",
+    "id": "sub_lmrioiprw3",
+    "legacyIds": [
+      "cse-sem3-ord6-ean13700-ean13710"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -997,7 +1061,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem4-ord1-csn14400",
+    "id": "sub_amwxiqexio",
+    "legacyIds": [
+      "cse-sem4-ord1-csn14400"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1028,7 +1095,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem4-ord2-csn14401",
+    "id": "sub_s7k2q56ezg",
+    "legacyIds": [
+      "cse-sem4-ord2-csn14401"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1059,7 +1129,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem4-ord3-csn14101",
+    "id": "sub_qg6jfcf4wu",
+    "legacyIds": [
+      "cse-sem4-ord3-csn14101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1090,7 +1163,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem4-ord4-csn14402",
+    "id": "sub_w3ukdbgzwd",
+    "legacyIds": [
+      "cse-sem4-ord4-csn14402"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1121,7 +1197,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem4-ord5-csn14403",
+    "id": "sub_775qvibnsu",
+    "legacyIds": [
+      "cse-sem4-ord5-csn14403"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1152,7 +1231,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem4-ord6-ean14700-ean14710",
+    "id": "sub_nlculdwfap",
+    "legacyIds": [
+      "cse-sem4-ord6-ean14700-ean14710"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1183,7 +1265,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem5-ord1-csn15400",
+    "id": "sub_e4lmlmjgyf",
+    "legacyIds": [
+      "cse-sem5-ord1-csn15400"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1214,7 +1299,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem5-ord2-csn15401",
+    "id": "sub_vcpvg46zuc",
+    "legacyIds": [
+      "cse-sem5-ord2-csn15401"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1245,7 +1333,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem5-ord3-csn15402",
+    "id": "sub_fibzxvkubo",
+    "legacyIds": [
+      "cse-sem5-ord3-csn15402"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1276,7 +1367,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem5-ord4-csn15101",
+    "id": "sub_bjm2kz3j5m",
+    "legacyIds": [
+      "cse-sem5-ord4-csn15101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1307,7 +1401,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem5-ord5-csn15403",
+    "id": "sub_em5f72dpn5",
+    "legacyIds": [
+      "cse-sem5-ord5-csn15403"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1338,7 +1435,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem6-ord1-csn16101",
+    "id": "sub_muwmkimdcy",
+    "legacyIds": [
+      "cse-sem6-ord1-csn16101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1369,7 +1469,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem6-ord2-csn16102",
+    "id": "sub_7izm4n6myn",
+    "legacyIds": [
+      "cse-sem6-ord2-csn16102"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1400,7 +1503,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem6-ord3-csn16400",
+    "id": "sub_7gu5dglglu",
+    "legacyIds": [
+      "cse-sem6-ord3-csn16400"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1431,7 +1537,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem6-ord4-csn16250-csn16255",
+    "id": "sub_5i2lgfxofb",
+    "legacyIds": [
+      "cse-sem6-ord4-csn16250-csn16255"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1462,7 +1571,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem6-ord5-csn16401-csn16405",
+    "id": "sub_iiz3nlmz3o",
+    "legacyIds": [
+      "cse-sem6-ord5-csn16401-csn16405"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1493,7 +1605,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem7-ord1-csn17101",
+    "id": "sub_bfqrn35f5b",
+    "legacyIds": [
+      "cse-sem7-ord1-csn17101"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1524,7 +1639,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem7-ord2-csn17400",
+    "id": "sub_72myj45ugs",
+    "legacyIds": [
+      "cse-sem7-ord2-csn17400"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1555,7 +1673,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem7-ord3-csn17600",
+    "id": "sub_wb4ofi7szu",
+    "legacyIds": [
+      "cse-sem7-ord3-csn17600"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1586,7 +1707,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem7-ord4-csn17250-csn17259",
+    "id": "sub_3h6seedctc",
+    "legacyIds": [
+      "cse-sem7-ord4-csn17250-csn17259"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1617,7 +1741,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem7-ord5-csn17351",
+    "id": "sub_urrohnctw7",
+    "legacyIds": [
+      "cse-sem7-ord5-csn17351"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1648,7 +1775,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "cse-sem8-ord1-csn18351",
+    "id": "sub_psvxdsnlxd",
+    "legacyIds": [
+      "cse-sem8-ord1-csn18351"
+    ],
     "branch": "Computer Science & Engineering",
     "branchId": "cse",
     "branchCode": "CSE",
@@ -1679,7 +1809,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord1-physics-chemistry",
+    "id": "sub_oq6ctlzoeu",
+    "legacyIds": [
+      "ece-sem1-ord1-physics-chemistry"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1710,7 +1843,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord2-mathematics-i",
+    "id": "sub_vlqft57tqz",
+    "legacyIds": [
+      "ece-sem1-ord2-mathematics-i"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1741,7 +1877,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord3-professional-communication-introduction-to-ai-and-machine-learning",
+    "id": "sub_qyni24uaab",
+    "legacyIds": [
+      "ece-sem1-ord3-professional-communication-introduction-to-ai-and-machine-learning"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1772,7 +1911,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord4-basic-electronics",
+    "id": "sub_sw4zdtbdfb",
+    "legacyIds": [
+      "ece-sem1-ord4-basic-electronics"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1803,7 +1945,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord5-digital-electronics",
+    "id": "sub_hsefac2rw2",
+    "legacyIds": [
+      "ece-sem1-ord5-digital-electronics"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1834,7 +1979,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord6-electronics-workshop-and-manufacturing-processes-cad-for-electronics",
+    "id": "sub_jovoxcbxrm",
+    "legacyIds": [
+      "ece-sem1-ord6-electronics-workshop-and-manufacturing-processes-cad-for-electronics"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1865,7 +2013,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord7-environment-and-climate-change",
+    "id": "sub_ru4xeuojax",
+    "legacyIds": [
+      "ece-sem1-ord7-environment-and-climate-change"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1896,7 +2047,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem1-ord8-extra-academic-activity-a-b",
+    "id": "sub_tcugrddfhr",
+    "legacyIds": [
+      "ece-sem1-ord8-extra-academic-activity-a-b"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1927,7 +2081,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord1-chemistry-physics",
+    "id": "sub_am5hmt4cyc",
+    "legacyIds": [
+      "ece-sem2-ord1-chemistry-physics"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1958,7 +2115,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord2-mathematics-ii",
+    "id": "sub_bwy646uxec",
+    "legacyIds": [
+      "ece-sem2-ord2-mathematics-ii"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -1989,7 +2149,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord3-introduction-to-ai-and-machine-learning-professional-communication",
+    "id": "sub_rta3npwmia",
+    "legacyIds": [
+      "ece-sem2-ord3-introduction-to-ai-and-machine-learning-professional-communication"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2020,7 +2183,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord4-principles-of-electronics-engineering",
+    "id": "sub_6bn3wkkwal",
+    "legacyIds": [
+      "ece-sem2-ord4-principles-of-electronics-engineering"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2051,7 +2217,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord5-principles-of-communication-engineering",
+    "id": "sub_5m5cnqiiko",
+    "legacyIds": [
+      "ece-sem2-ord5-principles-of-communication-engineering"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2082,7 +2251,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord6-cad-for-electronics-electronics-workshop-and-manufacturing-processes",
+    "id": "sub_vb5guoixo5",
+    "legacyIds": [
+      "ece-sem2-ord6-cad-for-electronics-electronics-workshop-and-manufacturing-processes"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2113,7 +2285,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem2-ord7-extra-academic-activity-a-b",
+    "id": "sub_iuiaacclso",
+    "legacyIds": [
+      "ece-sem2-ord7-extra-academic-activity-a-b"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2144,7 +2319,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord1-ecn13101",
+    "id": "sub_6byyxtg67k",
+    "legacyIds": [
+      "ece-sem3-ord1-ecn13101"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2175,7 +2353,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord2-ecn13102",
+    "id": "sub_qa4fvqr2ba",
+    "legacyIds": [
+      "ece-sem3-ord2-ecn13102"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2206,7 +2387,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord3-csn13404",
+    "id": "sub_dcmuzus3ix",
+    "legacyIds": [
+      "ece-sem3-ord3-csn13404"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2237,7 +2421,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord4-een13401",
+    "id": "sub_kanwj44fmb",
+    "legacyIds": [
+      "ece-sem3-ord4-een13401"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2268,7 +2455,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord5-ecn13103",
+    "id": "sub_nsw7hevpem",
+    "legacyIds": [
+      "ece-sem3-ord5-ecn13103"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2299,7 +2489,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord6-ecn13104",
+    "id": "sub_ld2f2y7zz3",
+    "legacyIds": [
+      "ece-sem3-ord6-ecn13104"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2330,7 +2523,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord7-hsn13602",
+    "id": "sub_2cvyfc4d4o",
+    "legacyIds": [
+      "ece-sem3-ord7-hsn13602"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2361,7 +2557,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem3-ord8-ean13700",
+    "id": "sub_23dn4blxse",
+    "legacyIds": [
+      "ece-sem3-ord8-ean13700"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2392,7 +2591,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord1-ecn14101",
+    "id": "sub_ql326jizr6",
+    "legacyIds": [
+      "ece-sem4-ord1-ecn14101"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2423,7 +2625,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord2-ecn14102",
+    "id": "sub_b3llyoend2",
+    "legacyIds": [
+      "ece-sem4-ord2-ecn14102"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2454,7 +2659,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord3-een14401",
+    "id": "sub_bx2eskaghp",
+    "legacyIds": [
+      "ece-sem4-ord3-een14401"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2485,7 +2693,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord4-ecn14103",
+    "id": "sub_hqtcphoxgq",
+    "legacyIds": [
+      "ece-sem4-ord4-ecn14103"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2516,7 +2727,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord5-ecn14104",
+    "id": "sub_42b7axz3lt",
+    "legacyIds": [
+      "ece-sem4-ord5-ecn14104"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2547,7 +2761,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord6-hsn14601",
+    "id": "sub_otnjhdkjnf",
+    "legacyIds": [
+      "ece-sem4-ord6-hsn14601"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2578,7 +2795,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem4-ord7-ean14700-ean14702",
+    "id": "sub_kfggz5cmef",
+    "legacyIds": [
+      "ece-sem4-ord7-ean14700-ean14702"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2609,7 +2829,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord1-ecn15101",
+    "id": "sub_cgsvbv3d47",
+    "legacyIds": [
+      "ece-sem5-ord1-ecn15101"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2640,7 +2863,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord2-ecn15102",
+    "id": "sub_v6ugns2l57",
+    "legacyIds": [
+      "ece-sem5-ord2-ecn15102"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2671,7 +2897,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord3-ecn15103",
+    "id": "sub_rqryneciay",
+    "legacyIds": [
+      "ece-sem5-ord3-ecn15103"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2702,7 +2931,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord4-ecn15104",
+    "id": "sub_akehjudhve",
+    "legacyIds": [
+      "ece-sem5-ord4-ecn15104"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2733,7 +2965,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord5-ecn15105",
+    "id": "sub_5lloirco25",
+    "legacyIds": [
+      "ece-sem5-ord5-ecn15105"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2764,7 +2999,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord6-ecn15106",
+    "id": "sub_ymgxhj3wdl",
+    "legacyIds": [
+      "ece-sem5-ord6-ecn15106"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2795,7 +3033,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem5-ord7-ecn15250-ecn15255",
+    "id": "sub_d4jazezsap",
+    "legacyIds": [
+      "ece-sem5-ord7-ecn15250-ecn15255"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2826,7 +3067,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem6-ord1-ecn16101",
+    "id": "sub_4ixvwnvyux",
+    "legacyIds": [
+      "ece-sem6-ord1-ecn16101"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2857,7 +3101,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem6-ord2-ecn16102",
+    "id": "sub_5xq646k5pa",
+    "legacyIds": [
+      "ece-sem6-ord2-ecn16102"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2888,7 +3135,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem6-ord3-ecn16103",
+    "id": "sub_4aj3fcj7da",
+    "legacyIds": [
+      "ece-sem6-ord3-ecn16103"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2919,7 +3169,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem6-ord4-hsn16xxx",
+    "id": "sub_x3stes24pk",
+    "legacyIds": [
+      "ece-sem6-ord4-hsn16xxx"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2950,7 +3203,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem6-ord5-ecn16250-ecn16257",
+    "id": "sub_fzopks7eew",
+    "legacyIds": [
+      "ece-sem6-ord5-ecn16250-ecn16257"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -2981,7 +3237,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem6-ord6-ecn16275-ecn16282",
+    "id": "sub_utxulkopee",
+    "legacyIds": [
+      "ece-sem6-ord6-ecn16275-ecn16282"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3012,7 +3271,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem7-ord1-ecn17101",
+    "id": "sub_vl2cvv6not",
+    "legacyIds": [
+      "ece-sem7-ord1-ecn17101"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3043,7 +3305,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem7-ord2-ecn17102",
+    "id": "sub_ietqmdkvum",
+    "legacyIds": [
+      "ece-sem7-ord2-ecn17102"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3074,7 +3339,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem7-ord3-ecn17250-ecn17256",
+    "id": "sub_szcsmxlakp",
+    "legacyIds": [
+      "ece-sem7-ord3-ecn17250-ecn17256"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3105,7 +3373,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem7-ord4-ecn17275-ecn17281",
+    "id": "sub_3thzpkcmt2",
+    "legacyIds": [
+      "ece-sem7-ord4-ecn17275-ecn17281"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3136,7 +3407,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem7-ord5-ecn17351",
+    "id": "sub_ehyhgnsw6a",
+    "legacyIds": [
+      "ece-sem7-ord5-ecn17351"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3167,7 +3441,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ece-sem8-ord1-ecn18351",
+    "id": "sub_ht6nceond4",
+    "legacyIds": [
+      "ece-sem8-ord1-ecn18351"
+    ],
     "branch": "Electronics & Communication Engineering",
     "branchId": "ece",
     "branchCode": "ECE",
@@ -3198,7 +3475,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord1-physics-chemistry",
+    "id": "sub_had2od765a",
+    "legacyIds": [
+      "ce-sem1-ord1-physics-chemistry"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3229,7 +3509,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord2-mathematics-i",
+    "id": "sub_5y5x2fe3wy",
+    "legacyIds": [
+      "ce-sem1-ord2-mathematics-i"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3260,7 +3543,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord3-professional-communication",
+    "id": "sub_5bj63uzg6l",
+    "legacyIds": [
+      "ce-sem1-ord3-professional-communication"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3291,7 +3577,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord4-cen11101",
+    "id": "sub_ssoi6nimwv",
+    "legacyIds": [
+      "ce-sem1-ord4-cen11101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3322,7 +3611,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord5-cen11102",
+    "id": "sub_yszutv2ijs",
+    "legacyIds": [
+      "ce-sem1-ord5-cen11102"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3353,7 +3645,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord6-cen11600",
+    "id": "sub_z7fkwumhux",
+    "legacyIds": [
+      "ce-sem1-ord6-cen11600"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3384,7 +3679,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord7-environment-and-climate-change",
+    "id": "sub_avkvi4mxlv",
+    "legacyIds": [
+      "ce-sem1-ord7-environment-and-climate-change"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3415,7 +3713,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem1-ord8-professional-ethics-social-values",
+    "id": "sub_p66uvikep6",
+    "legacyIds": [
+      "ce-sem1-ord8-professional-ethics-social-values"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3446,7 +3747,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord1-chemistry-physics",
+    "id": "sub_isiopjfepv",
+    "legacyIds": [
+      "ce-sem2-ord1-chemistry-physics"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3477,7 +3781,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord2-mathematics-ii",
+    "id": "sub_n4tbvkobrq",
+    "legacyIds": [
+      "ce-sem2-ord2-mathematics-ii"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3508,7 +3815,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord3-introduction-to-ai-and-machine-learning",
+    "id": "sub_y4tspk6wwb",
+    "legacyIds": [
+      "ce-sem2-ord3-introduction-to-ai-and-machine-learning"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3539,7 +3849,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord4-cen12400cen12401cen12402",
+    "id": "sub_6c3i77t7ev",
+    "legacyIds": [
+      "ce-sem2-ord4-cen12400cen12401cen12402"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3570,7 +3883,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord5-cen12101",
+    "id": "sub_sn3pzsjslp",
+    "legacyIds": [
+      "ce-sem2-ord5-cen12101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3601,7 +3917,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord6-workshop-manufacturing-processes",
+    "id": "sub_4srmuudi54",
+    "legacyIds": [
+      "ce-sem2-ord6-workshop-manufacturing-processes"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3632,7 +3951,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem2-ord7-extra-academic-activity-yoga-ayush-ncc-nss-language-health-nutrition-self-defence",
+    "id": "sub_p6atxti75d",
+    "legacyIds": [
+      "ce-sem2-ord7-extra-academic-activity-yoga-ayush-ncc-nss-language-health-nutrition-self-defence"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3663,7 +3985,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord1-management-concepts-and-applications",
+    "id": "sub_4cyxsuh55x",
+    "legacyIds": [
+      "ce-sem3-ord1-management-concepts-and-applications"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3694,7 +4019,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord2-amn13102",
+    "id": "sub_vwt52vpykx",
+    "legacyIds": [
+      "ce-sem3-ord2-amn13102"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3725,7 +4053,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord3-cen13101",
+    "id": "sub_lzdfho6qkl",
+    "legacyIds": [
+      "ce-sem3-ord3-cen13101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3756,7 +4087,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord4-amn13103",
+    "id": "sub_45xvhpp4a7",
+    "legacyIds": [
+      "ce-sem3-ord4-amn13103"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3787,7 +4121,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord5-cen13102",
+    "id": "sub_44jgx6xz7t",
+    "legacyIds": [
+      "ce-sem3-ord5-cen13102"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3818,7 +4155,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord6-cen13103",
+    "id": "sub_mabopk6phm",
+    "legacyIds": [
+      "ce-sem3-ord6-cen13103"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3849,7 +4189,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem3-ord7-extra-academic-activity-b",
+    "id": "sub_to36dxx66y",
+    "legacyIds": [
+      "ce-sem3-ord7-extra-academic-activity-b"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3880,7 +4223,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord1-business-economics",
+    "id": "sub_ar62gptbni",
+    "legacyIds": [
+      "ce-sem4-ord1-business-economics"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3911,7 +4257,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord2-cen14101",
+    "id": "sub_743nds5eow",
+    "legacyIds": [
+      "ce-sem4-ord2-cen14101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3942,7 +4291,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord3-amn14101",
+    "id": "sub_tcjzg7dyxw",
+    "legacyIds": [
+      "ce-sem4-ord3-amn14101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -3973,7 +4325,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord4-cen14102",
+    "id": "sub_2io63p7hsc",
+    "legacyIds": [
+      "ce-sem4-ord4-cen14102"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4004,7 +4359,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord5-cen14103",
+    "id": "sub_nyrunv6hyj",
+    "legacyIds": [
+      "ce-sem4-ord5-cen14103"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4035,7 +4393,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord6-cen14104",
+    "id": "sub_veokmjoswc",
+    "legacyIds": [
+      "ce-sem4-ord6-cen14104"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4066,7 +4427,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem4-ord7-extra-academic-activity-b",
+    "id": "sub_etnpvxfky7",
+    "legacyIds": [
+      "ce-sem4-ord7-extra-academic-activity-b"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4097,7 +4461,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem5-ord1-cen15101",
+    "id": "sub_rpttlhdoz6",
+    "legacyIds": [
+      "ce-sem5-ord1-cen15101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4128,7 +4495,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem5-ord2-cen15102",
+    "id": "sub_c5uuk5e6ne",
+    "legacyIds": [
+      "ce-sem5-ord2-cen15102"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4159,7 +4529,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem5-ord3-cen15103",
+    "id": "sub_cad2zu4qlp",
+    "legacyIds": [
+      "ce-sem5-ord3-cen15103"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4190,7 +4563,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem5-ord4-cen15104",
+    "id": "sub_7n5xm2dvfa",
+    "legacyIds": [
+      "ce-sem5-ord4-cen15104"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4221,7 +4597,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem5-ord5-cen15105",
+    "id": "sub_6qviadz45f",
+    "legacyIds": [
+      "ce-sem5-ord5-cen15105"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4252,7 +4631,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem5-ord6-amn15101",
+    "id": "sub_zjwgsxrrft",
+    "legacyIds": [
+      "ce-sem5-ord6-amn15101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4283,7 +4665,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord1-cen16101",
+    "id": "sub_mf3k6hotrk",
+    "legacyIds": [
+      "ce-sem6-ord1-cen16101"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4314,7 +4699,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord2-cen16102",
+    "id": "sub_twg6ea7236",
+    "legacyIds": [
+      "ce-sem6-ord2-cen16102"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4345,7 +4733,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord3-cen16103",
+    "id": "sub_nmcth2b5bl",
+    "legacyIds": [
+      "ce-sem6-ord3-cen16103"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4376,7 +4767,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord4-cen16300",
+    "id": "sub_wuynum3cz6",
+    "legacyIds": [
+      "ce-sem6-ord4-cen16300"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4407,7 +4801,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord5-cen16104",
+    "id": "sub_jihwv2fx6h",
+    "legacyIds": [
+      "ce-sem6-ord5-cen16104"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4438,7 +4835,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord6-professional-elective-i",
+    "id": "sub_hx7ct52sqx",
+    "legacyIds": [
+      "ce-sem6-ord6-professional-elective-i"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4469,7 +4869,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem6-ord7-soft-skills-and-personality-development",
+    "id": "sub_ee4lyxctqh",
+    "legacyIds": [
+      "ce-sem6-ord7-soft-skills-and-personality-development"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4500,7 +4903,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem7-ord1-railway-airport-engineering",
+    "id": "sub_udleercfgc",
+    "legacyIds": [
+      "ce-sem7-ord1-railway-airport-engineering"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4531,7 +4937,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem7-ord2-earthquake-resistant-design",
+    "id": "sub_qecojpf4gs",
+    "legacyIds": [
+      "ce-sem7-ord2-earthquake-resistant-design"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4562,7 +4971,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem7-ord3-professional-elective-ii",
+    "id": "sub_qmzymyejjf",
+    "legacyIds": [
+      "ce-sem7-ord3-professional-elective-ii"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4593,7 +5005,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ce-sem8-ord1-job-orientation-group-project-research",
+    "id": "sub_r4fnadx7kt",
+    "legacyIds": [
+      "ce-sem8-ord1-job-orientation-group-project-research"
+    ],
     "branch": "Civil Engineering",
     "branchId": "ce",
     "branchCode": "CE",
@@ -4624,7 +5039,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord1-cyn11502",
+    "id": "sub_5ow7lbwmt5",
+    "legacyIds": [
+      "me-sem1-ord1-cyn11502"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4655,7 +5073,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord2-man11101",
+    "id": "sub_fdll7jqx5j",
+    "legacyIds": [
+      "me-sem1-ord2-man11101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4686,7 +5107,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord3-hsn11600",
+    "id": "sub_okyktgv3uo",
+    "legacyIds": [
+      "me-sem1-ord3-hsn11600"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4717,7 +5141,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord4-amn11101",
+    "id": "sub_twdphkzhjs",
+    "legacyIds": [
+      "me-sem1-ord4-amn11101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4748,7 +5175,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord5-men11101",
+    "id": "sub_47gx4n77fc",
+    "legacyIds": [
+      "me-sem1-ord5-men11101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4779,7 +5209,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord6-men11602",
+    "id": "sub_vmct72q6jh",
+    "legacyIds": [
+      "me-sem1-ord6-men11602"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4810,7 +5243,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord7-idn11600",
+    "id": "sub_za6kpmtpyi",
+    "legacyIds": [
+      "me-sem1-ord7-idn11600"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4841,7 +5277,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem1-ord8-ean12701-ean12707",
+    "id": "sub_xfhxldehm2",
+    "legacyIds": [
+      "me-sem1-ord8-ean12701-ean12707"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4872,7 +5311,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord1-phn12502",
+    "id": "sub_ntl5fqkwxo",
+    "legacyIds": [
+      "me-sem2-ord1-phn12502"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4903,7 +5345,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord2-man12106",
+    "id": "sub_wl2yayybcp",
+    "legacyIds": [
+      "me-sem2-ord2-man12106"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4934,7 +5379,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord3-csn12601",
+    "id": "sub_wegs3gcop4",
+    "legacyIds": [
+      "me-sem2-ord3-csn12601"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4965,7 +5413,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord4-man12107",
+    "id": "sub_bazduwwgar",
+    "legacyIds": [
+      "me-sem2-ord4-man12107"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -4996,7 +5447,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord5-amn12400",
+    "id": "sub_mgmu2xq4z4",
+    "legacyIds": [
+      "me-sem2-ord5-amn12400"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5027,7 +5481,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord6-men12601",
+    "id": "sub_qtefgawfue",
+    "legacyIds": [
+      "me-sem2-ord6-men12601"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5058,7 +5515,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem2-ord7-ean12700",
+    "id": "sub_jlzkfzjdb4",
+    "legacyIds": [
+      "me-sem2-ord7-ean12700"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5089,7 +5549,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord1-amn13101",
+    "id": "sub_4zpl4rn6en",
+    "legacyIds": [
+      "me-sem3-ord1-amn13101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5120,7 +5583,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord2-men13101",
+    "id": "sub_u4oro55b5j",
+    "legacyIds": [
+      "me-sem3-ord2-men13101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5151,7 +5617,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord3-amn13104",
+    "id": "sub_2bprt6lx5t",
+    "legacyIds": [
+      "me-sem3-ord3-amn13104"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5182,7 +5651,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord4-men13102",
+    "id": "sub_wn4ajbhcsq",
+    "legacyIds": [
+      "me-sem3-ord4-men13102"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5213,7 +5685,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord5-men13103",
+    "id": "sub_ndp7kekfeb",
+    "legacyIds": [
+      "me-sem3-ord5-men13103"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5244,7 +5719,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord6-een13200",
+    "id": "sub_ktvhvdq6mj",
+    "legacyIds": [
+      "me-sem3-ord6-een13200"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5275,7 +5753,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem3-ord7-extra-academic-activity-b",
+    "id": "sub_4wkadffpfe",
+    "legacyIds": [
+      "me-sem3-ord7-extra-academic-activity-b"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5306,7 +5787,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord1-men14101",
+    "id": "sub_yilfntl7ke",
+    "legacyIds": [
+      "me-sem4-ord1-men14101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5337,7 +5821,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord2-men14103",
+    "id": "sub_swnisfrwrn",
+    "legacyIds": [
+      "me-sem4-ord2-men14103"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5368,7 +5855,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord3-hsn14601",
+    "id": "sub_rz76mxdurt",
+    "legacyIds": [
+      "me-sem4-ord3-hsn14601"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5399,7 +5889,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord4-amn13106",
+    "id": "sub_qzpqk6mrsj",
+    "legacyIds": [
+      "me-sem4-ord4-amn13106"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5430,7 +5923,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord5-men14104",
+    "id": "sub_yfk4hyln47",
+    "legacyIds": [
+      "me-sem4-ord5-men14104"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5461,7 +5957,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord6-men14102",
+    "id": "sub_qugfaxkixv",
+    "legacyIds": [
+      "me-sem4-ord6-men14102"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5492,7 +5991,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord7-men14251-men14255",
+    "id": "sub_hy4furjgqy",
+    "legacyIds": [
+      "me-sem4-ord7-men14251-men14255"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5523,7 +6025,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem4-ord8-extra-academic-activity-b",
+    "id": "sub_kyqawnmpeg",
+    "legacyIds": [
+      "me-sem4-ord8-extra-academic-activity-b"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5554,7 +6059,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem5-ord1-men15103",
+    "id": "sub_uza3fmpflm",
+    "legacyIds": [
+      "me-sem5-ord1-men15103"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5585,7 +6093,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem5-ord2-men15102",
+    "id": "sub_rdo5sckqfc",
+    "legacyIds": [
+      "me-sem5-ord2-men15102"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5616,7 +6127,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem5-ord3-men15104",
+    "id": "sub_mbhxcojwau",
+    "legacyIds": [
+      "me-sem5-ord3-men15104"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5647,7 +6161,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem5-ord4-men15101",
+    "id": "sub_cwfa642qzc",
+    "legacyIds": [
+      "me-sem5-ord4-men15101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5678,7 +6195,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem5-ord5-men15251-men15279",
+    "id": "sub_3liwnldhvf",
+    "legacyIds": [
+      "me-sem5-ord5-men15251-men15279"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5709,7 +6229,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem5-ord6-men15251-men15279",
+    "id": "sub_7rrst2tf4d",
+    "legacyIds": [
+      "me-sem5-ord6-men15251-men15279"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5740,7 +6263,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord1-men16102",
+    "id": "sub_luicbuuuqn",
+    "legacyIds": [
+      "me-sem6-ord1-men16102"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5771,7 +6297,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord2-hsn16603",
+    "id": "sub_7kqiya7qge",
+    "legacyIds": [
+      "me-sem6-ord2-hsn16603"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5802,7 +6331,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord3-men16101",
+    "id": "sub_wkrpt27rgm",
+    "legacyIds": [
+      "me-sem6-ord3-men16101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5833,7 +6365,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord4-men16103",
+    "id": "sub_w4u3yo5qkh",
+    "legacyIds": [
+      "me-sem6-ord4-men16103"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5864,7 +6399,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord5-men16251-men16279",
+    "id": "sub_63oipxguhl",
+    "legacyIds": [
+      "me-sem6-ord5-men16251-men16279"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5895,7 +6433,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord6-men16251-men16279",
+    "id": "sub_3xvr7uhkli",
+    "legacyIds": [
+      "me-sem6-ord6-men16251-men16279"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5926,7 +6467,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem6-ord7-men16104",
+    "id": "sub_kxnu4r4z3n",
+    "legacyIds": [
+      "me-sem6-ord7-men16104"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5957,7 +6501,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem7-ord1-men17101",
+    "id": "sub_pbd4a3id4i",
+    "legacyIds": [
+      "me-sem7-ord1-men17101"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -5988,7 +6535,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem7-ord2-men17251-men17271",
+    "id": "sub_gfgocpqead",
+    "legacyIds": [
+      "me-sem7-ord2-men17251-men17271"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -6019,7 +6569,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem7-ord3-men17401-men17407",
+    "id": "sub_ifnu4nympk",
+    "legacyIds": [
+      "me-sem7-ord3-men17401-men17407"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -6050,7 +6603,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem7-ord4-hsn17602",
+    "id": "sub_e2ujsmidpr",
+    "legacyIds": [
+      "me-sem7-ord4-hsn17602"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -6081,7 +6637,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem7-ord5-men17351men17352",
+    "id": "sub_wqk37loasj",
+    "legacyIds": [
+      "me-sem7-ord5-men17351men17352"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -6112,7 +6671,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "me-sem8-ord1-men18351men18352",
+    "id": "sub_w7gxvbv4s7",
+    "legacyIds": [
+      "me-sem8-ord1-men18351men18352"
+    ],
     "branch": "Mechanical Engineering",
     "branchId": "me",
     "branchCode": "ME",
@@ -6143,7 +6705,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord1-cyn11504",
+    "id": "sub_mnbpd7w2vh",
+    "legacyIds": [
+      "pie-sem1-ord1-cyn11504"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6174,7 +6739,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord2-man11101",
+    "id": "sub_7e2yyjssqe",
+    "legacyIds": [
+      "pie-sem1-ord2-man11101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6205,7 +6773,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord3-hsn11600",
+    "id": "sub_n2gm7jgskj",
+    "legacyIds": [
+      "pie-sem1-ord3-hsn11600"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6236,7 +6807,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord4-amn11101",
+    "id": "sub_jt5mawc3wj",
+    "legacyIds": [
+      "pie-sem1-ord4-amn11101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6267,7 +6841,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord5-pin11101",
+    "id": "sub_lu2na5m233",
+    "legacyIds": [
+      "pie-sem1-ord5-pin11101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6298,7 +6875,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord6-men11601",
+    "id": "sub_fggifrrbje",
+    "legacyIds": [
+      "pie-sem1-ord6-men11601"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6329,7 +6909,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord7-idn11600",
+    "id": "sub_7ppjdvzwqd",
+    "legacyIds": [
+      "pie-sem1-ord7-idn11600"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6360,7 +6943,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem1-ord8-ean11701-ean11707",
+    "id": "sub_sgqytmdwt7",
+    "legacyIds": [
+      "pie-sem1-ord8-ean11701-ean11707"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6391,7 +6977,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord1-phn12502",
+    "id": "sub_akpyxvlymh",
+    "legacyIds": [
+      "pie-sem2-ord1-phn12502"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6422,7 +7011,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord2-man12106",
+    "id": "sub_t6ifgiygzw",
+    "legacyIds": [
+      "pie-sem2-ord2-man12106"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6453,7 +7045,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord3-csn12601",
+    "id": "sub_jahvcaiyf5",
+    "legacyIds": [
+      "pie-sem2-ord3-csn12601"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6484,7 +7079,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord4-man12107",
+    "id": "sub_onp27ten5j",
+    "legacyIds": [
+      "pie-sem2-ord4-man12107"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6515,7 +7113,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord5-amn12400",
+    "id": "sub_qzliqtgsas",
+    "legacyIds": [
+      "pie-sem2-ord5-amn12400"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6546,7 +7147,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord6-men12602",
+    "id": "sub_fsukpksze3",
+    "legacyIds": [
+      "pie-sem2-ord6-men12602"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6577,7 +7181,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem2-ord7-ean12700",
+    "id": "sub_cuwcrph7vn",
+    "legacyIds": [
+      "pie-sem2-ord7-ean12700"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6608,7 +7215,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord1-amn13101",
+    "id": "sub_34vde7f6ba",
+    "legacyIds": [
+      "pie-sem3-ord1-amn13101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6639,7 +7249,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord2-pin13101",
+    "id": "sub_xlflnun6xi",
+    "legacyIds": [
+      "pie-sem3-ord2-pin13101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6670,7 +7283,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord3-amn13106",
+    "id": "sub_dpx43retnm",
+    "legacyIds": [
+      "pie-sem3-ord3-amn13106"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6701,7 +7317,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord4-een13200",
+    "id": "sub_gz34js4sj4",
+    "legacyIds": [
+      "pie-sem3-ord4-een13200"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6732,7 +7351,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord5-pin13102",
+    "id": "sub_grx526lzrp",
+    "legacyIds": [
+      "pie-sem3-ord5-pin13102"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6763,7 +7385,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord6-pin13103",
+    "id": "sub_qyl6nlmw7b",
+    "legacyIds": [
+      "pie-sem3-ord6-pin13103"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6794,7 +7419,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord7-pin13301",
+    "id": "sub_qxgjkjayx7",
+    "legacyIds": [
+      "pie-sem3-ord7-pin13301"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6825,7 +7453,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem3-ord8-extra-academic-activity-b",
+    "id": "sub_yi2yie3ci7",
+    "legacyIds": [
+      "pie-sem3-ord8-extra-academic-activity-b"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6856,7 +7487,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord1-pin14101",
+    "id": "sub_uebvl2ofp6",
+    "legacyIds": [
+      "pie-sem4-ord1-pin14101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6887,7 +7521,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord2-pin14103",
+    "id": "sub_who2jxpsz3",
+    "legacyIds": [
+      "pie-sem4-ord2-pin14103"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6918,7 +7555,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord3-pin14102",
+    "id": "sub_ywtrxwfncn",
+    "legacyIds": [
+      "pie-sem4-ord3-pin14102"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6949,7 +7589,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord4-pin14105",
+    "id": "sub_dufkyihzld",
+    "legacyIds": [
+      "pie-sem4-ord4-pin14105"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -6980,7 +7623,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord5-hsn14601",
+    "id": "sub_22jkags7c5",
+    "legacyIds": [
+      "pie-sem4-ord5-hsn14601"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7011,7 +7657,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord6-pin14104",
+    "id": "sub_k6rvqilgb7",
+    "legacyIds": [
+      "pie-sem4-ord6-pin14104"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7042,7 +7691,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord7-pin14251-pin14255",
+    "id": "sub_gtj4ljvbig",
+    "legacyIds": [
+      "pie-sem4-ord7-pin14251-pin14255"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7073,7 +7725,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem4-ord8-extra-academic-activity-b",
+    "id": "sub_cao6ce36fn",
+    "legacyIds": [
+      "pie-sem4-ord8-extra-academic-activity-b"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7104,7 +7759,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem5-ord1-pin15102",
+    "id": "sub_6ecwvr3h3x",
+    "legacyIds": [
+      "pie-sem5-ord1-pin15102"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7135,7 +7793,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem5-ord2-pin15101",
+    "id": "sub_vlylk3dh3q",
+    "legacyIds": [
+      "pie-sem5-ord2-pin15101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7166,7 +7827,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem5-ord3-pin15103",
+    "id": "sub_v6rrbifjoo",
+    "legacyIds": [
+      "pie-sem5-ord3-pin15103"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7197,7 +7861,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem5-ord4-pin15104",
+    "id": "sub_tje665zjxb",
+    "legacyIds": [
+      "pie-sem5-ord4-pin15104"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7228,7 +7895,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem5-ord5-pin15251-pin15272",
+    "id": "sub_fz2m6z6fax",
+    "legacyIds": [
+      "pie-sem5-ord5-pin15251-pin15272"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7259,7 +7929,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem5-ord6-pin15251-pin15272",
+    "id": "sub_z7epd6krxv",
+    "legacyIds": [
+      "pie-sem5-ord6-pin15251-pin15272"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7290,7 +7963,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord1-pin16102",
+    "id": "sub_affyo2b3ol",
+    "legacyIds": [
+      "pie-sem6-ord1-pin16102"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7321,7 +7997,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord2-hsn16603",
+    "id": "sub_5aivgzbb7f",
+    "legacyIds": [
+      "pie-sem6-ord2-hsn16603"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7352,7 +8031,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord3-pin16101",
+    "id": "sub_2jgprlyevw",
+    "legacyIds": [
+      "pie-sem6-ord3-pin16101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7383,7 +8065,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord4-pin16103",
+    "id": "sub_4atuqqx72q",
+    "legacyIds": [
+      "pie-sem6-ord4-pin16103"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7414,7 +8099,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord5-pin16251-pin16272",
+    "id": "sub_suo5qhenks",
+    "legacyIds": [
+      "pie-sem6-ord5-pin16251-pin16272"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7445,7 +8133,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord6-pin16251-pin16272",
+    "id": "sub_4xamqs5ldv",
+    "legacyIds": [
+      "pie-sem6-ord6-pin16251-pin16272"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7476,7 +8167,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem6-ord7-colloquium",
+    "id": "sub_kjf7fn3q6p",
+    "legacyIds": [
+      "pie-sem6-ord7-colloquium"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7507,7 +8201,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem7-ord1-pin17101",
+    "id": "sub_7ahh7bnqkd",
+    "legacyIds": [
+      "pie-sem7-ord1-pin17101"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7538,7 +8235,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem7-ord2-pin17251-pin17271",
+    "id": "sub_koxkrhcyre",
+    "legacyIds": [
+      "pie-sem7-ord2-pin17251-pin17271"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7569,7 +8269,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem7-ord3-men17401-men17407",
+    "id": "sub_tunmwwzgfa",
+    "legacyIds": [
+      "pie-sem7-ord3-men17401-men17407"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7600,7 +8303,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem7-ord4-hss17602",
+    "id": "sub_mh6jrmgk6p",
+    "legacyIds": [
+      "pie-sem7-ord4-hss17602"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7631,7 +8337,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem7-ord5-vocational-training-sttp",
+    "id": "sub_gowsfh4gme",
+    "legacyIds": [
+      "pie-sem7-ord5-vocational-training-sttp"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7662,7 +8371,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "pie-sem8-ord1-major-project-internship",
+    "id": "sub_tkjaqvicw2",
+    "legacyIds": [
+      "pie-sem8-ord1-major-project-internship"
+    ],
     "branch": "Production & Industrial Engineering",
     "branchId": "pie",
     "branchCode": "PIE",
@@ -7693,7 +8405,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord1-ph11103",
+    "id": "sub_qyof27mj5b",
+    "legacyIds": [
+      "biotech-sem1-ord1-ph11103"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7724,7 +8439,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord2-mathematics-i",
+    "id": "sub_qk5qtd3z5s",
+    "legacyIds": [
+      "biotech-sem1-ord2-mathematics-i"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7755,7 +8473,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord3-english-language-technical-communication-introduction-to-ai-and-ml",
+    "id": "sub_y67ti56fpx",
+    "legacyIds": [
+      "biotech-sem1-ord3-english-language-technical-communication-introduction-to-ai-and-ml"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7786,7 +8507,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord4-btn11101",
+    "id": "sub_7tpkf4sxkx",
+    "legacyIds": [
+      "biotech-sem1-ord4-btn11101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7817,7 +8541,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord5-btn11102",
+    "id": "sub_l6lb2nqclv",
+    "legacyIds": [
+      "biotech-sem1-ord5-btn11102"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7848,7 +8575,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord6-engineering-graphics-workshop-and-manufacturing-processes",
+    "id": "sub_n45rde5jme",
+    "legacyIds": [
+      "biotech-sem1-ord6-engineering-graphics-workshop-and-manufacturing-processes"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7879,7 +8609,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord7-introduction-to-environment-and-climate-change",
+    "id": "sub_vydyc7ykmk",
+    "legacyIds": [
+      "biotech-sem1-ord7-introduction-to-environment-and-climate-change"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7910,7 +8643,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem1-ord8-extra-academic-activity-ab",
+    "id": "sub_y6bikuypmj",
+    "legacyIds": [
+      "biotech-sem1-ord8-extra-academic-activity-ab"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7941,7 +8677,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord1-physics-chemistry",
+    "id": "sub_vmjcjpgh5b",
+    "legacyIds": [
+      "biotech-sem2-ord1-physics-chemistry"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -7972,7 +8711,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord2-mathematics-ii",
+    "id": "sub_vyumsqibpr",
+    "legacyIds": [
+      "biotech-sem2-ord2-mathematics-ii"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8003,7 +8745,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord3-english-language-technical-communication-introduction-to-ai-and-ml",
+    "id": "sub_pgycwf4hcx",
+    "legacyIds": [
+      "biotech-sem2-ord3-english-language-technical-communication-introduction-to-ai-and-ml"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8034,7 +8779,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord4-btn12101",
+    "id": "sub_cs7bfnvzah",
+    "legacyIds": [
+      "biotech-sem2-ord4-btn12101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8065,7 +8813,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord5-engineering-graphics-workshop-and-manufacturing-processes",
+    "id": "sub_xaryln46q3",
+    "legacyIds": [
+      "biotech-sem2-ord5-engineering-graphics-workshop-and-manufacturing-processes"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8096,7 +8847,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord6-extra-academic-activity-ab",
+    "id": "sub_ttpbrhgoyp",
+    "legacyIds": [
+      "biotech-sem2-ord6-extra-academic-activity-ab"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8127,7 +8881,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem2-ord7-introduction-to-environment-and-climate-change",
+    "id": "sub_e3f3x2nklk",
+    "legacyIds": [
+      "biotech-sem2-ord7-introduction-to-environment-and-climate-change"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8158,7 +8915,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord1-btn13101",
+    "id": "sub_2qeb62pbni",
+    "legacyIds": [
+      "biotech-sem3-ord1-btn13101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8189,7 +8949,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord2-btn13102",
+    "id": "sub_zrwkyqcci5",
+    "legacyIds": [
+      "biotech-sem3-ord2-btn13102"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8220,7 +8983,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord3-btn13103",
+    "id": "sub_gqjamehaju",
+    "legacyIds": [
+      "biotech-sem3-ord3-btn13103"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8251,7 +9017,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord4-biostatistics",
+    "id": "sub_ewwys32mae",
+    "legacyIds": [
+      "biotech-sem3-ord4-biostatistics"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8282,7 +9051,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord5-btn13250btn13251",
+    "id": "sub_ryokeaxov6",
+    "legacyIds": [
+      "biotech-sem3-ord5-btn13250btn13251"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8313,7 +9085,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord6-hss-course-communication-skills-technical-writing-management-concepts",
+    "id": "sub_fachbxcomq",
+    "legacyIds": [
+      "biotech-sem3-ord6-hss-course-communication-skills-technical-writing-management-concepts"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8344,7 +9119,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem3-ord7-extra-academic-activity-b",
+    "id": "sub_gsvtvdwh4l",
+    "legacyIds": [
+      "biotech-sem3-ord7-extra-academic-activity-b"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8375,7 +9153,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem4-ord1-btn14101",
+    "id": "sub_vukv7x54w7",
+    "legacyIds": [
+      "biotech-sem4-ord1-btn14101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8406,7 +9187,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem4-ord2-btn14102",
+    "id": "sub_w5imhrv5he",
+    "legacyIds": [
+      "biotech-sem4-ord2-btn14102"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8437,7 +9221,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem4-ord3-btn14103",
+    "id": "sub_tjlwc7wtgw",
+    "legacyIds": [
+      "biotech-sem4-ord3-btn14103"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8468,7 +9255,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem4-ord4-biomaterials-science-and-engineering",
+    "id": "sub_udlas3qqa5",
+    "legacyIds": [
+      "biotech-sem4-ord4-biomaterials-science-and-engineering"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8499,7 +9289,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem4-ord5-btn14250btn14251",
+    "id": "sub_t426vxfow4",
+    "legacyIds": [
+      "biotech-sem4-ord5-btn14250btn14251"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8530,7 +9323,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem4-ord6-btn14252btn14253",
+    "id": "sub_n6yzeqaxar",
+    "legacyIds": [
+      "biotech-sem4-ord6-btn14252btn14253"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8561,7 +9357,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem5-ord1-btn15101",
+    "id": "sub_6njp7veb2e",
+    "legacyIds": [
+      "biotech-sem5-ord1-btn15101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8592,7 +9391,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem5-ord2-btn15102",
+    "id": "sub_4sjpso43rl",
+    "legacyIds": [
+      "biotech-sem5-ord2-btn15102"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8623,7 +9425,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem5-ord3-btn15103",
+    "id": "sub_kxluk36upi",
+    "legacyIds": [
+      "biotech-sem5-ord3-btn15103"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8654,7 +9459,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem5-ord4-btn15250btn15251",
+    "id": "sub_nfqiqlj3aa",
+    "legacyIds": [
+      "biotech-sem5-ord4-btn15250btn15251"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8685,7 +9493,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem5-ord5-btn15252btn15253",
+    "id": "sub_mxhprirbqp",
+    "legacyIds": [
+      "biotech-sem5-ord5-btn15252btn15253"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8716,7 +9527,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem5-ord6-extra-academic-activity-b",
+    "id": "sub_bplhoir62s",
+    "legacyIds": [
+      "biotech-sem5-ord6-extra-academic-activity-b"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8747,7 +9561,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord1-btn16101",
+    "id": "sub_kr27dyfmpf",
+    "legacyIds": [
+      "biotech-sem6-ord1-btn16101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8778,7 +9595,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord2-btn16102",
+    "id": "sub_hlwbbhuvgq",
+    "legacyIds": [
+      "biotech-sem6-ord2-btn16102"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8809,7 +9629,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord3-btn16103",
+    "id": "sub_o3z5uyijoy",
+    "legacyIds": [
+      "biotech-sem6-ord3-btn16103"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8840,7 +9663,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord4-btn16250-btn16252",
+    "id": "sub_hctgcc5grf",
+    "legacyIds": [
+      "biotech-sem6-ord4-btn16250-btn16252"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8871,7 +9697,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord5-btn16253-btn16255",
+    "id": "sub_shnhmtpwdk",
+    "legacyIds": [
+      "biotech-sem6-ord5-btn16253-btn16255"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8902,7 +9731,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord6-btn16256-btn16258",
+    "id": "sub_z2emkp7uex",
+    "legacyIds": [
+      "biotech-sem6-ord6-btn16256-btn16258"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8933,7 +9765,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem6-ord7-btn16259btn16260btn16800",
+    "id": "sub_zrpi5ld65t",
+    "legacyIds": [
+      "biotech-sem6-ord7-btn16259btn16260btn16800"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8964,7 +9799,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem7-ord1-btn17101",
+    "id": "sub_4rweic7dt7",
+    "legacyIds": [
+      "biotech-sem7-ord1-btn17101"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -8995,7 +9833,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem7-ord2-btn17102btn17103",
+    "id": "sub_njcexuy2pm",
+    "legacyIds": [
+      "biotech-sem7-ord2-btn17102btn17103"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -9026,7 +9867,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem7-ord3-btn17250btn17800",
+    "id": "sub_ff3bznjwtd",
+    "legacyIds": [
+      "biotech-sem7-ord3-btn17250btn17800"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -9057,7 +9901,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem7-ord4-btn17351",
+    "id": "sub_purszdaumb",
+    "legacyIds": [
+      "biotech-sem7-ord4-btn17351"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -9088,7 +9935,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "biotech-sem8-ord1-btn18352",
+    "id": "sub_h7un36xf3l",
+    "legacyIds": [
+      "biotech-sem8-ord1-btn18352"
+    ],
     "branch": "Biotechnology",
     "branchId": "biotech",
     "branchCode": "BT",
@@ -9119,7 +9969,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord1-phn11501cyn11501",
+    "id": "sub_lejpvn6tzz",
+    "legacyIds": [
+      "che-sem1-ord1-phn11501cyn11501"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9150,7 +10003,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord2-man11101",
+    "id": "sub_ksevumyyeb",
+    "legacyIds": [
+      "che-sem1-ord2-man11101"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9181,7 +10037,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord3-hsn11501csn12601",
+    "id": "sub_7m2ql6eoqm",
+    "legacyIds": [
+      "che-sem1-ord3-hsn11501csn12601"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9212,7 +10071,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord4-chn11101",
+    "id": "sub_v2ek7ubyif",
+    "legacyIds": [
+      "che-sem1-ord4-chn11101"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9243,7 +10105,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord5-chn11102",
+    "id": "sub_xipqczsklv",
+    "legacyIds": [
+      "che-sem1-ord5-chn11102"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9274,7 +10139,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord6-men11501",
+    "id": "sub_d4ygxgguh6",
+    "legacyIds": [
+      "che-sem1-ord6-men11501"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9305,7 +10173,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord7-idn11600",
+    "id": "sub_ymzbxoh2jm",
+    "legacyIds": [
+      "che-sem1-ord7-idn11600"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9336,7 +10207,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem1-ord8-ean11701",
+    "id": "sub_7wprhck2os",
+    "legacyIds": [
+      "che-sem1-ord8-ean11701"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9367,7 +10241,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord1-phn12501cyn12501",
+    "id": "sub_fembe5ttya",
+    "legacyIds": [
+      "che-sem2-ord1-phn12501cyn12501"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9398,7 +10275,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord2-man12101",
+    "id": "sub_cqipag7i6n",
+    "legacyIds": [
+      "che-sem2-ord2-man12101"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9429,7 +10309,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord3-csn12601hsn12501",
+    "id": "sub_jebvbpwki2",
+    "legacyIds": [
+      "che-sem2-ord3-csn12601hsn12501"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9460,7 +10343,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord4-amn12401",
+    "id": "sub_x7idank2a4",
+    "legacyIds": [
+      "che-sem2-ord4-amn12401"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9491,7 +10377,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord5-amn12501",
+    "id": "sub_2w7jis55pi",
+    "legacyIds": [
+      "che-sem2-ord5-amn12501"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9522,7 +10411,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord6-men12501",
+    "id": "sub_hmd5gfowqq",
+    "legacyIds": [
+      "che-sem2-ord6-men12501"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9553,7 +10445,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem2-ord7-ean12701",
+    "id": "sub_32pi5vyofg",
+    "legacyIds": [
+      "che-sem2-ord7-ean12701"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9584,7 +10479,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem3-ord1-chn13103",
+    "id": "sub_eyoxkot33s",
+    "legacyIds": [
+      "che-sem3-ord1-chn13103"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9615,7 +10513,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem3-ord2-chn13104",
+    "id": "sub_twgxglq7uf",
+    "legacyIds": [
+      "che-sem3-ord2-chn13104"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9646,7 +10547,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem3-ord3-chn13105",
+    "id": "sub_ixu7vve5vx",
+    "legacyIds": [
+      "che-sem3-ord3-chn13105"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9677,7 +10581,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem3-ord4-man13101",
+    "id": "sub_hqmdczean7",
+    "legacyIds": [
+      "che-sem3-ord4-man13101"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9708,7 +10615,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem3-ord5-hsn13101",
+    "id": "sub_myut6rjgdx",
+    "legacyIds": [
+      "che-sem3-ord5-hsn13101"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9739,7 +10649,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem3-ord6-ean13701",
+    "id": "sub_zkdsut2fwp",
+    "legacyIds": [
+      "che-sem3-ord6-ean13701"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9770,7 +10683,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem4-ord1-chn14106",
+    "id": "sub_nh627asbbx",
+    "legacyIds": [
+      "che-sem4-ord1-chn14106"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9801,7 +10717,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem4-ord2-chn14107",
+    "id": "sub_yglkinlhwi",
+    "legacyIds": [
+      "che-sem4-ord2-chn14107"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9832,7 +10751,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem4-ord3-chn14108",
+    "id": "sub_qtwz6yui47",
+    "legacyIds": [
+      "che-sem4-ord3-chn14108"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9863,7 +10785,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem4-ord4-chn14109",
+    "id": "sub_mfqtyfuist",
+    "legacyIds": [
+      "che-sem4-ord4-chn14109"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9894,7 +10819,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem4-ord5-hsn14101",
+    "id": "sub_ivsmr26uqa",
+    "legacyIds": [
+      "che-sem4-ord5-hsn14101"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9925,7 +10853,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem4-ord6-ean14701",
+    "id": "sub_3j3zilnlya",
+    "legacyIds": [
+      "che-sem4-ord6-ean14701"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9956,7 +10887,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem5-ord1-chn15110",
+    "id": "sub_jjytz6k4h6",
+    "legacyIds": [
+      "che-sem5-ord1-chn15110"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -9987,7 +10921,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem5-ord2-chn15111",
+    "id": "sub_qpkaadmxhw",
+    "legacyIds": [
+      "che-sem5-ord2-chn15111"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10018,7 +10955,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem5-ord3-chn15112",
+    "id": "sub_sydu3hiv6v",
+    "legacyIds": [
+      "che-sem5-ord3-chn15112"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10049,7 +10989,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem5-ord4-chn15250-chn15258",
+    "id": "sub_u4l7jwa6ae",
+    "legacyIds": [
+      "che-sem5-ord4-chn15250-chn15258"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10080,7 +11023,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem5-ord5-chn15250-chn15258",
+    "id": "sub_pygukthtew",
+    "legacyIds": [
+      "che-sem5-ord5-chn15250-chn15258"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10111,7 +11057,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem6-ord1-chn16113",
+    "id": "sub_xepngpyqc5",
+    "legacyIds": [
+      "che-sem6-ord1-chn16113"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10142,7 +11091,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem6-ord2-chn16114",
+    "id": "sub_3qx7jqznjc",
+    "legacyIds": [
+      "che-sem6-ord2-chn16114"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10173,7 +11125,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem6-ord3-chn16300",
+    "id": "sub_ewl22wcwri",
+    "legacyIds": [
+      "che-sem6-ord3-chn16300"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10204,7 +11159,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem6-ord4-chn16260",
+    "id": "sub_d5egvzveir",
+    "legacyIds": [
+      "che-sem6-ord4-chn16260"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10235,7 +11193,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem6-ord5-chn16260",
+    "id": "sub_qx3fwtbjad",
+    "legacyIds": [
+      "che-sem6-ord5-chn16260"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10266,7 +11227,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "che-sem6-ord6-chn16260",
+    "id": "sub_wsth275e7l",
+    "legacyIds": [
+      "che-sem6-ord6-chn16260"
+    ],
     "branch": "Chemical Engineering",
     "branchId": "che",
     "branchCode": "CHE",
@@ -10297,7 +11261,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord1-cyn11502",
+    "id": "sub_5y7v3fb4nj",
+    "legacyIds": [
+      "ecm-sem1-ord1-cyn11502"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10328,7 +11295,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord2-man11101",
+    "id": "sub_ocz42lqo77",
+    "legacyIds": [
+      "ecm-sem1-ord2-man11101"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10359,7 +11329,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord3-hsn11600csn11601",
+    "id": "sub_4utc4yllx5",
+    "legacyIds": [
+      "ecm-sem1-ord3-hsn11600csn11601"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10390,7 +11363,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord4-amn11101",
+    "id": "sub_sgfb3xavnk",
+    "legacyIds": [
+      "ecm-sem1-ord4-amn11101"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10421,7 +11397,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord5-amn11102",
+    "id": "sub_gjdtjjbbqm",
+    "legacyIds": [
+      "ecm-sem1-ord5-amn11102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10452,7 +11431,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord6-chn11102",
+    "id": "sub_7cqobhhtoc",
+    "legacyIds": [
+      "ecm-sem1-ord6-chn11102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10483,7 +11465,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem1-ord7-extra-academic-activity-a-b",
+    "id": "sub_bknrurxgh4",
+    "legacyIds": [
+      "ecm-sem1-ord7-extra-academic-activity-a-b"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10514,7 +11499,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord1-phn12501",
+    "id": "sub_b4lxeuyqa2",
+    "legacyIds": [
+      "ecm-sem2-ord1-phn12501"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10545,7 +11533,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord2-man12107",
+    "id": "sub_be46kclzdx",
+    "legacyIds": [
+      "ecm-sem2-ord2-man12107"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10576,7 +11567,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord3-hsn12600csn12601",
+    "id": "sub_ktnxh77bfk",
+    "legacyIds": [
+      "ecm-sem2-ord3-hsn12600csn12601"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10607,7 +11601,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord4-csn12401",
+    "id": "sub_n3zlhgmze4",
+    "legacyIds": [
+      "ecm-sem2-ord4-csn12401"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10638,7 +11635,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord5-amn12102",
+    "id": "sub_i4tv3ahedc",
+    "legacyIds": [
+      "ecm-sem2-ord5-amn12102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10669,7 +11669,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord6-men12102",
+    "id": "sub_hqestwwics",
+    "legacyIds": [
+      "ecm-sem2-ord6-men12102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10700,7 +11703,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord7-chn12400",
+    "id": "sub_rsq6r36mgv",
+    "legacyIds": [
+      "ecm-sem2-ord7-chn12400"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10731,7 +11737,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem2-ord8-ean12700-ean12705",
+    "id": "sub_lmfz3ijxug",
+    "legacyIds": [
+      "ecm-sem2-ord8-ean12700-ean12705"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10762,7 +11771,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord1-man13103",
+    "id": "sub_lihmr4mgtq",
+    "legacyIds": [
+      "ecm-sem3-ord1-man13103"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10793,7 +11805,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord2-amn13107",
+    "id": "sub_bzhdpluhfr",
+    "legacyIds": [
+      "ecm-sem3-ord2-amn13107"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10824,7 +11839,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord3-amn13108",
+    "id": "sub_7skwrlefry",
+    "legacyIds": [
+      "ecm-sem3-ord3-amn13108"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10855,7 +11873,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord4-amn13109",
+    "id": "sub_tkjrp4eovi",
+    "legacyIds": [
+      "ecm-sem3-ord4-amn13109"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10886,7 +11907,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord5-amn13105",
+    "id": "sub_cylmiirnbx",
+    "legacyIds": [
+      "ecm-sem3-ord5-amn13105"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10917,7 +11941,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord6-amn13110",
+    "id": "sub_mb32vkqw3c",
+    "legacyIds": [
+      "ecm-sem3-ord6-amn13110"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10948,7 +11975,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord7-management-concepts-and-application-business-economics",
+    "id": "sub_o4374353wr",
+    "legacyIds": [
+      "ecm-sem3-ord7-management-concepts-and-application-business-economics"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -10979,7 +12009,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem3-ord8-extra-academic-activity-b",
+    "id": "sub_7kwr6366ao",
+    "legacyIds": [
+      "ecm-sem3-ord8-extra-academic-activity-b"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11010,7 +12043,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord1-amn14102",
+    "id": "sub_ru3kjdgtbs",
+    "legacyIds": [
+      "ecm-sem4-ord1-amn14102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11041,7 +12077,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord2-analysis-of-algorithms-or-moocswayam",
+    "id": "sub_2bkcammo2r",
+    "legacyIds": [
+      "ecm-sem4-ord2-analysis-of-algorithms-or-moocswayam"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11072,7 +12111,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord3-amn14105",
+    "id": "sub_k4sprgjj3d",
+    "legacyIds": [
+      "ecm-sem4-ord3-amn14105"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11103,7 +12145,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord4-amn14106",
+    "id": "sub_445akdsujp",
+    "legacyIds": [
+      "ecm-sem4-ord4-amn14106"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11134,7 +12179,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord5-amn14107",
+    "id": "sub_x4erpwot45",
+    "legacyIds": [
+      "ecm-sem4-ord5-amn14107"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11165,7 +12213,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord6-amn14108",
+    "id": "sub_f24jautcem",
+    "legacyIds": [
+      "ecm-sem4-ord6-amn14108"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11196,7 +12247,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord7-management-concepts-and-application-business-economics",
+    "id": "sub_piqpogxzta",
+    "legacyIds": [
+      "ecm-sem4-ord7-management-concepts-and-application-business-economics"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11227,7 +12281,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem4-ord8-extra-academic-activity-b",
+    "id": "sub_lonqt6xlth",
+    "legacyIds": [
+      "ecm-sem4-ord8-extra-academic-activity-b"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11258,7 +12315,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord1-amn15102",
+    "id": "sub_brh7h5hhzr",
+    "legacyIds": [
+      "ecm-sem5-ord1-amn15102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11289,7 +12349,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord2-amn15103",
+    "id": "sub_7swgxneflc",
+    "legacyIds": [
+      "ecm-sem5-ord2-amn15103"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11320,7 +12383,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord3-amn15300",
+    "id": "sub_bt25z4olus",
+    "legacyIds": [
+      "ecm-sem5-ord3-amn15300"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11351,7 +12417,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord4-amn15104",
+    "id": "sub_blgeuxmutn",
+    "legacyIds": [
+      "ecm-sem5-ord4-amn15104"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11382,7 +12451,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord5-amn15105",
+    "id": "sub_64lxrzjnf3",
+    "legacyIds": [
+      "ecm-sem5-ord5-amn15105"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11413,7 +12485,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord6-core-elective-i",
+    "id": "sub_756t3lgfbr",
+    "legacyIds": [
+      "ecm-sem5-ord6-core-elective-i"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11444,7 +12519,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem5-ord7-extra-academic-activity-b",
+    "id": "sub_bvi4mll3r7",
+    "legacyIds": [
+      "ecm-sem5-ord7-extra-academic-activity-b"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11475,7 +12553,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord1-amn16351",
+    "id": "sub_kjbp6fnr64",
+    "legacyIds": [
+      "ecm-sem6-ord1-amn16351"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11506,7 +12587,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord2-amn16101",
+    "id": "sub_dqapelqwjp",
+    "legacyIds": [
+      "ecm-sem6-ord2-amn16101"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11537,7 +12621,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord3-amn16102",
+    "id": "sub_g3lgdqiaz4",
+    "legacyIds": [
+      "ecm-sem6-ord3-amn16102"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11568,7 +12655,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord4-amn16103",
+    "id": "sub_jvjpb4zkxb",
+    "legacyIds": [
+      "ecm-sem6-ord4-amn16103"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11599,7 +12689,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord5-core-elective-ii-or-moocswayam",
+    "id": "sub_abxeh7u6aq",
+    "legacyIds": [
+      "ecm-sem6-ord5-core-elective-ii-or-moocswayam"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11630,7 +12723,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord6-soft-skill-and-personality-development",
+    "id": "sub_oelaubqaxs",
+    "legacyIds": [
+      "ecm-sem6-ord6-soft-skill-and-personality-development"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11661,7 +12757,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem6-ord7-extra-academic-activity-b",
+    "id": "sub_nqgodvu2i5",
+    "legacyIds": [
+      "ecm-sem6-ord7-extra-academic-activity-b"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11692,7 +12791,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem7-ord1-amn17352",
+    "id": "sub_kfqwdc27n7",
+    "legacyIds": [
+      "ecm-sem7-ord1-amn17352"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11723,7 +12825,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem7-ord2-amn17101",
+    "id": "sub_kqidyh2dzz",
+    "legacyIds": [
+      "ecm-sem7-ord2-amn17101"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11754,7 +12859,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem7-ord3-core-elective-iii",
+    "id": "sub_nasp5jmy73",
+    "legacyIds": [
+      "ecm-sem7-ord3-core-elective-iii"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11785,7 +12893,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem7-ord4-core-elective-iv-or-moocswayam",
+    "id": "sub_7fl4v7mon3",
+    "legacyIds": [
+      "ecm-sem7-ord4-core-elective-iv-or-moocswayam"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11816,7 +12927,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem7-ord5-extra-academic-activity-b",
+    "id": "sub_ziwlrgupdp",
+    "legacyIds": [
+      "ecm-sem7-ord5-extra-academic-activity-b"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11847,7 +12961,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ecm-sem8-ord1-amn18353",
+    "id": "sub_kf3wyvq7jo",
+    "legacyIds": [
+      "ecm-sem8-ord1-amn18353"
+    ],
     "branch": "Engineering & Computational Mechanics",
     "branchId": "ecm",
     "branchCode": "ECM",
@@ -11878,7 +12995,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord1-phn11502cyn11502",
+    "id": "sub_k7whmcjiii",
+    "legacyIds": [
+      "materials-sem1-ord1-phn11502cyn11502"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -11909,7 +13029,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord2-man11101",
+    "id": "sub_not7eri3br",
+    "legacyIds": [
+      "materials-sem1-ord2-man11101"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -11940,7 +13063,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord3-hsn11600csn11601",
+    "id": "sub_qavidxvndu",
+    "legacyIds": [
+      "materials-sem1-ord3-hsn11600csn11601"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -11971,7 +13097,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord4-amn11103",
+    "id": "sub_fgoohevheo",
+    "legacyIds": [
+      "materials-sem1-ord4-amn11103"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12002,7 +13131,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord5-amn11102",
+    "id": "sub_ywpg4u5t6j",
+    "legacyIds": [
+      "materials-sem1-ord5-amn11102"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12033,7 +13165,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord6-men11602men11601",
+    "id": "sub_xvkef432be",
+    "legacyIds": [
+      "materials-sem1-ord6-men11602men11601"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12064,7 +13199,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord7-idn11600",
+    "id": "sub_2xvpz6eh5w",
+    "legacyIds": [
+      "materials-sem1-ord7-idn11600"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12095,7 +13233,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem1-ord8-extra-academic-activity-a-b",
+    "id": "sub_wyysctxj2y",
+    "legacyIds": [
+      "materials-sem1-ord8-extra-academic-activity-a-b"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12126,7 +13267,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord1-cyn12502phn12502",
+    "id": "sub_jk6hvfgqyo",
+    "legacyIds": [
+      "materials-sem2-ord1-cyn12502phn12502"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12157,7 +13301,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord2-man12106",
+    "id": "sub_nikupxagzk",
+    "legacyIds": [
+      "materials-sem2-ord2-man12106"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12188,7 +13335,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord3-csn12601hsn12600",
+    "id": "sub_qjudriwzhu",
+    "legacyIds": [
+      "materials-sem2-ord3-csn12601hsn12600"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12219,7 +13369,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord4-amn12103",
+    "id": "sub_jywshz5cp2",
+    "legacyIds": [
+      "materials-sem2-ord4-amn12103"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12250,7 +13403,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord5-amn12102",
+    "id": "sub_24p44bthff",
+    "legacyIds": [
+      "materials-sem2-ord5-amn12102"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12281,7 +13437,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord6-men12602men12601",
+    "id": "sub_454rxdoj3e",
+    "legacyIds": [
+      "materials-sem2-ord6-men12602men12601"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12312,7 +13471,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem2-ord7-extra-academic-activity-a-b",
+    "id": "sub_rkgabxwzge",
+    "legacyIds": [
+      "materials-sem2-ord7-extra-academic-activity-a-b"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12343,7 +13505,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord1-amn13111",
+    "id": "sub_vjcovqvxhg",
+    "legacyIds": [
+      "materials-sem3-ord1-amn13111"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12374,7 +13539,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord2-amn13101",
+    "id": "sub_lrpbqu2knn",
+    "legacyIds": [
+      "materials-sem3-ord2-amn13101"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12405,7 +13573,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord3-amn13112",
+    "id": "sub_5saxpkaodj",
+    "legacyIds": [
+      "materials-sem3-ord3-amn13112"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12436,7 +13607,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord4-amn13113",
+    "id": "sub_dn7hrmwrrc",
+    "legacyIds": [
+      "materials-sem3-ord4-amn13113"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12467,7 +13641,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord5-basic-electrical-and-electronics",
+    "id": "sub_6n55gydfd4",
+    "legacyIds": [
+      "materials-sem3-ord5-basic-electrical-and-electronics"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12498,7 +13675,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord6-hsn13601",
+    "id": "sub_6ycknex3lc",
+    "legacyIds": [
+      "materials-sem3-ord6-hsn13601"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12529,7 +13709,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem3-ord7-extra-academic-activity-b",
+    "id": "sub_bsgrct7uh2",
+    "legacyIds": [
+      "materials-sem3-ord7-extra-academic-activity-b"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12560,7 +13743,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem4-ord1-amn14102",
+    "id": "sub_mr6ajnqa4e",
+    "legacyIds": [
+      "materials-sem4-ord1-amn14102"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12591,7 +13777,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem4-ord2-amn14109",
+    "id": "sub_qyc45zj2qs",
+    "legacyIds": [
+      "materials-sem4-ord2-amn14109"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12622,7 +13811,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem4-ord3-amn14110",
+    "id": "sub_chi2azabbk",
+    "legacyIds": [
+      "materials-sem4-ord3-amn14110"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12653,7 +13845,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem4-ord4-amn14111",
+    "id": "sub_p46pbwrt3c",
+    "legacyIds": [
+      "materials-sem4-ord4-amn14111"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12684,7 +13879,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem4-ord5-amn14112",
+    "id": "sub_2m7yvozcej",
+    "legacyIds": [
+      "materials-sem4-ord5-amn14112"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12715,7 +13913,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem4-ord6-extra-academic-activity-b",
+    "id": "sub_ebofzrb5ra",
+    "legacyIds": [
+      "materials-sem4-ord6-extra-academic-activity-b"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12746,7 +13947,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord1-amn15106",
+    "id": "sub_l52aziclfe",
+    "legacyIds": [
+      "materials-sem5-ord1-amn15106"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12777,7 +13981,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord2-amn15107",
+    "id": "sub_xmkse4arps",
+    "legacyIds": [
+      "materials-sem5-ord2-amn15107"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12808,7 +14015,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord3-amn15108",
+    "id": "sub_htgvzm35vt",
+    "legacyIds": [
+      "materials-sem5-ord3-amn15108"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12839,7 +14049,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord4-amn15109",
+    "id": "sub_mciqjc3ve2",
+    "legacyIds": [
+      "materials-sem5-ord4-amn15109"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12870,7 +14083,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord5-amn15255-amn15262",
+    "id": "sub_qgnfrcmhvb",
+    "legacyIds": [
+      "materials-sem5-ord5-amn15255-amn15262"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12901,7 +14117,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord6-amn15255-amn15262",
+    "id": "sub_rvgayrq76a",
+    "legacyIds": [
+      "materials-sem5-ord6-amn15255-amn15262"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12932,7 +14151,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem5-ord7-amn15351",
+    "id": "sub_2nv3g4x6hv",
+    "legacyIds": [
+      "materials-sem5-ord7-amn15351"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12963,7 +14185,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord1-amn16104",
+    "id": "sub_2t57wdbz7m",
+    "legacyIds": [
+      "materials-sem6-ord1-amn16104"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -12994,7 +14219,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord2-amn16105",
+    "id": "sub_ctjsd4tymi",
+    "legacyIds": [
+      "materials-sem6-ord2-amn16105"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13025,7 +14253,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord3-amn16250-amn16252",
+    "id": "sub_ufg36y43vn",
+    "legacyIds": [
+      "materials-sem6-ord3-amn16250-amn16252"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13056,7 +14287,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord4-amn16253-amn16255",
+    "id": "sub_qyrtzao7qc",
+    "legacyIds": [
+      "materials-sem6-ord4-amn16253-amn16255"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13087,7 +14321,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord5-amn16256-amn16258",
+    "id": "sub_62zpgjytrp",
+    "legacyIds": [
+      "materials-sem6-ord5-amn16256-amn16258"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13118,7 +14355,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord6-hsn16603",
+    "id": "sub_xpppbknusp",
+    "legacyIds": [
+      "materials-sem6-ord6-hsn16603"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13149,7 +14389,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem6-ord7-amn16351",
+    "id": "sub_z5bn7ovfh5",
+    "legacyIds": [
+      "materials-sem6-ord7-amn16351"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13180,7 +14423,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem7-ord1-amn17102",
+    "id": "sub_7ljkdcngkh",
+    "legacyIds": [
+      "materials-sem7-ord1-amn17102"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13211,7 +14457,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem7-ord2-amn17103",
+    "id": "sub_26zsiq77bo",
+    "legacyIds": [
+      "materials-sem7-ord2-amn17103"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13242,7 +14491,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem7-ord3-amn17255-amn17257",
+    "id": "sub_mkcsiy4ibz",
+    "legacyIds": [
+      "materials-sem7-ord3-amn17255-amn17257"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13273,7 +14525,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem7-ord4-amn17258-amn17261",
+    "id": "sub_jjaiagmyab",
+    "legacyIds": [
+      "materials-sem7-ord4-amn17258-amn17261"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13304,7 +14559,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem7-ord5-amn17262-amn17264",
+    "id": "sub_7c3nb6thvt",
+    "legacyIds": [
+      "materials-sem7-ord5-amn17262-amn17264"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13335,7 +14593,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem7-ord6-amn17351",
+    "id": "sub_kl6evwhgns",
+    "legacyIds": [
+      "materials-sem7-ord6-amn17351"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13366,7 +14627,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "materials-sem8-ord1-amn18351",
+    "id": "sub_pkvfrqcrw5",
+    "legacyIds": [
+      "materials-sem8-ord1-amn18351"
+    ],
     "branch": "Materials Engineering",
     "branchId": "materials",
     "branchCode": "MME",
@@ -13397,7 +14661,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem1-ord1-physics",
+    "id": "sub_smmn7iik5c",
+    "legacyIds": [
+      "ee-sem1-ord1-physics"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13428,7 +14695,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem1-ord2-chemistry",
+    "id": "sub_duzqehdi3n",
+    "legacyIds": [
+      "ee-sem1-ord2-chemistry"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13459,7 +14729,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem1-ord3-ma-1101",
+    "id": "sub_csfwpovrnz",
+    "legacyIds": [
+      "ee-sem1-ord3-ma-1101"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13490,7 +14763,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem1-ord4-essentials-of-electrical-engineering",
+    "id": "sub_nmqn7mavpu",
+    "legacyIds": [
+      "ee-sem1-ord4-essentials-of-electrical-engineering"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13521,7 +14797,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem1-ord5-electrical-measurement-instrumentation",
+    "id": "sub_iurouonmeg",
+    "legacyIds": [
+      "ee-sem1-ord5-electrical-measurement-instrumentation"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13552,7 +14831,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem1-ord6-me11102",
+    "id": "sub_yiljrad7ti",
+    "legacyIds": [
+      "ee-sem1-ord6-me11102"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13583,7 +14865,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord1-mathematics-ii",
+    "id": "sub_n6tbp2a7h5",
+    "legacyIds": [
+      "ee-sem2-ord1-mathematics-ii"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13614,7 +14899,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord2-basic-electrical-engineering",
+    "id": "sub_5xpl7amqye",
+    "legacyIds": [
+      "ee-sem2-ord2-basic-electrical-engineering"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13645,7 +14933,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord3-electrical-measurement-and-measuring-instruments",
+    "id": "sub_jgnletsmhk",
+    "legacyIds": [
+      "ee-sem2-ord3-electrical-measurement-and-measuring-instruments"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13676,7 +14967,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord4-introduction-to-simulation-tools",
+    "id": "sub_b4pbdhgc6p",
+    "legacyIds": [
+      "ee-sem2-ord4-introduction-to-simulation-tools"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13707,7 +15001,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord5-electrical-circuits",
+    "id": "sub_jolphp6cc4",
+    "legacyIds": [
+      "ee-sem2-ord5-electrical-circuits"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13738,7 +15035,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord6-network-analysis",
+    "id": "sub_hcr627ywra",
+    "legacyIds": [
+      "ee-sem2-ord6-network-analysis"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13769,7 +15069,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem2-ord7-electrical-workshop",
+    "id": "sub_y2it4lsyue",
+    "legacyIds": [
+      "ee-sem2-ord7-electrical-workshop"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13800,7 +15103,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem3-ord1-data-structure-and-operating-systems",
+    "id": "sub_bchhwr436s",
+    "legacyIds": [
+      "ee-sem3-ord1-data-structure-and-operating-systems"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13831,7 +15137,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem3-ord2-analog-and-digital-electronics",
+    "id": "sub_ws5jef55sg",
+    "legacyIds": [
+      "ee-sem3-ord2-analog-and-digital-electronics"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13862,7 +15171,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem3-ord3-signals-and-systems",
+    "id": "sub_j5k3bgunms",
+    "legacyIds": [
+      "ee-sem3-ord3-signals-and-systems"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13893,7 +15205,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem3-ord4-principles-of-management",
+    "id": "sub_epovptube5",
+    "legacyIds": [
+      "ee-sem3-ord4-principles-of-management"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13924,7 +15239,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem3-ord5-simulation-tools-for-electrical-engineering",
+    "id": "sub_wf7dztwnjj",
+    "legacyIds": [
+      "ee-sem3-ord5-simulation-tools-for-electrical-engineering"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13955,7 +15273,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem3-ord6-elective-i",
+    "id": "sub_b7taciq4sl",
+    "legacyIds": [
+      "ee-sem3-ord6-elective-i"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -13986,7 +15307,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem4-ord1-electrical-machines-i",
+    "id": "sub_f5quetdf2o",
+    "legacyIds": [
+      "ee-sem4-ord1-electrical-machines-i"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -14017,7 +15341,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem4-ord2-control-system-i",
+    "id": "sub_rxb564nz6j",
+    "legacyIds": [
+      "ee-sem4-ord2-control-system-i"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -14048,7 +15375,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem4-ord3-power-system-i",
+    "id": "sub_yadlc75q5c",
+    "legacyIds": [
+      "ee-sem4-ord3-power-system-i"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -14079,7 +15409,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem4-ord4-computer-organization-microcontroller",
+    "id": "sub_r2htgvzjjx",
+    "legacyIds": [
+      "ee-sem4-ord4-computer-organization-microcontroller"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -14110,7 +15443,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem4-ord5-elective-iiiii",
+    "id": "sub_wnpw7exb2b",
+    "legacyIds": [
+      "ee-sem4-ord5-elective-iiiii"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",
@@ -14141,7 +15477,10 @@ export const MNNIT_BTECH_SUBJECTS: MnnitSubjectRecord[] = [
     ]
   },
   {
-    "id": "ee-sem5-ord1-electrical-machines-ii",
+    "id": "sub_x4ihcody2v",
+    "legacyIds": [
+      "ee-sem5-ord1-electrical-machines-ii"
+    ],
     "branch": "Electrical Engineering",
     "branchId": "ee",
     "branchCode": "EE",

@@ -86,7 +86,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-notes-01',
     title: '[Demo] Complete Trees, Heaps & Graph Traversals Handwritten Notes',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'notes',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -100,7 +101,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-midsem-2025',
     title: '[Demo] Midsem Exam Paper 2024-25 (With Solution Hints)',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'midsem',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -114,7 +116,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-endsem-2024',
     title: '[Demo] Endsem Exam Paper 2023-24 (Complete 50 Marks)',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'endsem',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -128,7 +131,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-lab-manual',
     title: '[Demo] Data Structures Laboratory Manual & Weekly Code Assignments',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'lab',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -142,7 +146,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-pyq-compilation',
     title: '[Demo] 5-Year PYQ Question Bank (2019 - 2024) Grouped by Module',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'pyq',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -156,7 +161,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-syllabus',
     title: '[Demo] Official Course Syllabus & Evaluation Weightage (Sample)',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'syllabus',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -170,7 +176,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-practice-sheets',
     title: '[Demo] Tutorial Sheet 1-4: Asymptotic Notations & Recurrence Trees',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'practice',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -184,7 +191,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-ds-reference-cheat',
     title: '[Demo] Big-O Cheat Sheet & Data Structure Complexity Quick Reference',
-    subjectId: 'cse-sem2-ord4-csn12401',
+    subjectId: 'sub_aqje32oxeo', // was cse-sem2-ord4-csn12401
+    subjectMapping: { status: 'unresolved', note: 'Two Data Structures records exist in CSE semester 2 (CSN12401 and CSN12101). Which one this belongs to is undecided.' },
     category: 'reference',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -200,7 +208,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-os-notes-01',
     title: '[Demo] Operating Systems Complete Lecture Notes (Process to File Systems)',
-    subjectId: 'cse-sem4-ord2-csn14401',
+    subjectId: 'sub_s7k2q56ezg', // was cse-sem4-ord2-csn14401
+    subjectMapping: { status: 'unverified' },
     category: 'notes',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -214,7 +223,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-os-midsem-2024',
     title: '[Demo] Midsem Exam Paper 2024: Concurrency & Scheduling Numerical',
-    subjectId: 'cse-sem4-ord2-csn14401',
+    subjectId: 'sub_s7k2q56ezg', // was cse-sem4-ord2-csn14401
+    subjectMapping: { status: 'unverified' },
     category: 'midsem',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -230,7 +240,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-dbms-notes-01',
     title: '[Demo] DBMS Normalization & Relational Algebra Handouts',
-    subjectId: 'cse-sem5-ord2-csn15401',
+    subjectId: 'sub_vcpvg46zuc', // was cse-sem5-ord2-csn15401
+    subjectMapping: { status: 'unverified' },
     category: 'notes',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -244,7 +255,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-dbms-endsem-2024',
     title: '[Demo] Endsem Exam 2024: SQL Queries & Transaction Schedules',
-    subjectId: 'cse-sem5-ord2-csn15401',
+    subjectId: 'sub_vcpvg46zuc', // was cse-sem5-ord2-csn15401
+    subjectMapping: { status: 'unverified' },
     category: 'endsem',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -260,7 +272,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-math1-notes-01',
     title: '[Demo] Engineering Mathematics I - Matrices, Eigenvalues & Calculus Summary',
-    subjectId: 'cse-sem1-ord2-man11101',
+    subjectId: 'sub_h54b7zo6ik', // was cse-sem1-ord2-man11101
+    subjectMapping: { status: 'unverified' },
     category: 'notes',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -274,7 +287,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-math1-endsem-2024',
     title: '[Demo] First Year Math-I Endsem Question Paper (All Sections)',
-    subjectId: 'cse-sem1-ord2-man11101',
+    subjectId: 'sub_h54b7zo6ik', // was cse-sem1-ord2-man11101
+    subjectMapping: { status: 'unverified' },
     category: 'endsem',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -290,7 +304,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-phys-notes-01',
     title: '[Demo] Quantum Mechanics & Wave Optics Concise Revision Notes',
-    subjectId: 'cse-sem2-ord1-phn12502',
+    subjectId: 'sub_oywszgryjk', // was cse-sem2-ord1-phn12502
+    subjectMapping: { status: 'unverified' },
     category: 'notes',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',
@@ -306,7 +321,8 @@ const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   {
     id: 'res-thermo-notes-01',
     title: '[Demo] Thermodynamics & Steam Cycles Formula Sheet and Solved Numericals',
-    subjectId: 'me-sem1-ord5-men11101',
+    subjectId: 'sub_47gx4n77fc', // was me-sem1-ord5-men11101
+    subjectMapping: { status: 'unverified' },
     category: 'notes',
     fileType: 'pdf',
     previewUrl: '/sample-preview.pdf',

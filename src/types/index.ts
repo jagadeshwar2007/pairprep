@@ -22,7 +22,8 @@ export interface Branch {
 }
 
 export interface Subject {
-  id: string; // e.g. 'cse-sem1-ord1-cyn11502'
+  id: string; // permanent opaque id, e.g. 'sub_jevmo2uc7k'. Never derived from code, title or order
+  legacyIds?: string[]; // previous ids that must keep resolving, e.g. 'cse-sem1-ord1-cyn11502'
   code: string; // e.g. 'CYN11502'
   name: string; // e.g. 'Chemistry'
   shortName?: string;
@@ -61,7 +62,15 @@ export type ResourceCategory =
   | 'syllabus'
   | 'reference';
 
+export type SubjectMappingStatus = 'unverified' | 'unresolved' | 'verified';
+export interface SubjectMapping {
+  status: SubjectMappingStatus;
+  note?: string;
+}
+
 export interface ResourceItem {
+  /** How sure we are that this resource belongs to `subjectId`. Nothing is 'verified' yet. */
+  subjectMapping?: SubjectMapping;
   id: string;
   title: string;
   subjectId: string;
@@ -87,6 +96,7 @@ export interface ResourceItem {
 }
 
 export interface PracticeQuestion {
+  subjectMapping?: SubjectMapping;
   id: string;
   subjectId: string;
   subjectName: string;

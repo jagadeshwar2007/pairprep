@@ -21,8 +21,8 @@ import {
 } from 'lucide-react';
 
 export function AttendanceCalculator() {
-  const [attended, setAttended] = useState<number>(28);
-  const [total, setTotal] = useState<number>(36);
+  const [attended, setAttended] = useState<number>(0);
+  const [total, setTotal] = useState<number>(0);
   const [minPercentage, setMinPercentage] = useState<number>(75);
   const [selectedSemester, setSelectedSemester] = useState<SemesterType>('Odd');
 
@@ -60,37 +60,40 @@ export function AttendanceCalculator() {
           </h3>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="attendance-attended" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Classes Attended So Far
             </label>
             <Input
+              id="attendance-attended"
               type="number"
               min="0"
-              value={attended}
+              value={attended === 0 ? '' : attended}
               onChange={(e) => setAttended(parseInt(e.target.value) || 0)}
               placeholder="e.g. 28"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="attendance-total" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Total Classes Conducted
             </label>
             <Input
+              id="attendance-total"
               type="number"
               min="0"
-              value={total}
+              value={total === 0 ? '' : total}
               onChange={(e) => setTotal(parseInt(e.target.value) || 0)}
               placeholder="e.g. 36"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-              Target Minimum Attendance (% requirement)
+            <label htmlFor="attendance-target" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Target attendance (%). 75 is an assumption, so check your department&apos;s rule
             </label>
             <div className="flex gap-2">
               <Input
+                id="attendance-target"
                 type="number"
                 min="50"
                 max="100"
@@ -103,6 +106,7 @@ export function AttendanceCalculator() {
                   <button
                     key={preset}
                     type="button"
+                    aria-pressed={minPercentage === preset}
                     onClick={() => setMinPercentage(preset)}
                     className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors cursor-pointer border ${
                       minPercentage === preset
@@ -132,18 +136,18 @@ export function AttendanceCalculator() {
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Attendance Standing
               </span>
-              <Badge variant={isSatisfied ? 'success' : 'danger'}>
-                {isSatisfied ? 'Above Minimum' : 'Short Attendance'}
+              <Badge variant={safeTotal === 0 ? 'neutral' : isSatisfied ? 'success' : 'danger'}>
+                {safeTotal === 0 ? 'Waiting for input' : isSatisfied ? 'At or above target' : 'Below target'}
               </Badge>
             </div>
 
             {/* Big percentage display */}
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-                {currentPercentage.toFixed(1)}%
+                {safeTotal === 0 ? <span className="font-light text-line-strong">–</span> : `${currentPercentage.toFixed(1)}%`}
               </span>
               <span className="text-xs text-slate-500 font-medium">
-                ({safeAttended} of {safeTotal} attended)
+                {safeTotal === 0 ? '(enter your classes)' : `(${safeAttended} of ${safeTotal} attended)`}
               </span>
             </div>
 
@@ -153,7 +157,7 @@ export function AttendanceCalculator() {
                 className={`h-full transition-all duration-500 rounded-full ${
                   isSatisfied ? 'bg-emerald-500' : 'bg-rose-500'
                 }`}
-                style={{ width: `${Math.min(100, currentPercentage)}%` }}
+                style={{ width: `${safeTotal === 0 ? 0 : Math.min(100, currentPercentage)}%` }}
               />
               <div
                 className="absolute top-0 bottom-0 w-0.5 bg-slate-900 dark:bg-white z-10"
@@ -171,7 +175,7 @@ export function AttendanceCalculator() {
           </div>
 
           {/* Actionable Insight Box */}
-          <div className="rounded-xl p-4 border bg-white dark:bg-slate-900/90 shadow-2xs">
+          <div className="rounded-control border border-line bg-surface-muted/60 p-4">
             {safeTotal === 0 ? (
               <p className="text-xs text-slate-500 text-center py-2">
                 Enter your total and attended classes to calculate your buffer or required classes.
@@ -180,7 +184,7 @@ export function AttendanceCalculator() {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
                   <CheckCircle className="h-4 w-4" />
-                  <span>You are safely in the safe zone!</span>
+                  <span>You are at or above your target.</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   You can safely skip <strong className="text-indigo-600 dark:text-indigo-400 text-sm">{canSkip}</strong> consecutive{' '}

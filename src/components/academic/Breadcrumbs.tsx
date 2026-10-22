@@ -26,7 +26,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             <li key={index} className="flex items-center gap-1 min-w-0">
               <ChevronRight className="h-3 w-3 shrink-0 text-slate-300" aria-hidden="true" />
               {isLast || !item.href ? (
-                <span aria-current={isLast ? 'page' : undefined} className="truncate py-2 font-medium text-slate-800 max-w-[16rem]">
+                <span aria-current={isLast ? 'page' : undefined} className="truncate py-2 font-medium text-ink max-w-[16rem]">
                   {item.label}
                 </span>
               ) : (

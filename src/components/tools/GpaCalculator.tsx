@@ -1,223 +1,163 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Plus, Trash2, RotateCcw } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { Notice } from '@/components/ui/Feedback';
-import { CourseGradeEntry } from '@/types';
 import { GRADE_POINTS, computeSgpa } from '@/lib/academicMath';
-import {
-  Plus,
-  Trash2,
-  RotateCcw,
-  BookOpen,
-  Award,
-} from 'lucide-react';
 
-const DEFAULT_COURSES: CourseGradeEntry[] = [
-  { id: '1', name: 'Data Structures and Algorithms', credits: 4, grade: 'A+' },
-  { id: '2', name: 'Discrete Mathematics', credits: 4, grade: 'A' },
-  { id: '3', name: 'Digital Logic & Computer Org', credits: 4, grade: 'B+' },
-  { id: '4', name: 'Data Structures Lab', credits: 2, grade: 'A+' },
-  { id: '5', name: 'Digital Logic Lab', credits: 2, grade: 'A' },
-];
+type Grade = keyof typeof GRADE_POINTS;
+interface Row {
+  id: string;
+  name: string;
+  /** 0 means "not entered yet". */
+  credits: number;
+  /** '' means "not chosen yet". */
+  grade: Grade | '';
+}
+
+let nextId = 1;
+const blankRow = (): Row => ({ id: `row-${nextId++}`, name: '', credits: 0, grade: '' });
+const initialRows = () => [blankRow(), blankRow(), blankRow()];
 
 export function GpaCalculator() {
-  const [courses, setCourses] = useState<CourseGradeEntry[]>(DEFAULT_COURSES);
+  const [rows, setRows] = useState<Row[]>(initialRows);
 
-  const addCourse = () => {
-    const newCourse: CourseGradeEntry = {
-      id: Date.now().toString(),
-      name: `Course ${courses.length + 1}`,
-      credits: 4,
-      grade: 'A',
-    };
-    setCourses([...courses, newCourse]);
-  };
+  const update = (id: string, patch: Partial<Row>) => setRows((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+  const remove = (id: string) => setRows((prev) => (prev.length > 1 ? prev.filter((r) => r.id !== id) : prev));
 
-  const removeCourse = (id: string) => {
-    setCourses(courses.filter((c) => c.id !== id));
-  };
-
-  const updateCourse = <K extends keyof CourseGradeEntry>(
-    id: string,
-    field: K,
-    value: CourseGradeEntry[K]
-  ) => {
-    setCourses(
-      courses.map((c) => {
-        if (c.id === id) {
-          return { ...c, [field]: value };
-        }
-        return c;
-      })
-    );
-  };
-
-  const handleReset = () => {
-    setCourses([
-      { id: '1', name: 'Subject 1', credits: 4, grade: 'A' },
-      { id: '2', name: 'Subject 2', credits: 4, grade: 'A' },
-    ]);
-  };
-
-  // SGPA Calculation
-  const { totalCredits, totalPoints, sgpa } = computeSgpa(courses);
+  // Only rows with both credits and a grade count. Nothing is assumed for half-filled rows.
+  const complete = rows.filter((r) => r.credits > 0 && r.grade !== '');
+  const { totalCredits, totalPoints, sgpa } = computeSgpa(complete.map((r) => ({ credits: r.credits, grade: r.grade })));
+  const hasResult = complete.length > 0 && totalCredits > 0;
 
   return (
     <div className="space-y-6">
       <Notice title="Assumed grading scale">
-        <span>Grade points are A+ 10, A 9, B+ 8, B 7, C 6, D 4, F 0. This scale has not been verified against the official ordinance, so treat the result as an estimate. SGPA = sum of (credits x grade points) / sum of credits.</span>
+        Grade points are A+ 10, A 9, B+ 8, B 7, C 6, D 4, F 0. This scale has not been verified against the official ordinance, so treat the
+        result as an estimate. SGPA = sum of (credits x grade points) / sum of credits.
       </Notice>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Course Rows Table */}
-        <div className="lg:col-span-2 space-y-4">
-          <Card className="p-4 sm:p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-indigo-500" />
-                Semester Course Grades
-              </h3>
-              <Button variant="outline" size="sm" onClick={addCourse}>
-                <Plus className="h-3.5 w-3.5 mr-1" />
-                Add Course
-              </Button>
-            </div>
+      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+        <Card className="p-4 sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-base font-semibold text-ink">Your courses</h2>
+            <Button variant="outline" size="sm" onClick={() => setRows((prev) => [...prev, blankRow()])}>
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" /> Add course
+            </Button>
+          </div>
 
-            <div className="space-y-3">
-              {courses.map((course) => (
-                <div
-                  key={course.id}
-                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 transition-colors"
-                >
-                  <div className="flex-1">
+          <ul className="mt-4 space-y-3">
+            {rows.map((row, i) => (
+              <li key={row.id} className="rounded-control border border-line bg-surface-muted/60 p-3">
+                <div className="grid gap-2 sm:grid-cols-[1fr_6.5rem_8.5rem_auto] sm:items-center">
+                  <input
+                    type="text"
+                    value={row.name}
+                    onChange={(e) => update(row.id, { name: e.target.value })}
+                    placeholder={`Course ${i + 1} (optional name)`}
+                    aria-label={`Course ${i + 1} name`}
+                    className="h-10 w-full rounded-control border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  />
+                  <div className="grid grid-cols-2 gap-2 sm:contents">
                     <input
-                      type="text"
-                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                      value={course.name}
-                      onChange={(e) => updateCourse(course.id, 'name', e.target.value)}
-                      placeholder="Course name / code"
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      max={12}
+                      step="any"
+                      value={row.credits === 0 ? '' : row.credits}
+                      onChange={(e) => update(row.id, { credits: Math.max(0, Number(e.target.value) || 0) })}
+                      placeholder="Credits"
+                      aria-label={`Course ${i + 1} credits`}
+                      className="h-10 w-full rounded-control border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                     />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <div className="w-24">
-                      <Select
-                        className="h-8 text-xs py-1"
-                        value={course.credits}
-                        onChange={(e) =>
-                          updateCourse(course.id, 'credits', parseInt(e.target.value) || 0)
-                        }
-                      >
-                        <option value={1}>1 Credit</option>
-                        <option value={2}>2 Credits</option>
-                        <option value={3}>3 Credits</option>
-                        <option value={4}>4 Credits</option>
-                        <option value={5}>5 Credits</option>
-                      </Select>
-                    </div>
-
-                    <div className="w-28">
-                      <Select
-                        className="h-8 text-xs py-1 font-semibold"
-                        value={course.grade}
-                        onChange={(e) =>
-                          updateCourse(
-                            course.id,
-                            'grade',
-                            e.target.value as CourseGradeEntry['grade']
-                          )
-                        }
-                      >
-                        {Object.entries(GRADE_POINTS).map(([letter, pts]) => (
-                          <option key={letter} value={letter}>
-                            {letter} ({pts} pts)
-                          </option>
-                        ))}
-                      </Select>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => removeCourse(course.id)}
-                      disabled={courses.length <= 1}
-                      className="p-2 text-slate-400 hover:text-rose-500 disabled:opacity-30 disabled:pointer-events-none rounded-lg transition-colors cursor-pointer"
-                      title="Remove course"
+                    <Select
+                      aria-label={`Course ${i + 1} grade`}
+                      value={row.grade}
+                      onChange={(e) => update(row.id, { grade: e.target.value as Grade | '' })}
                     >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                      <option value="">Grade</option>
+                      {Object.entries(GRADE_POINTS).map(([letter, pts]) => (
+                        <option key={letter} value={letter}>
+                          {letter} ({pts})
+                        </option>
+                      ))}
+                    </Select>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => remove(row.id)}
+                    disabled={rows.length <= 1}
+                    className="ml-auto flex h-10 w-10 items-center justify-center rounded-control text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:pointer-events-none disabled:opacity-30 cursor-pointer"
+                    aria-label={`Remove course ${i + 1}`}
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </div>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs text-slate-500">
-              <span>{courses.length} Courses listed</span>
-              <button
-                onClick={handleReset}
-                className="hover:text-indigo-600 transition-colors flex items-center gap-1 cursor-pointer"
-              >
-                <RotateCcw className="h-3 w-3" /> Reset default list
-              </button>
-            </div>
-          </Card>
+          <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs text-ink-muted">
+            <span>
+              {complete.length} of {rows.length} {rows.length === 1 ? 'course' : 'courses'} counted
+            </span>
+            <button
+              type="button"
+              onClick={() => setRows(initialRows())}
+              className="flex items-center gap-1 transition-colors hover:text-indigo-700 cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" /> Clear all
+            </button>
+          </div>
+        </Card>
+
+        {/* Phones: keep the result in view while typing. Hidden from assistive tech; the card below is the live region. */}
+        <div className="sticky bottom-3 z-10 lg:hidden" aria-hidden="true">
+          <div className="flex items-center justify-between rounded-card border border-line bg-surface/95 px-4 py-3 shadow-raised backdrop-blur">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Estimated SGPA</span>
+            <span className="font-display text-2xl font-semibold text-indigo-700">{hasResult ? sgpa.toFixed(2) : '–'}</span>
+          </div>
         </div>
 
-        {/* Results & Grade Legend */}
-        <div className="space-y-4">
-          <Card className="bg-white text-center p-6 border-indigo-200/60 dark:border-indigo-900/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Projected Semester SGPA
-            </span>
-
-            <div className="my-4">
-              <span className="text-6xl font-black text-indigo-600 dark:text-indigo-400">
-                {sgpa.toFixed(2)}
-              </span>
-              <span className="text-sm text-slate-400 ml-1 font-semibold">/ 10.0</span>
+        <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <Card className="p-6 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Estimated SGPA</p>
+            <div className="my-4" aria-live="polite">
+              {hasResult ? (
+                <>
+                  <span className="font-display text-6xl font-semibold text-indigo-700">{sgpa.toFixed(2)}</span>
+                  <span className="ml-1 text-sm font-medium text-ink-muted">/ 10.0</span>
+                </>
+              ) : (
+                <p className="py-3 text-sm text-ink-muted">Enter credits and choose a grade for at least one course.</p>
+              )}
             </div>
-
-            <div className="grid grid-cols-2 gap-2 text-left pt-2 border-t border-slate-100 dark:border-slate-800">
-              <div className="bg-white dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-                  Total Credits
-                </span>
-                <span className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {totalCredits}
-                </span>
+            <dl className="grid grid-cols-2 gap-2 border-t border-line pt-3 text-left">
+              <div className="rounded-control border border-line p-2.5">
+                <dt className="text-[11px] font-semibold uppercase text-ink-muted">Credits</dt>
+                <dd className="text-base font-semibold text-ink">{hasResult ? totalCredits : '–'}</dd>
               </div>
-              <div className="bg-white dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-                  Total Points
-                </span>
-                <span className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {totalPoints}
-                </span>
+              <div className="rounded-control border border-line p-2.5">
+                <dt className="text-[11px] font-semibold uppercase text-ink-muted">Points</dt>
+                <dd className="text-base font-semibold text-ink">{hasResult ? totalPoints : '–'}</dd>
               </div>
-            </div>
+            </dl>
           </Card>
 
-          {/* Grade reference card */}
           <Card className="p-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-1.5">
-              <Award className="h-3.5 w-3.5 text-amber-500" />
-              Assumed 10-point scale
-            </h4>
-            <div className="grid grid-cols-2 gap-1.5 text-xs">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">Assumed scale</h3>
+            <dl className="grid grid-cols-2 gap-1.5 text-xs">
               {Object.entries(GRADE_POINTS).map(([letter, pts]) => (
-                <div
-                  key={letter}
-                  className="flex justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 px-2"
-                >
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    {letter}
-                  </span>
-                  <span className="text-slate-500">{pts} Points</span>
+                <div key={letter} className="flex justify-between rounded-control bg-surface-muted px-2 py-1.5">
+                  <dt className="font-semibold text-ink">{letter}</dt>
+                  <dd className="text-ink-muted">{pts}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Card>
         </div>
       </div>

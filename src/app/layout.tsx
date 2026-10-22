@@ -54,12 +54,12 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-paper text-ink selection:bg-indigo-200">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg"
         >
           Skip to content
         </a>
         <ToastProvider>
-          <Suspense fallback={<div className="h-16 border-b border-slate-200 bg-white" />}>
+          <Suspense fallback={<div className="h-16 border-b border-line bg-surface" />}>
             <Navbar />
           </Suspense>
           <main id="main" className="flex-1 flex flex-col">

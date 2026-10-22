@@ -47,7 +47,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       results.branches.length > 0 ||
       results.calendar.length > 0);
 
-  const rowClass = 'group flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-slate-50';
+  const rowClass = 'group flex items-center gap-3 rounded-control px-2.5 py-2 transition-colors hover:bg-surface-muted';
   const groupTitle = 'px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400';
 
   return (
@@ -62,7 +62,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             placeholder="Subject, course code, branch or resource"
             aria-label="Search"
             autoComplete="off"
-            className="h-12 w-full rounded-lg border border-slate-300 bg-white pl-11 pr-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="h-12 w-full rounded-control border border-line-strong bg-surface pl-11 pr-4 text-base text-ink placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
           />
         </div>
 
@@ -74,7 +74,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 <button
                   key={term}
                   onClick={() => setQuery(term)}
-                  className="h-8 rounded-full border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+                  className="h-8 rounded-full border border-line-strong bg-surface px-3 text-xs font-medium text-ink-muted hover:border-slate-400 hover:bg-surface-muted cursor-pointer"
                 >
                   {term}
                 </button>
@@ -99,7 +99,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   >
                     <BookOpen className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-slate-900">{sub.title || sub.name}</span>
+                      <span className="block truncate text-sm font-medium text-ink">{sub.title || sub.name}</span>
                       <span className="block truncate text-xs text-slate-500">
                         {sub.courseCode || sub.code || 'Code not listed'} · {sub.branchCode} · Sem {sub.semester}
                       </span>
@@ -122,7 +122,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   >
                     <FileText className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-slate-900">{res.title}</span>
+                      <span className="block truncate text-sm font-medium text-ink">{res.title}</span>
                       <span className="block truncate text-xs text-slate-500">
                         {CATEGORY_LABELS[res.category]?.label ?? res.category} · {res.subjectName}
                       </span>
@@ -139,7 +139,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 {results.branches.map((b) => (
                   <Link key={b.id} href={`/resources?branch=${b.id}`} onClick={onClose} className={rowClass}>
                     <span className="w-10 shrink-0 font-mono text-xs font-semibold text-indigo-700">{b.code}</span>
-                    <span className="min-w-0 flex-1 truncate text-sm text-slate-800">{b.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm text-ink">{b.name}</span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-indigo-600" aria-hidden="true" />
                   </Link>
                 ))}
@@ -153,7 +153,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   <Link key={ev.id} href="/calendar" onClick={onClose} className={rowClass}>
                     <Calendar className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-slate-900">{ev.title}</span>
+                      <span className="block truncate text-sm font-medium text-ink">{ev.title}</span>
                       <span className="block text-xs text-slate-500">
                         {ev.startDate} · {ev.semester} semester
                       </span>
@@ -166,7 +166,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             <Link
               href={`/resources?q=${encodeURIComponent(q)}`}
               onClick={onClose}
-              className="block rounded-lg border border-slate-200 px-3 py-2.5 text-center text-sm font-medium text-indigo-700 hover:bg-indigo-50"
+              className="block rounded-control border border-line px-3 py-2.5 text-center text-sm font-medium text-indigo-700 hover:bg-indigo-50"
             >
               See all results in the library
             </Link>

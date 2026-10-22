@@ -32,7 +32,7 @@ export function SubjectCard({ subject, resourceCount = 0, demoCount = 0 }: Subje
       href={`/resources/${subject.yearId}/${subject.branchId}/${subject.semester}/${subject.id}`}
       className="group block h-full rounded-xl focus-visible:outline-offset-2"
     >
-      <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(20,23,31,0.04)] transition-colors group-hover:border-indigo-300">
+      <article className="flex h-full flex-col rounded-card border border-line bg-surface p-4 shadow-card transition-[border-color,box-shadow] group-hover:border-indigo-300 group-hover:shadow-raised">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="flex min-w-0 items-center gap-1.5">
             {displayCode ? (

@@ -74,7 +74,7 @@ export function ReportResourceModal({ resource, isOpen, onClose }: ReportResourc
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="What is wrong with this file?"
-              className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-control border border-line-strong bg-surface p-3 text-sm text-ink placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             />
           </Field>
 

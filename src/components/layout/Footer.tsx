@@ -4,9 +4,10 @@ import { Brand } from './Navbar';
 
 const COLUMNS = [
   {
-    title: 'Library',
+    title: 'Resources',
     links: [
       { href: '/resources', label: 'Browse all resources' },
+      { href: '/subjects', label: 'Subjects by branch' },
       { href: '/resources/first-year', label: 'First year' },
       { href: '/resources/second-year', label: 'Second year' },
       { href: '/resources/third-year', label: 'Third year' },

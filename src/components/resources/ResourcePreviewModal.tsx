@@ -9,7 +9,8 @@ import { Notice } from '@/components/ui/Feedback';
 import { useToast } from '@/components/ui/Toast';
 import { ResourceItem } from '@/types';
 import { CATEGORY_LABELS } from '@/data/resourcesData';
-import { DemoBadge } from './DemoBadge';
+import { VerificationBadge } from './VerificationBadge';
+import { getResourceStatus, getSubjectMatchStatus } from '@/lib/resourceStatus';
 import { ResourceViewer } from './ResourceViewer';
 
 interface ResourcePreviewModalProps {
@@ -24,6 +25,8 @@ export function ResourcePreviewModal({ resource, isOpen, onClose, onReport }: Re
   if (!resource) return null;
 
   const category = CATEGORY_LABELS[resource.category]?.label ?? resource.category;
+  const status = getResourceStatus(resource);
+  const match = getSubjectMatchStatus(resource);
   const subjectPath = `/resources/${resource.yearId}/${resource.branchId}/${resource.semester}/${resource.subjectId}`;
 
   const copyLink = async () => {
@@ -42,13 +45,15 @@ export function ResourcePreviewModal({ resource, isOpen, onClose, onReport }: Re
     ['Format', resource.fileType.toUpperCase()],
     ['Contributor', resource.author],
     ['Added', resource.uploadedAt],
+    ['Review status', status.description],
+    ['Subject match', match.label + (resource.subjectMapping?.note ? `. ${resource.subjectMapping.note}` : '')],
   ];
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={resource.title} maxWidth="4xl">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          {resource.isDemo && <DemoBadge />}
+          <VerificationBadge resource={resource} />
           <Badge variant="primary">{category}</Badge>
           <Badge variant="outline">{resource.fileType.toUpperCase()}</Badge>
         </div>

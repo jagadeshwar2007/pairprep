@@ -4,6 +4,7 @@ import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
 import { BranchCard } from '@/components/academic/BranchCard';
 import { Badge } from '@/components/ui/Badge';
 import { Page, PageHeader, Section } from '@/components/ui/Layout';
+import { TabNav } from '@/components/ui/Navigation';
 
 interface YearPageProps {
   params: Promise<{
@@ -44,13 +45,18 @@ export default async function AcademicYearPage({ params }: YearPageProps) {
         eyebrow={yearData.badge}
         title={`${yearData.title} resources`}
         description={yearData.description}
-        breadcrumbs={[{ label: 'Library', href: '/resources' }, { label: yearData.title }]}
+        breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: yearData.title }]}
         meta={
           <>
             <Badge variant="outline">Year {yearData.yearNumber} of 4</Badge>
             <Badge variant="neutral">{yearSubjectsCount} subjects listed</Badge>
           </>
         }
+      />
+
+      <TabNav
+        label="Academic year"
+        items={ACADEMIC_YEARS.map((y) => ({ href: `/resources/${y.id}`, label: y.title, hint: y.badge.replace('Semesters ', 'Sem '), active: y.id === yearData.id }))}
       />
 
       <Section title="Choose your branch" description="Subjects are listed per branch and semester.">

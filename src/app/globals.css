@@ -29,13 +29,58 @@
   --color-indigo-900: #272f56;
   --color-indigo-950: #171c36;
 
-  /* Surfaces */
-  --color-paper: #fbfaf8;
-  --color-ink: #14171f;
+  /*
+   * Semantic tokens. New and shared components use these names, so a different look can be tried
+   * by editing this block (and the indigo scale above) without touching components.
+   */
+  --color-paper: #fbfaf8; /* page background (warm off-white) */
+  --color-ink: #14171f; /* primary text */
+  --color-ink-muted: #5b6070; /* secondary text */
+  --color-surface: #ffffff; /* cards, inputs, dialogs */
+  --color-surface-muted: #f5f3ee; /* quiet panels */
+  --color-line: #e5e2db; /* default borders */
+  --color-line-strong: #cdc9bf; /* hovered / emphasised borders */
+
+  /*
+   * Contrast-safe greys. Tailwind's slate-400 (#90a1b9) is only 2.6:1 on white, so small secondary text
+   * built with text-slate-400 failed WCAG AA. These keep a visible step between the two levels
+   * while passing 4.5:1 on white, paper and surface-muted. Do not use slate-400/500 text on dark fills.
+   */
+  --color-slate-400: #5f6f86;
+  --color-slate-500: #536279;
+
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+
+  --shadow-card: 0 1px 2px rgb(20 23 31 / 0.04);
+  --shadow-raised: 0 2px 8px rgb(20 23 31 / 0.07);
+  --shadow-overlay: 0 12px 40px rgb(20 23 31 / 0.18);
+
+  /* Motion: short and purposeful; disabled under prefers-reduced-motion below */
+  --animate-fade-in: fade-in 140ms ease-out;
+  --animate-rise-in: rise-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 :root {
   color-scheme: light;
+}
+
+/* Default border colour for any `border` utility that does not name one. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop {
+    border-color: var(--color-line);
+  }
 }
 
 html {

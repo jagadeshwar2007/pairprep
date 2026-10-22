@@ -5,6 +5,7 @@ import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
 import { Badge } from '@/components/ui/Badge';
 import { buttonClass } from '@/components/ui/Button';
 import { Page, PageHeader, Section } from '@/components/ui/Layout';
+import { TabNav } from '@/components/ui/Navigation';
 import { ArrowRight } from 'lucide-react';
 
 interface BranchSemesterPageProps {
@@ -55,10 +56,15 @@ export default async function BranchSemesterSelectionPage({ params }: BranchSeme
         title={branchData.name}
         description={branchData.description}
         breadcrumbs={[
-          { label: 'Library', href: '/resources' },
+          { label: 'Resources', href: '/resources' },
           { label: yearData.title, href: `/resources/${yearData.id}` },
           { label: branchData.code },
         ]}
+      />
+
+      <TabNav
+        label={`${branchData.code} by year`}
+        items={ACADEMIC_YEARS.map((y) => ({ href: `/resources/${y.id}/${branchData.id}`, label: y.title, active: y.id === yearData.id }))}
       />
 
       <Section title="Choose a semester">

@@ -25,7 +25,7 @@ export function BranchCard({ branch, yearId = 'second-year' }: BranchCardProps) 
 
   return (
     <Link href={`/resources/${yearId}/${branch.id}`} className="group block h-full rounded-xl">
-      <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(20,23,31,0.04)] transition-colors group-hover:border-indigo-300">
+      <article className="flex h-full flex-col rounded-card border border-line bg-surface p-4 shadow-card transition-[border-color,box-shadow] group-hover:border-indigo-300 group-hover:shadow-raised">
         <div className="flex items-center justify-between">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700 group-hover:bg-indigo-50 group-hover:text-indigo-700">
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />

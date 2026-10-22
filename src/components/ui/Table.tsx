@@ -1,10 +1,18 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 
-/** Lightweight styled table. Wrapper scrolls horizontally on narrow screens. */
+/**
+ * Lightweight styled table. The wrapper scrolls horizontally on narrow screens, so it is a focusable,
+ * labelled region: keyboard users can scroll it, and screen readers announce what it contains.
+ */
 export function Table({ className, children, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div
+      role="region"
+      aria-label={props['aria-label']}
+      tabIndex={0}
+      className="overflow-x-auto rounded-card border border-line bg-surface shadow-card"
+    >
       <table className={cn('w-full text-left text-sm', className)} {...props}>
         {children}
       </table>

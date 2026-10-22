@@ -59,7 +59,7 @@ export function SubjectResourceView({ subject, resources }: SubjectResourceViewP
   return (
     <section aria-labelledby="subject-resources" className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="subject-resources" className="font-display text-xl font-semibold text-slate-900 sm:text-2xl">
+        <h2 id="subject-resources" className="font-display text-xl font-semibold text-ink sm:text-2xl">
           Resources
         </h2>
         {contribute}

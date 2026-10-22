@@ -1,192 +1,144 @@
 'use client';
 
 import React, { useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
-import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Feedback';
-import { SemesterGpaEntry } from '@/types';
 import { computeCgpa } from '@/lib/academicMath';
-import { Plus, Trash2, RotateCcw, Award } from 'lucide-react';
 
-const DEFAULT_SEMESTERS: SemesterGpaEntry[] = [
-  { id: '1', semesterNumber: 1, semesterName: 'Semester 1', sgpa: 8.4, credits: 22 },
-  { id: '2', semesterNumber: 2, semesterName: 'Semester 2', sgpa: 8.8, credits: 22 },
-  { id: '3', semesterNumber: 3, semesterName: 'Semester 3', sgpa: 9.1, credits: 24 },
-  { id: '4', semesterNumber: 4, semesterName: 'Semester 4', sgpa: 8.9, credits: 24 },
-];
+const SEMESTER_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+interface Row {
+  semester: number;
+  /** Raw text so the field can be empty or half-typed. */
+  sgpa: string;
+  credits: string;
+}
+
+const emptyRows = (): Row[] => SEMESTER_NUMBERS.map((n) => ({ semester: n, sgpa: '', credits: '' }));
+
+const inputClass =
+  'h-10 w-full rounded-control border bg-surface px-3 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2';
 
 export function CgpaCalculator() {
-  const [semesters, setSemesters] = useState<SemesterGpaEntry[]>(DEFAULT_SEMESTERS);
+  const [rows, setRows] = useState<Row[]>(emptyRows);
 
-  const addSemester = () => {
-    const nextNum = semesters.length + 1;
-    if (nextNum > 8) return; // MNNIT B.Tech has 8 semesters
-    setSemesters([
-      ...semesters,
-      {
-        id: Date.now().toString(),
-        semesterNumber: nextNum,
-        semesterName: `Semester ${nextNum}`,
-        sgpa: 8.5,
-        credits: 22,
-      },
-    ]);
-  };
+  const update = (semester: number, patch: Partial<Row>) =>
+    setRows((prev) => prev.map((r) => (r.semester === semester ? { ...r, ...patch } : r)));
 
-  const removeSemester = (id: string) => {
-    setSemesters(semesters.filter((s) => s.id !== id));
-  };
+  const parsed = rows.map((r) => {
+    const sgpa = r.sgpa === '' ? null : Number(r.sgpa);
+    const credits = r.credits === '' ? null : Number(r.credits);
+    const sgpaInvalid = sgpa !== null && (Number.isNaN(sgpa) || sgpa < 0 || sgpa > 10);
+    const creditsInvalid = credits !== null && (Number.isNaN(credits) || credits < 0);
+    return { ...r, sgpaValue: sgpa, creditsValue: credits, sgpaInvalid, creditsInvalid };
+  });
 
-  const updateSemester = (id: string, field: 'sgpa' | 'credits', value: number) => {
-    setSemesters(
-      semesters.map((s) => {
-        if (s.id === id) {
-          return { ...s, [field]: value };
-        }
-        return s;
-      })
-    );
-  };
-
-  const handleReset = () => {
-    setSemesters([
-      { id: '1', semesterNumber: 1, semesterName: 'Semester 1', sgpa: 8.5, credits: 22 },
-      { id: '2', semesterNumber: 2, semesterName: 'Semester 2', sgpa: 8.5, credits: 22 },
-    ]);
-  };
-
-  // Cumulative CGPA calculation
-  const { totalCredits, cgpa } = computeCgpa(semesters);
+  // A semester counts only when both numbers are present and valid.
+  const counted = parsed.filter(
+    (r) => r.sgpaValue !== null && r.creditsValue !== null && !r.sgpaInvalid && !r.creditsInvalid && r.creditsValue > 0
+  );
+  const { totalCredits, cgpa } = computeCgpa(counted.map((r) => ({ credits: r.creditsValue as number, sgpa: r.sgpaValue as number })));
+  const hasResult = counted.length > 0 && totalCredits > 0;
 
   return (
     <div className="space-y-6">
       <Notice title="How it is calculated">
-        CGPA = sum of (semester SGPA x semester credits) / sum of semester credits. Enter the credits your own grade sheet shows for each semester.
+        CGPA = sum of (semester SGPA x semester credits) / sum of semester credits. Enter the SGPA and credits your own grade sheet shows for each
+        semester you have completed; leave the rest empty.
       </Notice>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Semester rows */}
-        <div className="lg:col-span-2 space-y-4">
-          <Card className="p-4 sm:p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Award className="h-4 w-4 text-indigo-500" />
-                Completed Semesters (B.Tech 1 - 8)
-              </h3>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={addSemester}
-                disabled={semesters.length >= 8}
-              >
-                <Plus className="h-3.5 w-3.5 mr-1" />
-                Add Semester
-              </Button>
-            </div>
+      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+        <Card className="p-4 sm:p-6">
+          <h2 className="text-base font-semibold text-ink">Completed semesters</h2>
 
-            <div className="space-y-3">
-              {semesters.map((sem) => (
-                <div
-                  key={sem.id}
-                  className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50"
-                >
-                  <div className="w-28 text-xs font-bold text-slate-800 dark:text-slate-200">
-                    {sem.semesterName}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] text-slate-400 font-medium">SGPA:</span>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        max="10"
-                        className="h-8 w-20 text-xs text-center font-semibold"
-                        value={sem.sgpa}
-                        onChange={(e) =>
-                          updateSemester(sem.id, 'sgpa', parseFloat(e.target.value) || 0)
-                        }
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] text-slate-400 font-medium">Credits:</span>
-                      <Input
-                        type="number"
-                        min="1"
-                        max="35"
-                        className="h-8 w-18 text-xs text-center font-semibold"
-                        value={sem.credits}
-                        onChange={(e) =>
-                          updateSemester(sem.id, 'credits', parseInt(e.target.value) || 0)
-                        }
-                      />
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => removeSemester(sem.id)}
-                      disabled={semesters.length <= 1}
-                      className="p-1.5 text-slate-400 hover:text-rose-500 disabled:opacity-30 disabled:pointer-events-none rounded transition-colors cursor-pointer"
-                      title="Remove semester"
-                      aria-label={`Remove ${sem.semesterName}`}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
+          <ul className="mt-4 space-y-3">
+            {parsed.map((r) => (
+              <li key={r.semester} className="rounded-control border border-line bg-surface-muted/60 p-3">
+                <div className="grid grid-cols-[4.5rem_1fr_1fr] items-start gap-2 sm:gap-3">
+                  <span className="pt-2.5 text-sm font-semibold text-ink">Sem {r.semester}</span>
+                  <label className="block">
+                    <span className="sr-only">Semester {r.semester} SGPA</span>
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      step="0.01"
+                      min={0}
+                      max={10}
+                      value={r.sgpa}
+                      onChange={(e) => update(r.semester, { sgpa: e.target.value })}
+                      placeholder="SGPA"
+                      aria-invalid={r.sgpaInvalid || undefined}
+                      className={`${inputClass} ${r.sgpaInvalid ? 'border-rose-400 focus:ring-rose-300' : 'border-line-strong focus:border-indigo-500 focus:ring-indigo-500/20'}`}
+                    />
+                    {r.sgpaInvalid && <span className="mt-1 block text-xs text-rose-600">Between 0 and 10</span>}
+                  </label>
+                  <label className="block">
+                    <span className="sr-only">Semester {r.semester} credits</span>
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      step="any"
+                      min={0}
+                      value={r.credits}
+                      onChange={(e) => update(r.semester, { credits: e.target.value })}
+                      placeholder="Credits"
+                      aria-invalid={r.creditsInvalid || undefined}
+                      className={`${inputClass} ${r.creditsInvalid ? 'border-rose-400 focus:ring-rose-300' : 'border-line-strong focus:border-indigo-500 focus:ring-indigo-500/20'}`}
+                    />
+                    {r.creditsInvalid && <span className="mt-1 block text-xs text-rose-600">Cannot be negative</span>}
+                  </label>
                 </div>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs text-slate-500">
-              <span>{semesters.length} of 8 Semesters added</span>
-              <button
-                onClick={handleReset}
-                className="hover:text-indigo-600 transition-colors flex items-center gap-1 cursor-pointer"
-              >
-                <RotateCcw className="h-3 w-3" /> Reset default
-              </button>
-            </div>
-          </Card>
+          <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs text-ink-muted">
+            <span>{counted.length} of 8 semesters counted</span>
+            <button
+              type="button"
+              onClick={() => setRows(emptyRows())}
+              className="flex items-center gap-1 transition-colors hover:text-indigo-700 cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" /> Clear all
+            </button>
+          </div>
+        </Card>
+
+        {/* Phones: keep the result in view while typing. Hidden from assistive tech; the card below is the live region. */}
+        <div className="sticky bottom-3 z-10 lg:hidden" aria-hidden="true">
+          <div className="flex items-center justify-between rounded-card border border-line bg-surface/95 px-4 py-3 shadow-raised backdrop-blur">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Estimated CGPA</span>
+            <span className="font-display text-2xl font-semibold text-indigo-700">{hasResult ? cgpa.toFixed(2) : '–'}</span>
+          </div>
         </div>
 
-        {/* CGPA Outcome Display */}
-        <div className="space-y-4">
-          <Card className="bg-white text-center p-6 border-indigo-200/60 dark:border-indigo-900/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Cumulative Overall CGPA
-            </span>
-
-            <div className="my-4">
-              <span className="text-6xl font-black text-emerald-600 dark:text-emerald-400">
-                {cgpa.toFixed(2)}
-              </span>
-              <span className="text-sm text-slate-400 ml-1 font-semibold">/ 10.0</span>
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <Card className="p-6 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Estimated CGPA</p>
+            <div className="my-4" aria-live="polite">
+              {hasResult ? (
+                <>
+                  <span className="font-display text-6xl font-semibold text-indigo-700">{cgpa.toFixed(2)}</span>
+                  <span className="ml-1 text-sm font-medium text-ink-muted">/ 10.0</span>
+                </>
+              ) : (
+                <p className="py-3 text-sm text-ink-muted">Enter an SGPA and its credits for at least one semester.</p>
+              )}
             </div>
-
-            <div className="grid grid-cols-2 gap-2 text-left pt-2 border-t border-slate-100 dark:border-slate-800">
-              <div className="bg-white dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-                  Cumulative Credits
-                </span>
-                <span className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {totalCredits}
-                </span>
+            <dl className="grid grid-cols-2 gap-2 border-t border-line pt-3 text-left">
+              <div className="rounded-control border border-line p-2.5">
+                <dt className="text-[11px] font-semibold uppercase text-ink-muted">Credits</dt>
+                <dd className="text-base font-semibold text-ink">{hasResult ? totalCredits : '–'}</dd>
               </div>
-              <div className="bg-white dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-                  Estimated % (× 9.5)
-                </span>
-                <span className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {(cgpa * 9.5).toFixed(1)}%
-                </span>
+              <div className="rounded-control border border-line p-2.5">
+                <dt className="text-[11px] font-semibold uppercase text-ink-muted">Rough %</dt>
+                <dd className="text-base font-semibold text-ink">{hasResult ? `${(cgpa * 9.5).toFixed(1)}%` : '–'}</dd>
               </div>
-            </div>
-
-            <p className="mt-3 text-[11px] text-slate-400 text-left">
-              * Rough estimate using a x 9.5 factor, which is only a common convention. It is not an official conversion; ask the relevant office or recruiter how they convert.
+            </dl>
+            <p className="mt-3 text-left text-[11px] leading-relaxed text-ink-muted">
+              The percentage uses a x 9.5 factor, which is only a common convention. It is not an official conversion; ask the relevant office or
+              recruiter how they convert.
             </p>
           </Card>
         </div>

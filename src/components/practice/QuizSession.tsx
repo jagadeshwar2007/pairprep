@@ -49,7 +49,7 @@ export function QuizSession() {
       </Notice>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-surface p-4 rounded-card border border-line">
         <div className="flex items-center gap-2">
           <Filter className="h-4 w-4 text-slate-400" />
           <span className="text-xs font-semibold uppercase text-slate-500">
@@ -61,10 +61,10 @@ export function QuizSession() {
                 setSelectedSubject('all');
                 handleRestart();
               }}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-control text-xs font-medium transition-colors cursor-pointer ${
                 selectedSubject === 'all'
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                  : 'bg-surface-muted text-ink-muted hover:bg-slate-200'
               }`}
             >
               All Topics ({DEMO_PRACTICE_QUESTIONS.length})
@@ -76,10 +76,10 @@ export function QuizSession() {
                   setSelectedSubject(subj.subjectId);
                   handleRestart();
                 }}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-control text-xs font-medium transition-colors cursor-pointer ${
                   selectedSubject === subj.subjectId
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                    : 'bg-surface-muted text-ink-muted hover:bg-slate-200'
                 }`}
               >
                 {subj.label}
@@ -94,7 +94,7 @@ export function QuizSession() {
       </div>
 
       {/* Progress Bar */}
-      <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+      <div className="h-1.5 w-full bg-surface-muted rounded-full overflow-hidden">
         <div
           className="h-full bg-indigo-600 transition-all duration-300 rounded-full"
           style={{ width: `${progressPercentage}%` }}
@@ -104,15 +104,15 @@ export function QuizSession() {
       {/* Quiz Body */}
       {quizFinished ? (
         <Card className="max-w-xl mx-auto text-center p-8 space-y-4">
-          <div className="h-16 w-16 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+          <div className="h-16 w-16 rounded-card bg-amber-100 text-amber-600 mx-auto flex items-center justify-center">
             <Trophy className="h-8 w-8" />
           </div>
 
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h3 className="text-2xl font-bold text-ink">
             Practice Session Completed!
           </h3>
 
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
+          <p className="text-sm text-ink-muted max-w-sm mx-auto">
             You reviewed all {filteredQuestions.length} practice questions in this set. Come back to the explanations you got wrong.
           </p>
 

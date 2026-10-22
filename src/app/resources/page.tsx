@@ -6,7 +6,7 @@ import { Page, PageHeader } from '@/components/ui/Layout';
 import { CardGridSkeleton, Skeleton } from '@/components/ui/Feedback';
 
 export const metadata = {
-  title: 'Library',
+  title: 'Resources',
   description:
     'Search and browse study resources and subjects by branch, year, semester and resource type for MNNIT Allahabad B.Tech.',
 };
@@ -29,10 +29,10 @@ export default function LibraryPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
+        eyebrow="Resources"
         title="Find what you need to study"
         description="Search across all 446 subjects and the resource library, or narrow by branch, year, semester and type."
-        breadcrumbs={[{ label: 'Library' }]}
+        breadcrumbs={[{ label: 'Resources' }]}
       />
 
       <nav aria-label="Browse by year" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">

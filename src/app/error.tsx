@@ -14,12 +14,12 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <Page className="max-w-xl">
-      <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center">
+      <div className="rounded-card border border-line bg-surface px-6 py-12 text-center">
         <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-rose-50 text-rose-600">
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h1 className="font-display text-2xl font-semibold text-slate-900">Something went wrong</h1>
-        <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600">
+        <h1 className="font-display text-2xl font-semibold text-ink">Something went wrong</h1>
+        <p className="mx-auto mt-2 max-w-sm text-sm text-ink-muted">
           This page could not be shown. You can try again, or go back to the library.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">

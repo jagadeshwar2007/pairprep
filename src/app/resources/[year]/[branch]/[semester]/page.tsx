@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
-import { DEMO_RESOURCES } from '@/data/resourcesData';
+import { getPublishedLibrary } from '@/lib/data/library';
 import { SubjectCard } from '@/components/academic/SubjectCard';
 import { Badge } from '@/components/ui/Badge';
 import { buttonClass } from '@/components/ui/Button';
@@ -62,6 +62,11 @@ export default async function SemesterSubjectsPage({ params }: SemesterSubjectsP
     (a, b) => (a.order ?? 0) - (b.order ?? 0)
   );
 
+  // Published counts per subject (cached; see lib/data/library).
+  const library = await getPublishedLibrary();
+  const counts = new Map<string, number>();
+  for (const r of library.resources) counts.set(r.subjectId, (counts.get(r.subjectId) ?? 0) + 1);
+
   // Other semesters of this branch that exist in the catalog, for quick switching.
   const branchSemesters = [...new Set(SUBJECTS.filter((s) => s.branchId === branchData.id).map((s) => s.semester))].sort((a, b) => a - b);
 
@@ -96,17 +101,9 @@ export default async function SemesterSubjectsPage({ params }: SemesterSubjectsP
 
       {semesterSubjects.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {semesterSubjects.map((sub) => {
-            const subjectResources = DEMO_RESOURCES.filter((r) => r.subjectId === sub.id);
-            return (
-              <SubjectCard
-                key={sub.id}
-                subject={sub}
-                resourceCount={subjectResources.length}
-                demoCount={subjectResources.filter((r) => r.isDemo).length}
-              />
-            );
-          })}
+          {semesterSubjects.map((sub) => (
+            <SubjectCard key={sub.id} subject={sub} resourceCount={counts.get(sub.id) ?? 0} />
+          ))}
         </div>
       ) : (
         <EmptyState

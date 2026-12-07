@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { ArrowRight, FileText, Search } from 'lucide-react';
 import { BRANCHES, SUBJECTS } from '@/data/academicData';
-import { CATEGORY_LABELS, DEMO_RESOURCES } from '@/data/resourcesData';
+import { CATEGORY_LABELS } from '@/data/resourcesData';
 import { STUDY_TOOLS, STUDY_TOOL_GROUPS } from '@/data/studyTools';
-import { getRecentRealResources } from '@/lib/library';
+import { getPublishedLibrary } from '@/lib/data/library';
+import { LibraryStatusNotice } from '@/components/resources/LibraryStatusNotice';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { SubjectFinder, type FinderBranch, type FinderSubject } from '@/components/resources/SubjectFinder';
 import { buttonClass } from '@/components/ui/Button';
-import { EmptyState } from '@/components/ui/Feedback';
+import { CardGridSkeleton, EmptyState } from '@/components/ui/Feedback';
 import { Page, Section } from '@/components/ui/Layout';
 import type { ResourceCategory } from '@/types';
 
@@ -16,7 +17,6 @@ import type { ResourceCategory } from '@/types';
 const SEARCH_EXAMPLES = ['Operating System', 'Data Structures', 'Thermodynamics', 'MAN11101'];
 
 export default function HomePage() {
-  const recent = getRecentRealResources(DEMO_RESOURCES, 4);
   const categories = Object.keys(CATEGORY_LABELS) as ResourceCategory[];
 
   // Lean copies for the client-side finder (title, code, credits and placement only).
@@ -74,8 +74,8 @@ export default function HomePage() {
               ))}
             </p>
             <p className="mt-6 max-w-xl text-sm text-ink-muted">
-              {SUBJECTS.length} subjects across {BRANCHES.length} branches are catalogued. Resource uploads are not open yet, so the library currently holds
-              demonstration entries only.
+              {SUBJECTS.length} subjects across {BRANCHES.length} branches are catalogued. Every resource in the library is checked by a reviewer and
+              approved by an administrator before it is published.
             </p>
           </div>
 
@@ -111,29 +111,9 @@ export default function HomePage() {
         </Section>
 
         <Section title="Recently added">
-          {recent.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {recent.map((r) => (
-                <ResourceCard key={r.id} resource={r} showSubject />
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              icon={FileText}
-              title="No resources have been published yet"
-              description="Uploads open in a later release. Until then the library holds clearly marked demonstration entries, which are not listed here."
-              action={
-                <>
-                  <Link href="/resources" className={buttonClass('outline')}>
-                    See the demo entries
-                  </Link>
-                  <Link href="/submit" className={buttonClass('subtle')}>
-                    How contributing will work
-                  </Link>
-                </>
-              }
-            />
-          )}
+          <Suspense fallback={<CardGridSkeleton count={2} />}>
+            <RecentlyAdded />
+          </Suspense>
         </Section>
 
         <Section
@@ -174,5 +154,38 @@ export default function HomePage() {
         </Section>
       </Page>
     </>
+  );
+}
+
+/** The newest published resources (cached library read). */
+async function RecentlyAdded() {
+  const library = await getPublishedLibrary();
+  const recent = library.resources.slice(0, 4);
+  if (recent.length > 0) {
+    return (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {recent.map((r) => (
+          <ResourceCard key={r.id} resource={r} showSubject />
+        ))}
+      </div>
+    );
+  }
+  if (library.status !== 'ok') return <LibraryStatusNotice status={library.status} />;
+  return (
+    <EmptyState
+      icon={FileText}
+      title="No resources have been published yet"
+      description="Resources appear here once a reviewer has checked them and an administrator has approved them."
+      action={
+        <>
+          <Link href="/submit" className={buttonClass('primary')}>
+            Contribute a resource
+          </Link>
+          <Link href="/subjects" className={buttonClass('outline')}>
+            Browse subjects
+          </Link>
+        </>
+      }
+    />
   );
 }

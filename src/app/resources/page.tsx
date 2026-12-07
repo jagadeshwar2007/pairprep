@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { ACADEMIC_YEARS } from '@/data/academicData';
 import Link from 'next/link';
 import { ResourceLibrary } from '@/components/resources/ResourceLibrary';
+import { getPublishedLibrary } from '@/lib/data/library';
 import { Page, PageHeader } from '@/components/ui/Layout';
 import { CardGridSkeleton, Skeleton } from '@/components/ui/Feedback';
 
@@ -25,6 +26,12 @@ function LibraryFallback() {
   );
 }
 
+/** The published library is cached for a few minutes (see lib/data/library), so this can prerender. */
+async function LibraryWithData() {
+  const library = await getPublishedLibrary();
+  return <ResourceLibrary resources={library.resources} status={library.status} />;
+}
+
 export default function LibraryPage() {
   return (
     <Page>
@@ -45,7 +52,7 @@ export default function LibraryPage() {
       </nav>
 
       <Suspense fallback={<LibraryFallback />}>
-        <ResourceLibrary />
+        <LibraryWithData />
       </Suspense>
     </Page>
   );

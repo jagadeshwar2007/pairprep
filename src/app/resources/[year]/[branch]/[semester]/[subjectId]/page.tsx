@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
-import { DEMO_RESOURCES } from '@/data/resourcesData';
+import { getPublishedLibrary } from '@/lib/data/library';
+import { LibraryStatusNotice } from '@/components/resources/LibraryStatusNotice';
+import { CardGridSkeleton } from '@/components/ui/Feedback';
+import type { Subject } from '@/types';
 import { SubjectResourceView } from '@/components/resources/SubjectResourceView';
 import { Badge } from '@/components/ui/Badge';
 import { Notice } from '@/components/ui/Feedback';
@@ -58,8 +61,6 @@ export default async function SubjectDetailsPage({ params }: SubjectDetailsPageP
   const displayCode = subject.courseCode || subject.code;
   const displayTitle = subject.title || subject.name;
   const ltp = subject.ltp || (subject.L && subject.T && subject.P ? `${subject.L}-${subject.T}-${subject.P}` : null);
-
-  const subjectResources = DEMO_RESOURCES.filter((r) => r.subjectId === subject.id);
 
   // Neighbouring subjects in the same branch and semester, in catalog order.
   const siblings = SUBJECTS.filter((s) => s.branchId === subject.branchId && s.semester === subject.semester).sort(
@@ -134,7 +135,9 @@ export default async function SubjectDetailsPage({ params }: SubjectDetailsPageP
         {subject.note && !subject.isQuestionableCode && <Notice>Source note: {subject.note}</Notice>}
       </section>
 
-      <SubjectResourceView subject={subject} resources={subjectResources} />
+      <Suspense fallback={<CardGridSkeleton count={2} />}>
+        <SubjectResources subject={subject} />
+      </Suspense>
 
       <nav aria-label="Subjects in this semester" className="grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-2">
         {prev ? (
@@ -159,5 +162,17 @@ export default async function SubjectDetailsPage({ params }: SubjectDetailsPageP
         )}
       </nav>
     </Page>
+  );
+}
+
+/** Published resources for one subject. The library read is cached, so this can be part of the static page. */
+async function SubjectResources({ subject }: { subject: Subject }) {
+  const library = await getPublishedLibrary();
+  const resources = library.resources.filter((r) => r.subjectId === subject.id);
+  return (
+    <div className="space-y-4">
+      <LibraryStatusNotice status={library.status} />
+      <SubjectResourceView subject={subject} resources={resources} />
+    </div>
   );
 }

@@ -30,6 +30,8 @@ const COLUMNS = [
       { href: '/calendar', label: 'Academic calendar' },
       { href: '/practice', label: 'Practice quiz' },
       { href: '/submit', label: 'Contribute a resource' },
+      { href: '/community', label: 'Community' },
+      { href: '/about', label: 'About PairPrep' },
     ],
   },
 ];
@@ -41,6 +43,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="space-y-3">
             <Brand />
+            <p className="font-display text-lg font-semibold italic text-indigo-800">Built for Better Learning.</p>
             <p className="max-w-xs text-sm leading-relaxed text-slate-600">
               Notes, papers and study tools organised by branch, semester and subject for MNNIT B.Tech students.
             </p>
@@ -64,7 +67,7 @@ export function Footer() {
 
         <div className="mt-10 border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-500">
           PairPrep is an independent student project and is not affiliated with or endorsed by MNNIT Allahabad.
-          Resources currently shown are demonstration placeholders. Course data, grading and attendance assumptions
+          Resources are contributed by students and published only after review. Course data, grading and attendance assumptions
           have not been verified against official institute documents; check with your department before relying on them.
         </div>
       </div>

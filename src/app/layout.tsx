@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { AccountNav, AccountNavFallback } from '@/components/layout/AccountNav';
 import { ToastProvider } from '@/components/ui/Toast';
 
 const geistSans = Geist({
@@ -60,7 +61,13 @@ export default function RootLayout({
         </a>
         <ToastProvider>
           <Suspense fallback={<div className="h-16 border-b border-line bg-surface" />}>
-            <Navbar />
+            <Navbar
+              account={
+                <Suspense fallback={<AccountNavFallback />}>
+                  <AccountNav />
+                </Suspense>
+              }
+            />
           </Suspense>
           <main id="main" className="flex-1 flex flex-col">
             {children}

@@ -7,11 +7,6 @@ import { Search, Menu, X, GraduationCap } from 'lucide-react';
 import { SearchModal } from './SearchModal';
 import { cn } from '@/lib/utils';
 
-/*
- * There is deliberately no "Sign in" action: accounts do not exist yet. When authentication lands,
- * add it here (AuthModal.tsx is kept as the placeholder for that work).
- */
-
 /** `also` lists other path prefixes that should highlight the same item (calendar and quiz live under Study tools). */
 const NAV_LINKS: Array<{ href: string; label: string; also?: string[] }> = [
   { href: '/resources', label: 'Resources' },
@@ -31,7 +26,11 @@ export function Brand({ className }: { className?: string }) {
   );
 }
 
-export function Navbar() {
+/**
+ * `account` is the session-dependent part of the header (AccountNav, a Server Component behind Suspense). It is
+ * passed in rather than imported so this client component never reads the session itself.
+ */
+export function Navbar({ account }: { account?: React.ReactNode }) {
   const pathname = usePathname();
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -77,27 +76,27 @@ export function Navbar() {
             ))}
           </nav>
 
-          <button
-            onClick={() => setSearchOpen(true)}
-            className="hidden h-9 min-w-[11rem] items-center gap-2 rounded-control border border-line-strong bg-surface px-3 text-sm text-ink-muted transition-colors hover:border-indigo-300 hover:text-ink md:flex cursor-pointer"
-            aria-label="Search the library"
-          >
-            <Search className="h-4 w-4" aria-hidden="true" />
-            <span className="flex-1 text-left">Search</span>
-            <kbd className="rounded border border-line bg-surface-muted px-1.5 font-mono text-[10px] text-ink-muted">/</kbd>
-          </button>
-
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-1 md:gap-2">
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-control text-ink-muted hover:bg-surface-muted cursor-pointer"
+              className="hidden h-9 min-w-[9rem] items-center lg:min-w-[11rem] gap-2 rounded-control border border-line-strong bg-surface px-3 text-sm text-ink-muted transition-colors hover:border-indigo-300 hover:text-ink md:flex cursor-pointer"
+              aria-label="Search the library"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span className="flex-1 text-left">Search</span>
+              <kbd className="rounded border border-line bg-surface-muted px-1.5 font-mono text-[10px] text-ink-muted">/</kbd>
+            </button>
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="flex h-11 w-11 items-center justify-center rounded-control text-ink-muted hover:bg-surface-muted md:hidden cursor-pointer"
               aria-label="Search the library"
             >
               <Search className="h-5 w-5" aria-hidden="true" />
             </button>
+            {account}
             <button
               onClick={() => setMenuFor(mobileMenuOpen ? null : pathname)}
-              className="flex h-11 w-11 items-center justify-center rounded-control text-ink hover:bg-surface-muted cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-control text-ink hover:bg-surface-muted md:hidden cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"

@@ -1,14 +1,17 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Calendar, FileText, Search } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { SUBJECTS, BRANCHES } from '@/data/academicData';
-import { DEMO_RESOURCES, CATEGORY_LABELS } from '@/data/resourcesData';
+import { CATEGORY_LABELS } from '@/data/resourcesData';
 import { OFFICIAL_ACADEMIC_CALENDAR_EVENTS } from '@/data/academicCalendarData';
 import { EMPTY_FILTERS, searchResources, searchSubjects } from '@/lib/library';
-import { DemoBadge } from '@/components/resources/DemoBadge';
+import { readSupabaseConfig } from '@/lib/supabase/config';
+import { createBrowserSupabaseClient } from '@/lib/supabase/client';
+import { fetchPublishedResources, toResourceItem } from '@/lib/supabase/resources';
+import type { ResourceItem } from '@/types';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -17,17 +20,43 @@ interface SearchModalProps {
 
 const SUGGESTIONS = ['Data Structures', 'Operating System', 'Mathematics', 'Physics'];
 
+/**
+ * Loads the newest published resources the first time search opens (anonymous read, limited by RLS to published
+ * rows). Without a configured database, search covers subjects, branches and the calendar only.
+ */
+function usePublishedResources(active: boolean): ResourceItem[] {
+  const [resources, setResources] = useState<ResourceItem[] | null>(null);
+  useEffect(() => {
+    if (!active || resources !== null || !readSupabaseConfig().ok) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const rows = await fetchPublishedResources(createBrowserSupabaseClient(), { limit: 100 });
+        const items = rows.map((r) => toResourceItem(r, SUBJECTS)).filter((r): r is ResourceItem => r !== null);
+        if (!cancelled) setResources(items);
+      } catch {
+        if (!cancelled) setResources([]);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [active, resources]);
+  return resources ?? [];
+}
+
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const q = query.trim();
+  const published = usePublishedResources(isOpen);
 
   const results = useMemo(() => {
     if (!q) return null;
     const filters = { ...EMPTY_FILTERS, q };
     const lower = q.toLowerCase();
     return {
-      subjects: searchSubjects(SUBJECTS, DEMO_RESOURCES, filters).slice(0, 6),
-      resources: searchResources(DEMO_RESOURCES, filters).slice(0, 4),
+      subjects: searchSubjects(SUBJECTS, published, filters).slice(0, 6),
+      resources: searchResources(published, filters).slice(0, 4),
       branches: BRANCHES.filter(
         (b) =>
           b.name.toLowerCase().includes(lower) ||
@@ -38,7 +67,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         (e) => e.title.toLowerCase().includes(lower) || e.originalWording.toLowerCase().includes(lower)
       ).slice(0, 3),
     };
-  }, [q]);
+  }, [q, published]);
 
   const hasResults =
     results &&
@@ -116,7 +145,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 {results.resources.map((res) => (
                   <Link
                     key={res.id}
-                    href={`/resources/${res.yearId}/${res.branchId}/${res.semester}/${res.subjectId}`}
+                    href={`/resource/${res.id}`}
                     onClick={onClose}
                     className={rowClass}
                   >
@@ -127,7 +156,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         {CATEGORY_LABELS[res.category]?.label ?? res.category} · {res.subjectName}
                       </span>
                     </span>
-                    {res.isDemo && <DemoBadge />}
                   </Link>
                 ))}
               </section>

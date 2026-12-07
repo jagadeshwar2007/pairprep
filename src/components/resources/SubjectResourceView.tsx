@@ -50,7 +50,7 @@ export function SubjectResourceView({ subject, resources }: SubjectResourceViewP
       <EmptyState
         icon={FileText}
         title="No resources for this subject yet"
-        description={`Nothing has been published for ${subject.title || subject.name}. Contributions are not live yet, but the submission form shows how they will work.`}
+        description={`Nothing has been published for ${subject.title || subject.name} yet. If you have good notes or papers for it, share them for review.`}
         action={contribute}
       />
     );

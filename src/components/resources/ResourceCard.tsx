@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { CircleHelp, Eye, FileText, Flag, FileArchive, Link2 } from 'lucide-react';
+import { ArrowRight, CircleHelp, Eye, FileText, Flag, FileArchive, Link2 } from 'lucide-react';
 import { ResourceItem } from '@/types';
 import { CATEGORY_LABELS } from '@/data/resourcesData';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClass } from '@/components/ui/Button';
 import { VerificationBadge } from './VerificationBadge';
 import { getSubjectMatchStatus } from '@/lib/resourceStatus';
 import { ResourcePreviewModal } from './ResourcePreviewModal';
@@ -51,7 +51,15 @@ export function ResourceCard({ resource, showSubject = false }: ResourceCardProp
                 {resource.fileType.toUpperCase()}
               </Badge>
             </div>
-            <h3 className="text-[15px] font-semibold leading-snug text-slate-900 line-clamp-2">{resource.title}</h3>
+            <h3 className="text-[15px] font-semibold leading-snug text-slate-900 line-clamp-2">
+              {resource.isDemo ? (
+                resource.title
+              ) : (
+                <Link href={`/resource/${resource.id}`} className="hover:text-indigo-700">
+                  {resource.title}
+                </Link>
+              )}
+            </h3>
           </div>
         </div>
 
@@ -93,22 +101,30 @@ export function ResourceCard({ resource, showSubject = false }: ResourceCardProp
             >
               <Flag className="h-3.5 w-3.5" />
             </button>
-            <Button variant="outline" size="sm" onClick={() => setPreviewOpen(true)}>
-              <Eye className="h-3.5 w-3.5" /> Preview
-            </Button>
+            {resource.isDemo ? (
+              <Button variant="outline" size="sm" onClick={() => setPreviewOpen(true)}>
+                <Eye className="h-3.5 w-3.5" /> Preview
+              </Button>
+            ) : (
+              <Link href={`/resource/${resource.id}`} className={buttonClass('outline', 'sm')}>
+                Open <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </article>
 
-      <ResourcePreviewModal
-        resource={resource}
-        isOpen={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-        onReport={() => {
-          setPreviewOpen(false);
-          setReportOpen(true);
-        }}
-      />
+      {resource.isDemo && (
+        <ResourcePreviewModal
+          resource={resource}
+          isOpen={previewOpen}
+          onClose={() => setPreviewOpen(false)}
+          onReport={() => {
+            setPreviewOpen(false);
+            setReportOpen(true);
+          }}
+        />
+      )}
       <ReportResourceModal resource={resource} isOpen={reportOpen} onClose={() => setReportOpen(false)} />
     </>
   );

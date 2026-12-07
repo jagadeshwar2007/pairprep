@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { FileSearch, SlidersHorizontal, Upload, X } from 'lucide-react';
 import Link from 'next/link';
 import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
-import { CATEGORY_LABELS, DEMO_RESOURCES } from '@/data/resourcesData';
+import { CATEGORY_LABELS } from '@/data/resourcesData';
 import {
   EMPTY_FILTERS,
   SORT_OPTIONS,
@@ -21,15 +21,18 @@ import { Select } from '@/components/ui/Select';
 import { Modal } from '@/components/ui/Modal';
 import { Button, buttonClass } from '@/components/ui/Button';
 import { FilterChip, SearchField } from '@/components/ui/Controls';
-import { EmptyState, Notice } from '@/components/ui/Feedback';
+import { EmptyState } from '@/components/ui/Feedback';
 import { SubjectCard } from '@/components/academic/SubjectCard';
 import { ResourceCard } from './ResourceCard';
-import type { ResourceCategory } from '@/types';
+import type { ResourceCategory, ResourceItem } from '@/types';
+import type { LibraryStatus } from '@/lib/data/libraryStatus';
+import { LibraryStatusNotice } from './LibraryStatusNotice';
 
 const PAGE_SIZE = 24;
 const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS) as ResourceCategory[];
 
-export function ResourceLibrary() {
+/** `resources` are the published library (read on the server); the search and filters run in the browser. */
+export function ResourceLibrary({ resources, status }: { resources: ResourceItem[]; status: LibraryStatus }) {
   const params = useSearchParams();
   const [filters, setFilters] = useState<LibraryFilters>(() => parseFilters(params));
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -65,22 +68,16 @@ export function ResourceLibrary() {
 
   const active = hasActiveFilters(filters);
 
-  const resourceResults = useMemo(() => searchResources(DEMO_RESOURCES, filters), [filters]);
-  const subjectResults = useMemo(() => searchSubjects(SUBJECTS, DEMO_RESOURCES, filters), [filters]);
+  const resourceResults = useMemo(() => searchResources(resources, filters), [resources, filters]);
+  const subjectResults = useMemo(() => searchSubjects(SUBJECTS, resources, filters), [resources, filters]);
 
   // Type chip counts reflect every other active filter.
   const typeCounts = useMemo(() => {
-    const base = searchResources(DEMO_RESOURCES, { ...filters, type: '' });
+    const base = searchResources(resources, { ...filters, type: '' });
     const counts: Partial<Record<ResourceCategory, number>> = {};
     for (const r of base) counts[r.category] = (counts[r.category] ?? 0) + 1;
     return { counts, total: base.length };
-  }, [filters]);
-
-  const demoCountBySubject = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const r of DEMO_RESOURCES) if (r.isDemo) m.set(r.subjectId, (m.get(r.subjectId) ?? 0) + 1);
-    return m;
-  }, []);
+  }, [resources, filters]);
 
   const semesterOptions = useMemo(() => {
     const fromYear = ACADEMIC_YEARS.find((y) => y.id === filters.year)?.semesters;
@@ -150,7 +147,6 @@ export function ResourceLibrary() {
   if (filters.type) appliedFilters.push({ key: 'type', label: CATEGORY_LABELS[filters.type as ResourceCategory]?.label ?? filters.type });
 
   const structuralCount = [filters.branch, filters.year, filters.semester, filters.subject].filter(Boolean).length;
-  const allResourcesAreDemo = DEMO_RESOURCES.every((r) => r.isDemo);
 
   return (
     <div className="space-y-6">
@@ -274,12 +270,7 @@ export function ResourceLibrary() {
         <h2 id="resources-heading" className="font-display text-xl font-semibold text-slate-900">
           Resources
         </h2>
-        {allResourcesAreDemo && (
-          <Notice tone="demo" title="Everything listed here is a demonstration placeholder">
-            No real notes or papers have been published yet. These entries show how the library will work; their PDFs
-            are generic sample pages and none has been reviewed.
-          </Notice>
-        )}
+        <LibraryStatusNotice status={status} />
         {resourceResults.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {resourceResults.map((r) => (
@@ -293,7 +284,7 @@ export function ResourceLibrary() {
             description={
               active
                 ? 'Try removing a filter or searching by subject name. Most subjects do not have any resources yet.'
-                : 'There are no resources in the library yet.'
+                : 'Nothing has been published yet. Every resource is reviewed before it appears here.'
             }
             action={
               <>
@@ -324,7 +315,6 @@ export function ResourceLibrary() {
                   key={subject.id}
                   subject={subject}
                   resourceCount={resourceCount}
-                  demoCount={filters.type ? resourceCount : (demoCountBySubject.get(subject.id) ?? 0)}
                 />
               ))}
             </div>

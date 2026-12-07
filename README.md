@@ -88,4 +88,8 @@ Every subject has a permanent, opaque id (`subject_uid`, format `sub_` + 10 lowe
 - Regenerate the subject data after editing the CSV: `node scripts/generate_subjects_data.js`.
 - **Immutability check:** `npm run check:subject-uids` verifies the working tree is consistent and that no id issued on the base branch was changed or lost. It needs the base commit locally: it looks for `origin/main`, then `main`, or use `-- --base <ref>` / `SUBJECT_UID_BASE_REF`. Without the base it only warns. **In CI use `npm run check:subject-uids -- --base origin/main --strict` and fetch full history** (for example `actions/checkout` with `fetch-depth: 0`), otherwise a shallow clone fails the check instead of silently skipping it.
 
+## Backend foundation (Supabase)
+
+The database schema, catalog seed, row level security and the Supabase client utilities are in place, but **not yet applied to any project and not yet connected to the pages**: the site still runs on the static catalog and demo resources. See [supabase/README.md](supabase/README.md) for how to apply the migrations to a dedicated project, how the first administrator is created, the authorization model, and what remains. Client code is in `src/lib/supabase/` (browser client, server client, session refresh in `src/proxy.ts`, typed data access).
+
 See [docs/DATA_QUALITY.md](docs/DATA_QUALITY.md) for known gaps in the dataset and demo data, and [docs/PHASE3_READINESS.md](docs/PHASE3_READINESS.md) for where the backend plugs in.

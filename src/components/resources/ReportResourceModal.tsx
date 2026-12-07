@@ -1,88 +1,117 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useTransition } from 'react';
+import Link from 'next/link';
 import { Modal } from '@/components/ui/Modal';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClass } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { Field } from '@/components/ui/Controls';
 import { Notice } from '@/components/ui/Feedback';
+import { Textarea } from '@/components/ui/Input';
+import { reportResourceAction } from '@/lib/actions/account';
+import { REPORT_REASONS } from '@/lib/workflow';
+import type { ReportReason } from '@/lib/supabase/types';
 import { ResourceItem } from '@/types';
 
 interface ReportResourceModalProps {
-  resource: ResourceItem | null;
+  resource: Pick<ResourceItem, 'id' | 'title' | 'isDemo'> | null;
   isOpen: boolean;
   onClose: () => void;
 }
 
+/**
+ * Sends a report about a published resource to the administrators (the `reports` table). Signing in is required so
+ * one person cannot flood the queue; the database also allows only one open report per person per resource.
+ */
 export function ReportResourceModal({ resource, isOpen, onClose }: ReportResourceModalProps) {
-  const [reason, setReason] = useState('broken-file');
+  const [reason, setReason] = useState<ReportReason>('broken_link');
   const [details, setDetails] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
+  const [pending, startTransition] = useTransition();
 
   if (!resource) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Reports are not stored anywhere yet; the backend arrives in a later phase.
-    setSubmitted(true);
-  };
-
-  const handleReset = () => {
-    setSubmitted(false);
+  const close = () => {
+    setResult(null);
     setDetails('');
     onClose();
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    startTransition(async () => {
+      try {
+        const res = await reportResourceAction(resource.id, reason, details);
+        setResult({ ok: res.status === 'success', message: res.status === 'idle' ? '' : res.message });
+      } catch {
+        setResult({ ok: false, message: 'Could not send the report. Try again.' });
+      }
+    });
+  };
+
+  const signInNeeded = result && !result.ok && /sign in/i.test(result.message);
+
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={handleReset}
-      title="Report a problem"
-      description={`Resource: ${resource.title}`}
-      maxWidth="md"
-    >
-      {submitted ? (
+    <Modal isOpen={isOpen} onClose={close} title="Report a problem" description={`Resource: ${resource.title}`} maxWidth="md">
+      {resource.isDemo ? (
         <div className="space-y-4">
-          <Notice tone="warning" title="Reports are not saved yet">
-            This form is a preview. Nothing was sent or stored, because moderation is not connected yet.
+          <Notice tone="demo">This is a demonstration entry, so there is nothing to report.</Notice>
+          <Button variant="primary" onClick={close} className="w-full">
+            Close
+          </Button>
+        </div>
+      ) : result?.ok ? (
+        <div className="space-y-4">
+          <Notice tone="success" live>
+            {result.message}
           </Notice>
-          <Button variant="primary" onClick={handleReset} className="w-full">
+          <Button variant="primary" onClick={close} className="w-full">
             Close
           </Button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Notice tone="info">
-            Reporting is a preview and will not reach a moderator until the backend is connected.
-          </Notice>
+          {result && !result.ok && (
+            <Notice tone="error" live>
+              {result.message}
+              {signInNeeded && (
+                <span className="mt-2 block">
+                  <Link href={`/login?next=/resource/${resource.id}`} className={buttonClass('outline', 'sm')}>
+                    Sign in
+                  </Link>
+                </span>
+              )}
+            </Notice>
+          )}
 
           <Field label="Reason" htmlFor="report-reason">
-            <Select id="report-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
-              <option value="broken-file">File is corrupted or cannot open</option>
-              <option value="wrong-subject">Listed under the wrong subject or semester</option>
-              <option value="poor-quality">Illegible or poor scan quality</option>
-              <option value="outdated-syllabus">Outdated syllabus or incorrect questions</option>
-              <option value="copyright">Copyright concern</option>
-              <option value="other">Other</option>
+            <Select id="report-reason" value={reason} onChange={(e) => setReason(e.target.value as ReportReason)}>
+              {(Object.keys(REPORT_REASONS) as ReportReason[]).map((r) => (
+                <option key={r} value={r}>
+                  {REPORT_REASONS[r]}
+                </option>
+              ))}
             </Select>
           </Field>
 
           <Field label="Details (optional)" htmlFor="report-details">
-            <textarea
+            <Textarea
               id="report-details"
               rows={3}
+              maxLength={1000}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              placeholder="What is wrong with this file?"
-              className="w-full rounded-control border border-line-strong bg-surface p-3 text-sm text-ink placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              placeholder="What is wrong with this resource?"
             />
           </Field>
 
+          <p className="text-xs text-ink-muted">Reports go to the PairPrep administrators. You need to be signed in.</p>
+
           <div className="flex gap-2 pt-1">
-            <Button type="submit" variant="primary" className="flex-1">
-              Submit (preview)
+            <Button type="submit" variant="primary" className="flex-1" isLoading={pending}>
+              Send report
             </Button>
-            <Button type="button" variant="outline" onClick={handleReset}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
           </div>

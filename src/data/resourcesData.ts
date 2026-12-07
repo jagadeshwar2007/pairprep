@@ -80,7 +80,6 @@ export function hydrateResource(seed: DemoResourceSeed): ResourceItem {
   };
 }
 
-
 const DEMO_RESOURCE_SEEDS: DemoResourceSeed[] = [
   // Data Structures (CSE sem 2, CSN12401)
   {

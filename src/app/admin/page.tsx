@@ -1,51 +1,83 @@
-import React from 'react';
-import { BRANCHES, SUBJECTS } from '@/data/academicData';
-import { DEMO_RESOURCES } from '@/data/resourcesData';
-import { DEMO_PRACTICE_QUESTIONS } from '@/data/practiceQuestionsData';
-import { Card } from '@/components/ui/Card';
-import { EmptyState, Notice } from '@/components/ui/Feedback';
-import { Page, PageHeader, Section } from '@/components/ui/Layout';
-import { ProcessList } from '@/components/ui/Navigation';
-import { Table, TBody, TD, TH, THead } from '@/components/ui/Table';
+import React, { Suspense } from 'react';
+import Link from 'next/link';
 import { Inbox } from 'lucide-react';
+import { BRANCHES, SUBJECTS } from '@/data/academicData';
+import { gateAccount } from '@/components/account/gate';
+import { SubmissionList } from '@/components/workflow/SubmissionViews';
+import { DashboardSkeleton } from '@/components/workflow/Skeletons';
+import { EmptyState, Notice } from '@/components/ui/Feedback';
+import { Section } from '@/components/ui/Layout';
+import { StatGrid } from '@/components/ui/Stats';
+import { Table, TBody, TD, TH, THead } from '@/components/ui/Table';
+import { listSubmissions } from '@/lib/data/submissions';
+import { listAllResources, listPermissions, listProfiles, listReports, profileNamer } from '@/lib/data/admin';
+import { countByStatus, friendlyDatabaseError } from '@/lib/workflow';
 
-export const metadata = {
-  title: 'Review workspace',
-  description: 'How moderation and publication of PairPrep resources is planned to work. Not available yet.',
-  robots: { index: false, follow: false },
-};
+export const metadata = { title: 'Overview' };
 
 const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-const ROLES = [
-  {
-    name: 'Student contributor',
-    can: 'Submits a resource and sees its review comments and status.',
-    cannot: 'Cannot see other students’ pending submissions or publish anything.',
-  },
-  {
-    name: 'Reviewer',
-    can: 'Reads submissions assigned to them, checks them against the syllabus and leaves review comments.',
-    cannot:
-      'Is authorised by an administrator by hand, and only for specific branches or subjects. Cannot publish, and cannot review outside that scope.',
-  },
-  {
-    name: 'Administrator',
-    can: 'Authorises reviewers, sets their scope and gives the final approval for every publication.',
-    cannot: 'Nothing reaches students without this approval.',
-  },
-];
+async function AdminOverview() {
+  const gate = await gateAccount('/admin', 'admin');
+  if ('fallback' in gate) return gate.fallback;
 
-export default function ReviewWorkspacePage() {
-  // Everything below is computed from the real data files, so it cannot drift from the app.
+  const [submissions, resources, permissions, reports, profiles] = await Promise.all([
+    listSubmissions({ limit: 1000 }),
+    listAllResources(),
+    listPermissions(),
+    listReports('open'),
+    listProfiles(),
+  ]);
+  const firstError = [submissions, resources, permissions, reports, profiles].find((r) => r.error)?.error;
+  if (firstError) return <Notice tone="error">{friendlyDatabaseError(firstError)}</Notice>;
+
+  const counts = countByStatus(submissions.data);
+  const awaiting = submissions.data.filter((s) => s.status === 'recommended').reverse(); // oldest first
+  const activeReviewers = new Set(permissions.data.filter((p) => !p.revoked_at).map((p) => p.reviewer_id)).size;
+  const live = resources.data.filter((r) => r.status === 'published').length;
+  const nameOf = profileNamer(profiles.data);
+
+  return (
+    <div className="space-y-8">
+      <StatGrid
+        items={[
+          { label: 'Awaiting your approval', value: counts.recommended, href: '/admin/submissions?status=recommended' },
+          { label: 'Waiting for review', value: counts.submitted + counts.in_review, href: '/admin/submissions?status=submitted' },
+          { label: 'Published resources', value: live, href: '/admin/resources' },
+          { label: 'Active reviewers', value: activeReviewers, href: '/admin/reviewers' },
+          { label: 'Open reports', value: reports.data.length, href: '/admin/reports' },
+        ]}
+      />
+
+      <Section
+        title="Awaiting approval"
+        description="A reviewer recommended these. Check them and publish or reject."
+        action={
+          <Link href="/admin/submissions?status=recommended" className="text-sm font-medium text-indigo-700 hover:underline">
+            View all
+          </Link>
+        }
+      >
+        {awaiting.length > 0 ? (
+          <SubmissionList
+            rows={awaiting.slice(0, 5)}
+            hrefFor={(r) => `/admin/submissions/${r.id}`}
+            showSubmitter={(r) => `by ${nameOf(r.submitter_id)}`}
+          />
+        ) : (
+          <EmptyState icon={Inbox} title="Nothing to approve" description="When a reviewer recommends a submission it appears here." />
+        )}
+      </Section>
+
+      <CatalogHealth />
+    </div>
+  );
+}
+
+/** Computed from the catalog bundled with this build, so it cannot drift from what students see. */
+function CatalogHealth() {
   const missingCodes = SUBJECTS.filter((s) => s.hasMissingCode).length;
   const flaggedCodes = SUBJECTS.filter((s) => s.isQuestionableCode).length;
-  const demoResources = DEMO_RESOURCES.filter((r) => r.isDemo).length;
-  const realResources = DEMO_RESOURCES.length - demoResources;
-  const unresolved =
-    DEMO_RESOURCES.filter((r) => r.subjectMapping?.status === 'unresolved').length +
-    DEMO_PRACTICE_QUESTIONS.filter((q) => q.subjectMapping?.status === 'unresolved').length;
-
   const branchRows = BRANCHES.map((b) => {
     const subjects = SUBJECTS.filter((s) => s.branchId === b.id);
     const present = new Set(subjects.map((s) => s.semester));
@@ -58,97 +90,46 @@ export default function ReviewWorkspacePage() {
   });
 
   return (
-    <Page>
-      <PageHeader
-        eyebrow="Review workspace"
-        title="Moderation and review"
-        description="Reviewing and publishing resources is not connected to a backend yet. This page explains the planned model and shows the state of the catalog."
-        breadcrumbs={[{ label: 'Review workspace' }]}
+    <Section title="Catalog health" description="Subjects in the catalog bundled with this build.">
+      <StatGrid
+        items={[
+          { label: 'Subjects', value: SUBJECTS.length },
+          { label: 'Branches', value: BRANCHES.length },
+          { label: 'No course code', value: missingCodes },
+          { label: 'Code flagged in source', value: flaggedCodes },
+        ]}
       />
-
-      <Notice tone="warning" title="Nothing on this page can approve, reject or publish">
-        There is no sign-in, no permission system and no submission storage yet, so this page has no actions. It also has no access control, which is
-        why it shows only information that is already public. Real authentication and server-side role checks must exist before any review action is
-        added.
-      </Notice>
-
-      <Section title="Planned review model" description="How roles and permissions are intended to work. None of this is active.">
-        <div className="grid gap-4 md:grid-cols-3">
-          {ROLES.map((r) => (
-            <Card key={r.name} className="space-y-3 p-5">
-              <h3 className="text-sm font-semibold text-ink">{r.name}</h3>
-              <p className="text-sm text-ink-muted">{r.can}</p>
-              <p className="border-t border-line pt-3 text-sm text-ink-muted">{r.cannot}</p>
-            </Card>
-          ))}
-        </div>
-
-        <Card className="p-5 sm:p-6">
-          <h3 className="mb-4 text-sm font-semibold text-ink">Publication path</h3>
-          <ProcessList
-            steps={[
-              { title: 'Submission', description: 'A student submits a resource. It stays private and pending.' },
-              { title: 'Scoped review', description: 'A reviewer authorised for that branch or subject checks it and records comments.' },
-              { title: 'Administrator approval', description: 'An administrator reviews the outcome and must approve before anything is published.' },
-              { title: 'Publication with status', description: 'The resource appears with its true verification status. Anything not approved stays hidden.' },
-            ]}
-          />
-        </Card>
-      </Section>
-
-      <Section title="Review queue">
-        <EmptyState
-          icon={Inbox}
-          title="Nothing to review"
-          description="Submissions are not collected yet, so there is no queue. When the backend exists, only authorised reviewers and administrators will see pending items here."
-        />
-      </Section>
-
-      <Section title="Catalog health" description="Computed live from the subject data and demo resources in this build.">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-5">
-          {[
-            ['Subjects', String(SUBJECTS.length)],
-            ['No course code', String(missingCodes)],
-            ['Code flagged in source', String(flaggedCodes)],
-            ['Demo resources', String(demoResources)],
-            ['Real resources', String(realResources)],
-          ].map(([k, v]) => (
-            <div key={k} className="bg-surface px-4 py-3">
-              <dt className="text-xs text-ink-muted">{k}</dt>
-              <dd className="mt-0.5 text-xl font-semibold text-ink">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        {unresolved > 0 && (
-          <Notice title="Undecided subject matches">
-            {unresolved} demo links (resources and practice questions) are attached to a subject record whose identity is still undecided.
-          </Notice>
-        )}
-
-        <Table aria-label="Catalog coverage by branch">
-          <THead>
-            <tr>
-              <TH>Branch</TH>
-              <TH>Subjects</TH>
-              <TH>Without code</TH>
-              <TH>Semesters not listed</TH>
+      <Table aria-label="Catalog coverage by branch">
+        <THead>
+          <tr>
+            <TH>Branch</TH>
+            <TH>Subjects</TH>
+            <TH>Without code</TH>
+            <TH>Semesters not listed</TH>
+          </tr>
+        </THead>
+        <TBody>
+          {branchRows.map(({ b, total, noCode, missingSemesters }) => (
+            <tr key={b.id}>
+              <TD className="font-medium text-ink">
+                <span className="mr-2 font-mono text-xs text-indigo-700">{b.code}</span>
+                {b.name}
+              </TD>
+              <TD>{total}</TD>
+              <TD>{noCode}</TD>
+              <TD>{missingSemesters.length ? missingSemesters.join(', ') : 'none'}</TD>
             </tr>
-          </THead>
-          <TBody>
-            {branchRows.map(({ b, total, noCode, missingSemesters }) => (
-              <tr key={b.id}>
-                <TD className="font-medium text-ink">
-                  <span className="mr-2 font-mono text-xs text-indigo-700">{b.code}</span>
-                  {b.name}
-                </TD>
-                <TD>{total}</TD>
-                <TD>{noCode}</TD>
-                <TD>{missingSemesters.length ? missingSemesters.join(', ') : 'none'}</TD>
-              </tr>
-            ))}
-          </TBody>
-        </Table>
-      </Section>
-    </Page>
+          ))}
+        </TBody>
+      </Table>
+    </Section>
+  );
+}
+
+export default function AdminOverviewPage() {
+  return (
+    <Suspense fallback={<DashboardSkeleton />}>
+      <AdminOverview />
+    </Suspense>
   );
 }

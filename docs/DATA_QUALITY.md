@@ -11,12 +11,12 @@ The generated file is the source for 446 subjects. Regenerate with `node scripts
 | Missing course codes | 101 records have no code (`hasMissingCode`). Ids fall back to a title slug | Kept. Needs the official codes |
 | Questionable codes | 3 records: `cse-sem1-ord6-cs12105` (probable typo for `CSN1xxxx`), `cse-sem2-ord5-csn12101` (title duplicated as printed in source), `ee-sem1-ord3-ma-1101` | Kept, flagged via `isQuestionableCode`. Needs verification against the source circular |
 | Incomplete semesters | Electrical Engineering has data only for semesters 1-5. Chemical Engineering has none for semesters 7-8. Several branches list a single subject for semester 8 (CSE, ECE, CE, ME, PIE, Biotech, ECM, Materials) | Kept as-is; the UI shows what exists |
-| Duplicate course codes | 8 records share a code with another record in the same branch and semester | Kept; ids stay unique because they include `ord` |
+| Shared course codes | **15 records in 7 groups** reuse one pool code within a branch and semester (elective-pool placeholders in ME, PIE, CHE and Materials). 24 codes also appear in more than one branch, 20 of those records with conflicting titles, credits or L-T-P (e.g. `MAN12107`, `CHN11102`, `HSN16603`, `AMN16351`). A course code is **not** a unique key | Kept. Subjects are identified by `subject_uid`, never by code. See `docs/PHASE3A_DATA_AUDIT.md` |
 | Same-title pair | CSE semester 2 lists "Data Structures" twice (`CSN12401`, `CSN12101`), identical L-T-P | Kept. Demo resources attach to `CSN12401`; this choice is arbitrary until the pair is understood |
 | Zero credits | 1 record has credits 0 | Kept |
-| Id stability | Ids embed the CSV `order` (`cse-sem2-ord4-...`). Reordering rows in the CSV changes ids and will break anything that stores them | Do not reorder rows. Persist ids only after this is addressed |
+| Id stability | **Resolved by the stable-ID migration.** Every subject now has a permanent opaque id (`subject_uid`, e.g. `sub_aqje32oxeo`) stored in the CSV. Editing a code, title, `order` or semester, or reordering rows, cannot change it. The previous ids are kept as `legacy_id` / `legacyIds` and old URLs redirect | Never edit or reuse a `subject_uid`. `npm run check:subject-uids` guards this (see README) |
 
-The validation summary embedded in `mnnitSubjectsData.ts` (`MNNIT_SUBJECTS_VALIDATION_REPORT`) hardcodes the "incomplete semesters" list in the generator; it is not computed from the data. Treat it as a note, not a check. The table above was computed directly from the data.
+The validation summary embedded in `mnnitSubjectsData.ts` (`MNNIT_SUBJECTS_VALIDATION_REPORT`, which reports 0 duplicates because it only matches records identical in branch, semester, code **and** title) hardcodes the "incomplete semesters" list in the generator; it is not computed from the data. Treat it as a note, not a check. The table above was computed directly from the data.
 
 ## Resources (`src/data/resourcesData.ts`)
 

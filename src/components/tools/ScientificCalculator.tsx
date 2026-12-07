@@ -98,15 +98,15 @@ export function ScientificCalculator() {
       <Card className="border-slate-300 dark:border-slate-800 shadow-lg p-5">
         {/* Screen */}
         <div className="rounded-xl bg-slate-900 text-white p-4 mb-5 text-right font-mono space-y-1">
-          <div className="text-xs text-slate-400 min-h-[1.25rem] truncate">
+          <div className="text-xs text-slate-300 min-h-[1.25rem] truncate">
             {expression || '0'}
           </div>
           <div className="text-3xl sm:text-4xl font-bold tracking-tight text-emerald-400 truncate">
             {display}
           </div>
-          <div className="flex justify-between items-center text-[10px] text-slate-500 pt-1 border-t border-slate-800">
-            <span className="text-slate-400 font-semibold">{isDegree ? 'DEG' : 'RAD'} MODE</span>
-            <span>Scientific calculator</span>
+          <div className="flex justify-between items-center text-[10px] text-slate-300 pt-1 border-t border-slate-800">
+            <span className="text-slate-200 font-semibold">{isDegree ? 'DEG' : 'RAD'} MODE</span>
+            <span>Scientific</span>
           </div>
         </div>
 

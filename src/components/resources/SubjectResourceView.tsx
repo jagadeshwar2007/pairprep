@@ -50,7 +50,7 @@ export function SubjectResourceView({ subject, resources }: SubjectResourceViewP
       <EmptyState
         icon={FileText}
         title="No resources for this subject yet"
-        description={`Nothing has been published for ${subject.title || subject.name}. Contributions are not live yet, but the submission form shows how they will work.`}
+        description={`Nothing has been published for ${subject.title || subject.name} yet. If you have good notes or papers for it, share them for review.`}
         action={contribute}
       />
     );
@@ -59,7 +59,7 @@ export function SubjectResourceView({ subject, resources }: SubjectResourceViewP
   return (
     <section aria-labelledby="subject-resources" className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="subject-resources" className="font-display text-xl font-semibold text-slate-900 sm:text-2xl">
+        <h2 id="subject-resources" className="font-display text-xl font-semibold text-ink sm:text-2xl">
           Resources
         </h2>
         {contribute}

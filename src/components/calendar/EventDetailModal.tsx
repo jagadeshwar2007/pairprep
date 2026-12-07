@@ -76,27 +76,27 @@ export function EventDetailModal({ event, isOpen, onClose }: EventDetailModalPro
             {event.semester} Semester
           </Badge>
           {event.verificationStatus === 'Verified' ? (
-            <span className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200/50">
+            <span className="inline-flex items-center gap-1 text-xs text-emerald-600 font-medium bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
               <ShieldCheck className="h-3 w-3" /> Source Verified
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 font-medium bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200/50">
+            <span className="inline-flex items-center gap-1 text-xs text-amber-600 font-medium bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200/50">
               <AlertTriangle className="h-3 w-3" /> Needs Manual Check
             </span>
           )}
         </div>
 
         {/* Date Display Card */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 p-4 space-y-1">
+        <div className="rounded-card border border-line bg-surface-muted p-4 space-y-1">
           <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-400 flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-indigo-500" />
             <span>Event Date & Duration</span>
           </div>
-          <div className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="text-base font-bold text-ink">
             {formatDateDisplay(event.startDate, event.endDate)}
           </div>
           {event.instructionalDayStart && (
-            <div className="text-xs text-indigo-600 dark:text-indigo-400 font-medium pt-1">
+            <div className="text-xs text-indigo-600 font-medium pt-1">
               Instructional Day: Day {event.instructionalDayStart}
               {event.instructionalDayEnd && event.instructionalDayEnd !== event.instructionalDayStart
                 ? ` to Day ${event.instructionalDayEnd}`
@@ -104,7 +104,7 @@ export function EventDetailModal({ event, isOpen, onClose }: EventDetailModalPro
             </div>
           )}
           {event.vacationCodeStart && (
-            <div className="text-xs text-teal-600 dark:text-teal-400 font-medium pt-1">
+            <div className="text-xs text-teal-600 font-medium pt-1">
               Designated Vacation Days: {event.vacationCodeStart}
               {event.vacationCodeEnd && event.vacationCodeEnd !== event.vacationCodeStart
                 ? ` to ${event.vacationCodeEnd}`
@@ -114,31 +114,31 @@ export function EventDetailModal({ event, isOpen, onClose }: EventDetailModalPro
         </div>
 
         {/* Impact on Classes */}
-        <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 text-xs space-y-1">
+        <div className="rounded-card border border-line bg-surface p-3.5 text-xs space-y-1">
           <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 block">
             Classroom Schedule Status
           </span>
-          <span className="font-semibold text-slate-800 dark:text-slate-200">
+          <span className="font-semibold text-ink">
             {impactLabels[event.impactOnClasses]}
           </span>
         </div>
 
         {/* Original Wording from PDF Box */}
-        <div className="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+        <div className="rounded-card border border-indigo-100 bg-indigo-50/50 p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-indigo-900">
             <span className="flex items-center gap-1.5">
               <FileText className="h-3.5 w-3.5 text-indigo-500" />
               Original Document Transcript
             </span>
-            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">
               Source: Page {event.sourcePage}
             </span>
           </div>
-          <p className="font-mono text-xs text-slate-800 dark:text-slate-200 bg-white/70 dark:bg-slate-900/60 p-2.5 rounded-lg border border-indigo-200/50 dark:border-indigo-800/50">
+          <p className="font-mono text-xs text-ink bg-surface/70 p-2.5 rounded-control border border-indigo-200/50">
             &ldquo;{event.originalWording}&rdquo;
           </p>
           {event.verificationNote && (
-            <p className="text-[11px] text-amber-700 dark:text-amber-300 pt-1">
+            <p className="text-[11px] text-amber-700 pt-1">
               <strong>Observation Note:</strong> {event.verificationNote}
             </p>
           )}
@@ -146,7 +146,7 @@ export function EventDetailModal({ event, isOpen, onClose }: EventDetailModalPro
 
         {/* Description */}
         {event.description && (
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-xs text-ink-muted leading-relaxed">
             {event.description}
           </p>
         )}

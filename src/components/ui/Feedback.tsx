@@ -1,15 +1,17 @@
 import React from 'react';
-import { AlertTriangle, Info, FlaskConical } from 'lucide-react';
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, FlaskConical } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /* ------------------------------------------------------------------ Notice */
 
-type NoticeTone = 'info' | 'warning' | 'demo';
+type NoticeTone = 'info' | 'warning' | 'demo' | 'success' | 'error';
 
 const NOTICE_STYLES: Record<NoticeTone, { box: string; icon: React.ElementType; iconClass: string }> = {
   info: { box: 'border-slate-200 bg-slate-50 text-slate-700', icon: Info, iconClass: 'text-slate-500' },
   warning: { box: 'border-amber-200 bg-amber-50 text-amber-950', icon: AlertTriangle, iconClass: 'text-amber-600' },
   demo: { box: 'border-amber-200 bg-amber-50 text-amber-950', icon: FlaskConical, iconClass: 'text-amber-600' },
+  success: { box: 'border-emerald-200 bg-emerald-50 text-emerald-950', icon: CheckCircle2, iconClass: 'text-emerald-700' },
+  error: { box: 'border-rose-200 bg-rose-50 text-rose-950', icon: AlertCircle, iconClass: 'text-rose-700' },
 };
 
 export function Notice({
@@ -17,15 +19,19 @@ export function Notice({
   title,
   children,
   className,
+  live = false,
 }: {
   tone?: NoticeTone;
   title?: string;
   children: React.ReactNode;
   className?: string;
+  /** Announce the notice when it appears (form results). Defaults to a static note. */
+  live?: boolean;
 }) {
   const { box, icon: Icon, iconClass } = NOTICE_STYLES[tone];
+  const role = live ? (tone === 'error' ? 'alert' : 'status') : 'note';
   return (
-    <div className={cn('flex gap-3 rounded-lg border px-4 py-3 text-sm leading-relaxed', box, className)} role="note">
+    <div className={cn('flex gap-3 rounded-lg border px-4 py-3 text-sm leading-relaxed', box, className)} role={role}>
       <Icon className={cn('mt-0.5 h-4 w-4 shrink-0', iconClass)} aria-hidden="true" />
       <div>
         {title && <p className="font-semibold">{title}</p>}

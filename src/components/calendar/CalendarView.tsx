@@ -338,6 +338,7 @@ export function CalendarView() {
               </Button>
 
               <select
+                aria-label="Month"
                 className="h-8 min-w-0 flex-1 sm:flex-none text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 text-slate-700 dark:text-slate-200"
                 value={activeMonthIdx}
                 onChange={(e) => setActiveMonthIdx(parseInt(e.target.value))}

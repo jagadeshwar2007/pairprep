@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -11,12 +12,14 @@ export interface ModalProps {
   description?: string;
   children: React.ReactNode;
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '4xl';
+  /** `sheet` slides up from the bottom edge on small screens (used for mobile filter panels); centred from `sm` up. */
+  variant?: 'center' | 'sheet';
 }
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
-export function Modal({ isOpen, onClose, title, description, children, maxWidth = 'md' }: ModalProps) {
+export function Modal({ isOpen, onClose, title, description, children, maxWidth = 'md', variant = 'center' }: ModalProps) {
   const titleId = useId();
   const descId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -73,16 +76,23 @@ export function Modal({ isOpen, onClose, title, description, children, maxWidth 
     '4xl': 'max-w-4xl',
   };
 
-  return (
+  const dialog = (
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="fixed inset-0 bg-slate-900/40" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 animate-fade-in bg-ink/40" onClick={onClose} aria-hidden="true" />
       {/* min-h-full + items-center centres short dialogs but lets tall ones scroll from the top */}
-      <div className="relative flex min-h-full items-center justify-center p-3 sm:p-6" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div
+        className={cn(
+          'relative flex min-h-full justify-center sm:items-center sm:p-6',
+          variant === 'sheet' ? 'items-end p-0' : 'items-center p-3'
+        )}
+        onClick={(e) => e.target === e.currentTarget && onClose()}
+      >
         <div
           ref={dialogRef}
           tabIndex={-1}
           className={cn(
-            'relative w-full rounded-xl bg-white border border-slate-200 p-5 sm:p-6 shadow-xl focus:outline-none',
+            'relative w-full animate-rise-in border border-line bg-surface p-5 shadow-overlay focus:outline-none sm:rounded-card sm:p-6',
+            variant === 'sheet' ? 'rounded-t-2xl pb-8' : 'rounded-card',
             maxWidths[maxWidth]
           )}
           role="dialog"
@@ -116,4 +126,9 @@ export function Modal({ isOpen, onClose, title, description, children, maxWidth 
       </div>
     </div>
   );
+
+  // Render at the end of <body> so the overlay never inherits layout (spacing utilities, transforms,
+  // overflow) from wherever the dialog is declared. Dialogs only open after user interaction, so
+  // `document` exists whenever this runs with isOpen = true.
+  return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }

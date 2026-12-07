@@ -10,7 +10,7 @@ interface YearCardProps {
 export function YearCard({ year }: YearCardProps) {
   return (
     <Link href={`/resources/${year.id}`} className="group block h-full rounded-xl">
-      <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,23,31,0.04)] transition-colors group-hover:border-indigo-300">
+      <article className="flex h-full flex-col rounded-card border border-line bg-surface p-5 shadow-card transition-[border-color,box-shadow] group-hover:border-indigo-300 group-hover:shadow-raised">
         <div className="flex items-baseline justify-between">
           <span className="font-display text-3xl font-semibold text-indigo-700">{year.yearNumber}</span>
           <span className="text-xs font-medium text-slate-500">{year.badge}</span>

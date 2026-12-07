@@ -2,11 +2,12 @@ import React, { Suspense } from 'react';
 import { ACADEMIC_YEARS } from '@/data/academicData';
 import Link from 'next/link';
 import { ResourceLibrary } from '@/components/resources/ResourceLibrary';
+import { getPublishedLibrary } from '@/lib/data/library';
 import { Page, PageHeader } from '@/components/ui/Layout';
 import { CardGridSkeleton, Skeleton } from '@/components/ui/Feedback';
 
 export const metadata = {
-  title: 'Library',
+  title: 'Resources',
   description:
     'Search and browse study resources and subjects by branch, year, semester and resource type for MNNIT Allahabad B.Tech.',
 };
@@ -25,14 +26,20 @@ function LibraryFallback() {
   );
 }
 
+/** The published library is cached for a few minutes (see lib/data/library), so this can prerender. */
+async function LibraryWithData() {
+  const library = await getPublishedLibrary();
+  return <ResourceLibrary resources={library.resources} status={library.status} />;
+}
+
 export default function LibraryPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
+        eyebrow="Resources"
         title="Find what you need to study"
         description="Search across all 446 subjects and the resource library, or narrow by branch, year, semester and type."
-        breadcrumbs={[{ label: 'Library' }]}
+        breadcrumbs={[{ label: 'Resources' }]}
       />
 
       <nav aria-label="Browse by year" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -45,7 +52,7 @@ export default function LibraryPage() {
       </nav>
 
       <Suspense fallback={<LibraryFallback />}>
-        <ResourceLibrary />
+        <LibraryWithData />
       </Suspense>
     </Page>
   );

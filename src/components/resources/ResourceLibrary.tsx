@@ -2,10 +2,10 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { FileSearch, SlidersHorizontal, Upload } from 'lucide-react';
+import { FileSearch, SlidersHorizontal, Upload, X } from 'lucide-react';
 import Link from 'next/link';
 import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
-import { CATEGORY_LABELS, DEMO_RESOURCES } from '@/data/resourcesData';
+import { CATEGORY_LABELS } from '@/data/resourcesData';
 import {
   EMPTY_FILTERS,
   SORT_OPTIONS,
@@ -18,17 +18,21 @@ import {
   type LibrarySort,
 } from '@/lib/library';
 import { Select } from '@/components/ui/Select';
+import { Modal } from '@/components/ui/Modal';
 import { Button, buttonClass } from '@/components/ui/Button';
 import { FilterChip, SearchField } from '@/components/ui/Controls';
-import { EmptyState, Notice } from '@/components/ui/Feedback';
+import { EmptyState } from '@/components/ui/Feedback';
 import { SubjectCard } from '@/components/academic/SubjectCard';
 import { ResourceCard } from './ResourceCard';
-import type { ResourceCategory } from '@/types';
+import type { ResourceCategory, ResourceItem } from '@/types';
+import type { LibraryStatus } from '@/lib/data/libraryStatus';
+import { LibraryStatusNotice } from './LibraryStatusNotice';
 
 const PAGE_SIZE = 24;
 const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS) as ResourceCategory[];
 
-export function ResourceLibrary() {
+/** `resources` are the published library (read on the server); the search and filters run in the browser. */
+export function ResourceLibrary({ resources, status }: { resources: ResourceItem[]; status: LibraryStatus }) {
   const params = useSearchParams();
   const [filters, setFilters] = useState<LibraryFilters>(() => parseFilters(params));
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -64,22 +68,16 @@ export function ResourceLibrary() {
 
   const active = hasActiveFilters(filters);
 
-  const resourceResults = useMemo(() => searchResources(DEMO_RESOURCES, filters), [filters]);
-  const subjectResults = useMemo(() => searchSubjects(SUBJECTS, DEMO_RESOURCES, filters), [filters]);
+  const resourceResults = useMemo(() => searchResources(resources, filters), [resources, filters]);
+  const subjectResults = useMemo(() => searchSubjects(SUBJECTS, resources, filters), [resources, filters]);
 
   // Type chip counts reflect every other active filter.
   const typeCounts = useMemo(() => {
-    const base = searchResources(DEMO_RESOURCES, { ...filters, type: '' });
+    const base = searchResources(resources, { ...filters, type: '' });
     const counts: Partial<Record<ResourceCategory, number>> = {};
     for (const r of base) counts[r.category] = (counts[r.category] ?? 0) + 1;
     return { counts, total: base.length };
-  }, [filters]);
-
-  const demoCountBySubject = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const r of DEMO_RESOURCES) if (r.isDemo) m.set(r.subjectId, (m.get(r.subjectId) ?? 0) + 1);
-    return m;
-  }, []);
+  }, [resources, filters]);
 
   const semesterOptions = useMemo(() => {
     const fromYear = ACADEMIC_YEARS.find((y) => y.id === filters.year)?.semesters;
@@ -93,8 +91,62 @@ export function ResourceLibrary() {
     );
   }, [filters.branch, filters.semester]);
 
+  const renderFilterFields = (idPrefix: string) => (
+    <>
+      <FilterSelect idPrefix={idPrefix} label="Branch" value={filters.branch} onChange={(branch) => update({ branch })}>
+        <option value="">All branches</option>
+        {BRANCHES.map((b) => (
+          <option key={b.id} value={b.id}>
+            {b.code} · {b.name}
+          </option>
+        ))}
+      </FilterSelect>
+      <FilterSelect idPrefix={idPrefix} label="Year" value={filters.year} onChange={(year) => update({ year })}>
+        <option value="">All years</option>
+        {ACADEMIC_YEARS.map((y) => (
+          <option key={y.id} value={y.id}>
+            {y.title}
+          </option>
+        ))}
+      </FilterSelect>
+      <FilterSelect idPrefix={idPrefix} label="Semester" value={filters.semester} onChange={(semester) => update({ semester })}>
+        <option value="">All semesters</option>
+        {semesterOptions.map((n) => (
+          <option key={n} value={String(n)}>
+            Semester {n}
+          </option>
+        ))}
+      </FilterSelect>
+      <FilterSelect
+        idPrefix={idPrefix}
+        label="Subject"
+        value={filters.subject}
+        onChange={(subject) => update({ subject })}
+        disabled={subjectOptions.length === 0}
+        hint={subjectOptions.length === 0 ? 'Pick a branch and semester first' : undefined}
+      >
+        <option value="">All subjects</option>
+        {subjectOptions.map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.title ?? s.name}
+          </option>
+        ))}
+      </FilterSelect>
+    </>
+  );
+
+  const appliedFilters: Array<{ key: keyof LibraryFilters; label: string }> = [];
+  if (filters.q) appliedFilters.push({ key: 'q', label: `"${filters.q}"` });
+  if (filters.branch) appliedFilters.push({ key: 'branch', label: BRANCHES.find((b) => b.id === filters.branch)?.code ?? filters.branch });
+  if (filters.year) appliedFilters.push({ key: 'year', label: ACADEMIC_YEARS.find((y) => y.id === filters.year)?.title ?? filters.year });
+  if (filters.semester) appliedFilters.push({ key: 'semester', label: `Semester ${filters.semester}` });
+  if (filters.subject) {
+    const subj = SUBJECTS.find((x) => x.id === filters.subject);
+    appliedFilters.push({ key: 'subject', label: subj?.title ?? subj?.name ?? 'Subject' });
+  }
+  if (filters.type) appliedFilters.push({ key: 'type', label: CATEGORY_LABELS[filters.type as ResourceCategory]?.label ?? filters.type });
+
   const structuralCount = [filters.branch, filters.year, filters.semester, filters.subject].filter(Boolean).length;
-  const allResourcesAreDemo = DEMO_RESOURCES.every((r) => r.isDemo);
 
   return (
     <div className="space-y-6">
@@ -108,63 +160,39 @@ export function ResourceLibrary() {
         autoComplete="off"
       />
 
-      {/* Structural filters */}
-      <div className="space-y-3">
+      {/* Structural filters: inline on wide screens, a bottom sheet on phones */}
+      <div>
         <button
           type="button"
-          onClick={() => setFiltersOpen((o) => !o)}
-          className="flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 md:hidden cursor-pointer"
-          aria-expanded={filtersOpen}
-          aria-controls="library-filters"
+          onClick={() => setFiltersOpen(true)}
+          className="flex h-11 items-center gap-2 rounded-control border border-line-strong bg-surface px-4 text-sm font-medium text-ink md:hidden cursor-pointer"
+          aria-haspopup="dialog"
         >
-          <SlidersHorizontal className="h-4 w-4" />
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           Filters{structuralCount > 0 ? ` (${structuralCount})` : ''}
         </button>
 
-        <div
-          id="library-filters"
-          className={`${filtersOpen ? 'grid' : 'hidden'} grid-cols-1 gap-3 sm:grid-cols-2 md:grid md:grid-cols-4`}
-        >
-          <FilterSelect label="Branch" value={filters.branch} onChange={(branch) => update({ branch })}>
-            <option value="">All branches</option>
-            {BRANCHES.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.code} · {b.name}
-              </option>
-            ))}
-          </FilterSelect>
-          <FilterSelect label="Year" value={filters.year} onChange={(year) => update({ year })}>
-            <option value="">All years</option>
-            {ACADEMIC_YEARS.map((y) => (
-              <option key={y.id} value={y.id}>
-                {y.title}
-              </option>
-            ))}
-          </FilterSelect>
-          <FilterSelect label="Semester" value={filters.semester} onChange={(semester) => update({ semester })}>
-            <option value="">All semesters</option>
-            {semesterOptions.map((n) => (
-              <option key={n} value={String(n)}>
-                Semester {n}
-              </option>
-            ))}
-          </FilterSelect>
-          <FilterSelect
-            label="Subject"
-            value={filters.subject}
-            onChange={(subject) => update({ subject })}
-            disabled={subjectOptions.length === 0}
-            hint={subjectOptions.length === 0 ? 'Pick a branch and semester first' : undefined}
-          >
-            <option value="">All subjects</option>
-            {subjectOptions.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.title ?? s.name}
-              </option>
-            ))}
-          </FilterSelect>
-        </div>
+        <div className="hidden gap-3 md:grid md:grid-cols-4">{renderFilterFields('filter')}</div>
       </div>
+
+      <Modal isOpen={filtersOpen} onClose={() => setFiltersOpen(false)} title="Filters" variant="sheet" maxWidth="md">
+        <div className="space-y-4">
+          {renderFilterFields('sheet')}
+          <Button variant="primary" size="lg" className="w-full" onClick={() => setFiltersOpen(false)}>
+            Show {resourceResults.length} {resourceResults.length === 1 ? 'resource' : 'resources'} and {subjectResults.length}{' '}
+            {subjectResults.length === 1 ? 'subject' : 'subjects'}
+          </Button>
+          {structuralCount > 0 && (
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={() => update({ branch: '', year: '', semester: '', subject: '' })}
+            >
+              Clear branch, year, semester and subject
+            </Button>
+          )}
+        </div>
+      </Modal>
 
       {/* Resource type chips */}
       <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Resource type">
@@ -184,6 +212,24 @@ export function ResourceLibrary() {
           ))}
         </div>
       </div>
+
+      {appliedFilters.length > 0 && (
+        <ul className="flex flex-wrap items-center gap-2" aria-label="Applied filters">
+          {appliedFilters.map((f) => (
+            <li key={f.key}>
+              <button
+                type="button"
+                onClick={() => update({ [f.key]: '' } as Partial<LibraryFilters>)}
+                className="group inline-flex h-8 max-w-[16rem] items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 pl-3 pr-2 text-xs font-medium text-indigo-800 transition-colors hover:bg-indigo-100 cursor-pointer"
+                aria-label={`Remove filter: ${f.label}`}
+              >
+                <span className="truncate">{f.label}</span>
+                <X className="h-3.5 w-3.5 shrink-0 text-indigo-500 group-hover:text-indigo-800" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Result bar */}
       <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -224,12 +270,7 @@ export function ResourceLibrary() {
         <h2 id="resources-heading" className="font-display text-xl font-semibold text-slate-900">
           Resources
         </h2>
-        {allResourcesAreDemo && (
-          <Notice tone="demo" title="Everything listed here is a demonstration placeholder">
-            No real notes or papers have been published yet. These entries show how the library will work; their PDFs
-            are generic sample pages and none has been reviewed.
-          </Notice>
-        )}
+        <LibraryStatusNotice status={status} />
         {resourceResults.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {resourceResults.map((r) => (
@@ -243,7 +284,7 @@ export function ResourceLibrary() {
             description={
               active
                 ? 'Try removing a filter or searching by subject name. Most subjects do not have any resources yet.'
-                : 'There are no resources in the library yet.'
+                : 'Nothing has been published yet. Every resource is reviewed before it appears here.'
             }
             action={
               <>
@@ -274,7 +315,6 @@ export function ResourceLibrary() {
                   key={subject.id}
                   subject={subject}
                   resourceCount={resourceCount}
-                  demoCount={filters.type ? resourceCount : (demoCountBySubject.get(subject.id) ?? 0)}
                 />
               ))}
             </div>
@@ -307,6 +347,7 @@ export function ResourceLibrary() {
 }
 
 function FilterSelect({
+  idPrefix,
   label,
   value,
   onChange,
@@ -314,6 +355,7 @@ function FilterSelect({
   hint,
   children,
 }: {
+  idPrefix: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -321,10 +363,10 @@ function FilterSelect({
   hint?: string;
   children: React.ReactNode;
 }) {
-  const id = `filter-${label.toLowerCase()}`;
+  const id = `${idPrefix}-${label.toLowerCase()}`;
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-xs font-semibold text-slate-600">
+      <label htmlFor={id} className="block text-xs font-semibold text-ink-muted">
         {label}
       </label>
       <Select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>

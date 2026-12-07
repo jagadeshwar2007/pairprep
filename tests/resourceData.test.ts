@@ -27,10 +27,19 @@ describe('subject dataset', () => {
     }
   });
 
-  it('embeds branch and semester in every id so ids are stable and routable', () => {
+  it('uses the permanent opaque id format for every subject', () => {
     for (const s of SUBJECTS) {
-      expect(s.id.startsWith(`${s.branchId}-sem${s.semester}-ord`), s.id).toBe(true);
-      expect(s.id).toMatch(/^[a-z0-9-]+$/);
+      expect(s.id, s.id).toMatch(/^sub_[a-z2-7]{10}$/);
+    }
+  });
+
+  it('keeps every previous id on the record as legacyIds, in the old format', () => {
+    for (const s of SUBJECTS) {
+      expect(s.legacyIds, s.id).toHaveLength(1);
+      const legacy = s.legacyIds![0];
+      expect(legacy.startsWith(`${s.branchId}-sem`), legacy).toBe(true);
+      expect(legacy).toMatch(/^[a-z0-9-]+$/);
+      expect(legacy).not.toBe(s.id);
     }
   });
 });

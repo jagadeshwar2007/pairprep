@@ -7,9 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:subject-uids": "node scripts/check_subject_uid_immutability.js",
+    "check:supabase-seed": "node scripts/generate_supabase_catalog_seed.js --check"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.60.0",
     "next": "16.4.2",

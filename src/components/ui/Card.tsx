@@ -9,9 +9,9 @@ export function Card({ className, hoverEffect = false, children, ...props }: Car
   return (
     <div
       className={cn(
-        'rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,23,31,0.04)]',
+        'rounded-card border border-line bg-surface p-5 shadow-card',
         hoverEffect &&
-          'transition-colors duration-150 hover:border-slate-300 hover:shadow-[0_2px_8px_rgba(20,23,31,0.06)]',
+          'transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-raised',
         className
       )}
       {...props}

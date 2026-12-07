@@ -3,7 +3,8 @@ const path = require('path');
 const Papa = require('papaparse');
 
 const csvPath = path.join(__dirname, '..', 'data', 'mnnit_btech_subjects.csv');
-const csvContent = fs.readFileSync(csvPath, 'utf8');
+
+function build(csvContent) {
 
 const parsed = Papa.parse(csvContent, {
   header: true,
@@ -128,6 +129,7 @@ const questionableCodeRecords = [];
 const missingTitleRecords = [];
 const duplicateRecords = [];
 const seenKeySet = new Set();
+const seenUids = new Set();
 
 parsed.data.forEach((row, idx) => {
   const branchName = row.branch?.trim() || '';
@@ -159,9 +161,14 @@ parsed.data.forEach((row, idx) => {
   }
   branchSemesters[branchId].add(semester);
 
-  // Generate unique stable ID
-  const codeOrTitleSlug = slugify(courseCode || title);
-  const id = `${branchId}-sem${semester}-ord${order}-${codeOrTitleSlug}`;
+  // The id is DATA: it is read from the CSV and never derived from order, code, title or position.
+  const id = (row.subject_uid || '').trim();
+  if (!/^sub_[a-z2-7]{10}$/.test(id)) {
+    throw new Error(`Row ${idx + 2} (${branchName} sem ${semester} "${title}") has no valid subject_uid`);
+  }
+  if (seenUids.has(id)) throw new Error(`Duplicate subject_uid ${id} at row ${idx + 2}`);
+  seenUids.add(id);
+  const legacyIds = (row.legacy_id || '').trim() ? [row.legacy_id.trim()] : [];
 
   const hasMissingCode = !courseCode;
   const isQuestionableCode =
@@ -189,6 +196,7 @@ parsed.data.forEach((row, idx) => {
 
   subjects.push({
     id,
+    legacyIds,
     branch: branchName,
     branchId,
     branchCode: branchMeta.code,
@@ -227,7 +235,6 @@ const branchesArray = Object.values(BRANCH_CONFIG).map((b) => {
   };
 });
 
-const outputPath = path.join(__dirname, '..', 'src', 'data', 'mnnitSubjectsData.ts');
 
 const tsContent = `// Generated automatically from data/mnnit_btech_subjects.csv
 // Source of truth: MNNIT Allahabad B.Tech Curriculum Dataset
@@ -236,6 +243,7 @@ const tsContent = `// Generated automatically from data/mnnit_btech_subjects.csv
 import { Subject, Branch } from '@/types';
 
 export interface MnnitSubjectRecord extends Subject {
+  legacyIds: string[];
   branch: string;
   branchCode: string;
   order: number;
@@ -298,5 +306,14 @@ export function getSubjectById(subjectId: string): MnnitSubjectRecord | undefine
 }
 `;
 
-fs.writeFileSync(outputPath, tsContent, 'utf8');
-console.log(`Written to ${outputPath}`);
+return { subjects, branchesArray, tsContent };
+}
+
+module.exports = { build };
+
+if (require.main === module) {
+  const outputPath = path.join(__dirname, '..', 'src', 'data', 'mnnitSubjectsData.ts');
+  const { tsContent } = build(fs.readFileSync(csvPath, 'utf8'));
+  fs.writeFileSync(outputPath, tsContent, 'utf8');
+  console.log(`Written to ${outputPath}`);
+}

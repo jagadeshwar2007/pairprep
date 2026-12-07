@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useId, useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, FileUp } from 'lucide-react';
+import React, { useId, useMemo, useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { AlertCircle, Link2 } from 'lucide-react';
 import { ACADEMIC_YEARS, BRANCHES, SUBJECTS } from '@/data/academicData';
 import { CATEGORY_LABELS } from '@/data/resourcesData';
 import {
@@ -14,12 +15,14 @@ import {
 } from '@/lib/submissionValidation';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
+import { Input, textareaClass } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Notice } from '@/components/ui/Feedback';
+import { useToast } from '@/components/ui/Toast';
+import { createSubmissionAction, updateSubmissionAction } from '@/lib/actions/submissions';
 import type { ResourceCategory } from '@/types';
 
-const EMPTY: SubmissionDraft = {
+export const EMPTY_DRAFT: SubmissionDraft = {
   title: '',
   year: '',
   branch: '',
@@ -31,9 +34,6 @@ const EMPTY: SubmissionDraft = {
   description: '',
   contributor: '',
 };
-
-const textareaClass =
-  'w-full rounded-control border border-line-strong bg-surface p-3 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
 
 function FieldLabel({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: React.ReactNode }) {
   return (
@@ -60,12 +60,26 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function SubmissionForm() {
+interface SubmissionFormProps {
+  /** `edit` locks branch, year and semester: the database does not allow changing them after submitting. */
+  mode?: 'create' | 'edit';
+  submissionId?: string;
+  initial?: SubmissionDraft;
+}
+
+/**
+ * The contribution form. It validates in the browser for quick feedback, then saves through a Server Action as the
+ * signed-in user. The database re-checks everything (RLS, column grants, the subject trigger and a daily limit).
+ */
+export function SubmissionForm({ mode = 'create', submissionId, initial = EMPTY_DRAFT }: SubmissionFormProps) {
   const uid = useId();
-  const [draft, setDraft] = useState<SubmissionDraft>(EMPTY);
+  const router = useRouter();
+  const { notify } = useToast();
+  const [draft, setDraft] = useState<SubmissionDraft>(initial);
   const [errors, setErrors] = useState<SubmissionErrors>({});
-  const [checked, setChecked] = useState(false);
-  const summaryRef = useRef<HTMLDivElement>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+  const locked = mode === 'edit';
 
   const idFor = (f: SubmissionField) => `${uid}-${f}`;
   const set = <K extends SubmissionField>(field: K, value: SubmissionDraft[K], reset: SubmissionField[] = []) => {
@@ -74,7 +88,7 @@ export function SubmissionForm() {
       reset.forEach((r) => (next[r] = ''));
       return next;
     });
-    setChecked(false);
+    setServerError(null);
     // Editing a field clears its own message, so errors never linger on corrected input.
     setErrors((prev) => {
       const copy = { ...prev };
@@ -95,23 +109,43 @@ export function SubmissionForm() {
   );
   const needsCustomSubject = Boolean(draft.branch && draft.semester) && (availableSubjects.length === 0 || draft.subject === 'other');
 
+  const focusFirst = (found: SubmissionErrors) => {
+    const first = firstInvalidField(found);
+    // Move focus to the first problem so keyboard and screen-reader users land on it.
+    if (first) requestAnimationFrame(() => document.getElementById(idFor(first))?.focus());
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const found = validateSubmission(draft, SUBJECTS);
     setErrors(found);
-    const first = firstInvalidField(found);
-    if (first) {
-      setChecked(false);
-      // Move focus to the first problem so keyboard and screen-reader users land on it.
-      requestAnimationFrame(() => document.getElementById(idFor(first))?.focus());
+    setServerError(null);
+    if (firstInvalidField(found)) {
+      focusFirst(found);
       return;
     }
-    setChecked(true);
-    requestAnimationFrame(() => summaryRef.current?.focus());
+    startTransition(async () => {
+      try {
+        const result =
+          mode === 'edit' && submissionId ? await updateSubmissionAction(submissionId, draft) : await createSubmissionAction(draft);
+        if (result.ok) {
+          notify(mode === 'edit' ? 'Changes saved.' : 'Submitted for review.', 'success');
+          router.push(`/my-submissions/${result.id}`);
+          router.refresh();
+          return;
+        }
+        setServerError(result.message);
+        if (result.errors) {
+          setErrors(result.errors as SubmissionErrors);
+          focusFirst(result.errors as SubmissionErrors);
+        }
+      } catch {
+        setServerError('Could not reach the server. Your entry is still here; try again.');
+      }
+    });
   };
 
   const errorCount = Object.keys(errors).length;
-  const chosenSubject = SUBJECTS.find((s) => s.id === draft.subject);
 
   const fieldProps = (f: SubmissionField) => ({
     id: idFor(f),
@@ -128,38 +162,10 @@ export function SubmissionForm() {
         </div>
       )}
 
-      {checked && (
-        <div
-          ref={summaryRef}
-          tabIndex={-1}
-          className="rounded-card border border-emerald-200 bg-emerald-50 p-5 focus:outline-none"
-          role="status"
-        >
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="font-semibold text-emerald-900">Entry is complete, but nothing was submitted</p>
-              <p className="mt-1 text-sm text-emerald-900/90">
-                Submissions are not available yet, so this entry was checked and discarded when you leave the page. Nothing was uploaded, saved or sent
-                to anyone.
-              </p>
-              <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
-                {[
-                  ['Title', draft.title.trim()],
-                  ['Where', `${BRANCHES.find((b) => b.id === draft.branch)?.code}, ${year?.title}, semester ${draft.semester}`],
-                  ['Subject', chosenSubject ? `${chosenSubject.title ?? chosenSubject.name}` : draft.customSubject.trim()],
-                  ['Type', CATEGORY_LABELS[draft.category as ResourceCategory]?.label ?? draft.category],
-                  ['Link', draft.sourceUrl.trim()],
-                ].map(([k, v]) => (
-                  <React.Fragment key={k}>
-                    <dt className="text-emerald-900/70">{k}</dt>
-                    <dd className="min-w-0 break-words font-medium text-emerald-950">{v}</dd>
-                  </React.Fragment>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </div>
+      {serverError && errorCount === 0 && (
+        <Notice tone="error" live>
+          {serverError}
+        </Notice>
       )}
 
       <Card className="space-y-5 p-5 sm:p-6">
@@ -215,12 +221,17 @@ export function SubmissionForm() {
 
       <Card className="space-y-5 p-5 sm:p-6">
         <h2 className="font-display text-xl font-semibold text-ink">Where does it belong?</h2>
+        {locked && (
+          <p className="-mt-3 text-sm text-ink-muted">
+            Branch, year and semester cannot change after submitting. Withdraw it and submit again if they are wrong.
+          </p>
+        )}
         <div className="grid gap-5 sm:grid-cols-3">
           <div>
             <FieldLabel htmlFor={idFor('branch')} required>
               Branch
             </FieldLabel>
-            <Select {...fieldProps('branch')} value={draft.branch} onChange={(e) => set('branch', e.target.value, ['subject', 'customSubject'])}>
+            <Select {...fieldProps('branch')} value={draft.branch} disabled={locked} onChange={(e) => set('branch', e.target.value, ['subject', 'customSubject'])}>
               <option value="">Choose a branch</option>
               {BRANCHES.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -234,7 +245,7 @@ export function SubmissionForm() {
             <FieldLabel htmlFor={idFor('year')} required>
               Year
             </FieldLabel>
-            <Select {...fieldProps('year')} value={draft.year} onChange={(e) => set('year', e.target.value, ['semester', 'subject', 'customSubject'])}>
+            <Select {...fieldProps('year')} value={draft.year} disabled={locked} onChange={(e) => set('year', e.target.value, ['semester', 'subject', 'customSubject'])}>
               <option value="">Choose a year</option>
               {ACADEMIC_YEARS.map((y) => (
                 <option key={y.id} value={y.id}>
@@ -251,7 +262,7 @@ export function SubmissionForm() {
             <Select
               {...fieldProps('semester')}
               value={draft.semester}
-              disabled={!year}
+              disabled={!year || locked}
               onChange={(e) => set('semester', e.target.value, ['subject', 'customSubject'])}
             >
               <option value="">{year ? 'Choose a semester' : 'Choose a year first'}</option>
@@ -311,11 +322,14 @@ export function SubmissionForm() {
       <Card className="space-y-5 p-5 sm:p-6">
         <h2 className="font-display text-xl font-semibold text-ink">Where is the file?</h2>
 
-        <div className="flex items-start gap-3 rounded-control border border-dashed border-line-strong bg-surface-muted/60 p-4 text-ink-muted" aria-disabled="true">
-          <FileUp className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+        <div className="flex items-start gap-3 rounded-control border border-line bg-surface-muted/60 p-4 text-ink-muted">
+          <Link2 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-700" aria-hidden="true" />
           <div className="text-sm">
-            <p className="font-medium text-ink">File upload is not available yet</p>
-            <p className="mt-0.5">Share a link to your document instead. Uploads will open once the storage backend is connected.</p>
+            <p className="font-medium text-ink">Share a link, not a file</p>
+            <p className="mt-0.5">
+              Put the document on Google Drive (or another site you trust) and set sharing to &ldquo;Anyone with the link can view&rdquo;. Drive
+              links get a preview in the library.
+            </p>
           </div>
         </div>
 
@@ -354,19 +368,24 @@ export function SubmissionForm() {
         <button
           type="button"
           onClick={() => {
-            setDraft(EMPTY);
+            setDraft(initial);
             setErrors({});
-            setChecked(false);
+            setServerError(null);
           }}
-          className="h-10 rounded-control px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink cursor-pointer"
+          disabled={pending}
+          className="h-10 rounded-control px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink disabled:opacity-50 cursor-pointer"
         >
-          Clear the form
+          {locked ? 'Undo my changes' : 'Clear the form'}
         </button>
         <div className="flex flex-col items-stretch gap-2 sm:items-end">
-          <Button type="submit" size="lg">
-            Check my entry
+          <Button type="submit" size="lg" isLoading={pending}>
+            {locked ? 'Save changes' : 'Submit for review'}
           </Button>
-          <p className="text-xs text-ink-muted sm:text-right">This only checks the form. Nothing is sent anywhere.</p>
+          <p className="text-xs text-ink-muted sm:text-right">
+            {locked
+              ? 'Only you, the reviewers for this branch and administrators can see it.'
+              : 'It stays private until a reviewer recommends it and an administrator approves it.'}
+          </p>
         </div>
       </div>
     </form>
